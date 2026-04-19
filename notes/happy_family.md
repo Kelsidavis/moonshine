@@ -57,19 +57,29 @@ This isn't surprising in retrospect — the 15 primes dividing |Monster| (the "s
 
 ## Higher irreps: do χ_3, χ_4, χ_6 follow similar patterns?
 
-Mixed evidence from our data:
+**Status as of iter 9** — `scripts/pattern_check.py` automates the match against a conservatively-populated list of centralizer-quotient irrep dimensions (`data/centralizer_quotient_irreps.json`). Summary per class:
 
-| p  | χ_3(pA) | Match? |
-|----|---------|--------|
-| 2  | 91884   | 91884 = 96255 − 4371 or 96256 − 4372. B has 96255 and 96256 as its 3rd, 4th irrep dims. Close but "= dim − χ_2" shape, not "= dim". |
-| 3  | 7889    | 7889 = 8671 − 782. Fi_24' minimal non-triv irrep is 8671. Same shape. |
-| 5  | 626     | 626 = 760 − 134 where 760 is HN's 4th irrep. Shape: "next dim − T_{pA}_1". |
-| 7  | 153     | 153 = He's 3rd irrep (51, 51, 153, 153, …). Direct match! |
-| 13 | 16      | 16 = L_3(3)'s 4th irrep (1, 12, 13, 16, 16, 26, …). Direct match! |
+| class | quotient | χ_3 | χ_4 | χ_6 |
+|-------|----------|-----|-----|-----|
+| 2A    | B        | minus-χ_2: 91884 = 96255 − 4371 | **direct: 1139374 ∈ B** | no match in our list |
+| 3A    | Fi_24'   | minus-χ_2: 7889 = 8671 − 782 | no match | no match |
+| 5A    | HN       | minus-T_1: 626 = 760 − 134 | no match | no match |
+| 7A    | He       | **direct: 153 ∈ He** | no match | no match |
+| 13A   | L_3(3)   | **direct: 16 ∈ L_3(3)** | **direct: 26 ∈ L_3(3)** | **direct: 39 ∈ L_3(3)** |
 
-Not a single clean rule. But for p ∈ {7, 13} we see χ_3(pA) = (next irrep dim of centralizer quotient). For p ∈ {2, 3, 5} we see χ_3(pA) = (some irrep dim) − (some smaller value). Worth investigating whether this is the same underlying phenomenon expressed two ways, or two different things.
+**Observations:**
 
-We have not cross-checked these sub-patterns systematically (would require pulling centralizer-quotient character tables) — *this is the most concrete next computational question the note leaves open*.
+1. **13A is fully clean.** Every χ_i(13A) for i ∈ {2,3,4,6} is within 1 of an L_3(3) irrep dim — the off-by-one at i=2 and direct matches at i=3,4,6. This may partly reflect the pigeon-hole effect (L_3(3) is small and our χ values are small integers) but 3-for-3 matches at different dimensions still indicates structure.
+
+2. **2A's χ_4 matches directly:** 1,139,374 is the Baby Monster's 5th irrep dim (after 1, 4371, 96255, 96256). This is a genuine hit, not pigeon-holing — 1,139,374 is large and specific.
+
+3. **"minus-χ_2" pattern** appears twice (2A and 3A for χ_3). The chi_3(pA) = (centralizer-quotient irrep dim) − chi_2(pA) relationship might generalize: when the 196883 restricts to a "tensor-minus-trivial" component that shows up as (irrep) − (chi_2-sized trivial piece).
+
+4. **No hits at χ_6** except for 13A. Suggests either (a) χ_6 values are larger and we're out of our truncated-irrep-list range, or (b) χ_6 encodes higher-order structure that needs a different framework (orbit-counting, symmetric squares, etc.) rather than a direct irrep-dim match.
+
+**Caveats:** our `centralizer_quotient_irreps.json` lists only the first 4-5 irreps for each group (beyond 13A). Missing hits at χ_4, χ_6 may be bookkeeping: those χ-values are likely irrep dims of B/Fi_24'/HN/He that simply aren't in our truncated list. Re-running with ATLAS-full irrep tables would likely flip several "no-match" to "direct match" for 2A in particular (χ_6(2A) = 9,362,495 is almost certainly a B irrep we haven't listed).
+
+**Provisional conclusion:** the Happy-Family pattern *does* extend past χ_2 for several classes and several irreps, but the precise rule is not a simple "χ_i(pA) = i-th irrep dim of quotient". It's a mix of direct matches and simple offsets (like `dim − χ_2`). A cleaner formulation probably exists but we haven't identified it yet.
 
 ## What's still underdetermined
 

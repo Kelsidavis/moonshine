@@ -69,7 +69,7 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 - **(c) done** (iter 8): `notes/happy_family.md` consolidates the pattern, the derivation chain, and the open questions. First real synthesis document.
 
-- **(d) — programmatic verification of centralizer-quotient pattern** (recommended next): add `data/centralizer_quotient_irreps.json` listing the first several irrep dims of B, Fi_24', HN, He, L_3(3). Then extend `scripts/derive_char_values.py` to check χ_3(pA), χ_4(pA), χ_6(pA) against these lists automatically and flag the match pattern. This tests the note's open question #2 without further manual work.
+- **(d) done** (iter 9): `scripts/pattern_check.py` runs the centralizer-quotient irrep-dim comparison. 13A is fully clean (3/3 direct matches), chi_4(2A) = 1139374 is a direct Baby Monster irrep, several other chi_3 values follow a "dim − chi_2" offset. Synthesis now in `notes/happy_family.md`.
 
 - **(a) — 11A and other supersingular primes**: for p ∈ {11, 17, 19, 23, 29, 31, 41, 47, 59, 71}, k = 24/(p-1) isn't an integer so the simple closed-form fails. Need Conway-Norton's explicit Hauptmoduln — these are expressible as eta quotients of different shape (e.g. T_{11A}(τ) = η(τ)²η(11τ)² · (Dedekind ratio) + …). Transcribe or derive one at a time.
 

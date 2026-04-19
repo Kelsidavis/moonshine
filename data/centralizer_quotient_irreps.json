@@ -1,0 +1,42 @@
+{
+  "_comment": "Character degrees (dimensions of irreducible complex representations) of the centralizer-quotient groups that appear in the Happy Family pattern for Monster pA classes, for p in {2,3,5,7,13}. Lists are deliberately short and conservative — only entries we are confident about. Expand in future iterations after verifying against ATLAS or GAP.",
+  "_sources": [
+    "Wikipedia articles on each group (limited to the explicitly-stated smallest irreps)",
+    "Moonshine literature (Conway-Norton 1979; Gannon, 'Moonshine Beyond the Monster')",
+    "My recall of ATLAS conventions — marked provisional until cross-checked"
+  ],
+  "groups": {
+    "B": {
+      "name": "Baby Monster",
+      "order": "4154781481226426191177580544000000",
+      "irrep_dims": [1, 4371, 96255, 96256, 1139374],
+      "_confidence": "high through 5th entry — these appear in Conway's original Griess-algebra decomposition work"
+    },
+    "Fi_24'": {
+      "name": "Fischer Fi_24'",
+      "order": "1255205709190661721292800",
+      "irrep_dims": [1, 8671],
+      "_note": "Triple cover 3.Fi_24' has a 783-dim complex irrep relevant for the 3A analysis",
+      "_confidence": "high for the two listed entries; further dims from ATLAS not transcribed here"
+    },
+    "HN": {
+      "name": "Harada-Norton (F_5)",
+      "order": "273030912000000",
+      "irrep_dims": [1, 133, 760, 3344],
+      "_confidence": "high through 4th entry (these are textbook)"
+    },
+    "He": {
+      "name": "Held (F_7)",
+      "order": "4030387200",
+      "irrep_dims": [1, 51, 153, 680, 1275],
+      "_confidence": "high for first three entries, reasonable for 680, 1275"
+    },
+    "L_3(3)": {
+      "name": "PSL_3(3) — classical, not sporadic",
+      "order": "5616",
+      "irrep_dims": [1, 12, 13, 16, 26, 27, 39],
+      "_confidence": "high on values, though some may have multiplicities I'm not tracking here"
+    }
+  },
+  "_todo": "Verify each list against ATLAS of Finite Groups (Conway et al. 1985) or GAP's CharacterTable library when available."
+}

@@ -73,3 +73,17 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Contents: chain of derivations (j → head decomp → Hauptmoduln → bootstrap); the 5-row Happy Family table with both the direct-match and off-by-one pattern; the L_3(3)-is-classical-not-sporadic observation; the χ_3 data showing mixed-but-suggestive patterns; explicit list of six open questions.
 - Note is ~170 lines. Treats what we have as provisional (distinguishes established from conjectural clearly).
 - Next (iter 9): (d) add machine-readable centralizer-quotient irrep-dim data (B, Fi_24', HN, He, L_3(3)), extend `scripts/derive_char_values.py` to auto-check chi_3(pA), chi_4(pA), chi_6(pA) against those lists. This tests the happy_family note's open question #2 mechanically — either the pattern holds and we have a new observation, or it doesn't and we refine the story.
+
+## 2026-04-19 — iteration 9
+
+- Wrote `data/centralizer_quotient_irreps.json` with first several irrep dims of B, Fi_24', HN, He, L_3(3). Conservative lists (4-7 entries each); flagged as provisional pending ATLAS verification. Wikipedia only reliably confirmed the minimal non-trivial irrep for each group.
+- Wrote `scripts/pattern_check.py` that tags each chi_i(pA) with one of: direct (matches a listed irrep dim), offset-by-1, minus-chi2 (= some dim - chi_2), minus-T_1 (= some dim - T_{pA}_1), sum/product of two dims, or no-match.
+- Ran against 15 data points (5 classes × 3 irreps i=3,4,6):
+    - **13A is fully clean**: chi_3=16, chi_4=26, chi_6=39 all direct L_3(3) irrep-dim matches (3/3).
+    - **2A chi_4 = 1139374 is a direct Baby Monster irrep**. Specific, large, non-pigeon-holeable match.
+    - chi_3(7A) = 153 directly in He.
+    - chi_3(2A), chi_3(3A) follow "minus-chi_2" offset: each equals (next quotient irrep dim) - chi_2(pA).
+    - chi_3(5A) follows "minus-T_1" offset.
+    - chi_6 is no-match for every class except 13A — partly because our irrep lists are short; most of these 9M+ values are likely in B/HN/etc. but we haven't transcribed them.
+- Updated `notes/happy_family.md` section on higher irreps with the mechanical findings and a provisional conclusion: pattern extends beyond chi_2 but isn't a single simple rule.
+- Next (iter 10): options are (a) add class 11A (different eta-quotient family; requires new formula), (b) push to V^flat_6 / V^flat_7 Conway-Norton multiplicities, (c) extend centralizer_quotient_irreps lists by transcribing from ATLAS. Going with (b) since it keeps the computational flywheel self-contained.
