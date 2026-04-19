@@ -87,3 +87,20 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
     - chi_6 is no-match for every class except 13A — partly because our irrep lists are short; most of these 9M+ values are likely in B/HN/etc. but we haven't transcribed them.
 - Updated `notes/happy_family.md` section on higher irreps with the mechanical findings and a provisional conclusion: pattern extends beyond chi_2 but isn't a single simple rule.
 - Next (iter 10): options are (a) add class 11A (different eta-quotient family; requires new formula), (b) push to V^flat_6 / V^flat_7 Conway-Norton multiplicities, (c) extend centralizer_quotient_irreps lists by transcribing from ATLAS. Going with (b) since it keeps the computational flywheel self-contained.
+
+## 2026-04-19 — iteration 10
+
+- Tried (b) first — V^flat_6 multiplicities — but couldn't source them via web. Pivoted.
+- Added `compute_T_pB` to `scripts/eta_products.py`: T_{pB}(tau) = (eta/eta_p)^k + k (no Fricke-involution term). Same k = 24/(p-1) for p in {2,3,5,7,13}.
+- Extended `scripts/compute_and_verify_mt.py` to also compute pB series. Ten T_g series total now stored in data/mckay_thompson/ (1A implicit via j, plus 2A/2B/3A/3B/5A/5B/7A/7B/13A/13B).
+- Extended `scripts/derive_char_values.py` to bootstrap all 10 classes. Added STRUCTURAL_EXPECTATIONS entry for 2B (Co_1 prediction: chi_2(2B) = 275 = 276 - 1). MATCH.
+- **Key observation**: chi_2(pA) - chi_2(pB) = p^{12/(p-1)} exactly for every p:
+    - 2: 4371 - 275 = 4096 = 2^12
+    - 3: 782 - 53 = 729 = 3^6
+    - 5: 133 - 8 = 125 = 5^3
+    - 7: 50 - 1 = 49 = 7^2
+    - 13: 11 - (-2) = 13 = 13^1
+  This is tautological (the Fricke-involution term contributes exactly p^(k/2) at grade 1 of (eta_p/eta)^k since its leading coefficient is 1), but it's a satisfying cross-check: every bootstrap result is consistent with our eta-quotient formulas.
+- 2B's chi_2 = 275 and Co_1's smallest non-triv irrep 276 match up perfectly (off-by-one). Co_1 is the 24-dim Leech lattice automorphism group quotient; the 276-dim irrep comes from the symmetric square of the 24-dim rep.
+- Updated `notes/happy_family.md`: extended Happy Family table to 10 rows; added new section on pA-minus-pB Atkin-Lehner identity.
+- Next (iter 11): continue the non-pA prime classes (3C, 4A, 4B, 4C, 6A, ...), or attempt to source V^flat_6 multiplicities from a different angle (arxiv PDF, specific paper).

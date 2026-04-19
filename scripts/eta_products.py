@@ -81,6 +81,9 @@ def compute_T_pA(p: int, max_exponent: int) -> dict[int, int]:
 
     Returns {m: coeff of q^m} for m in [-1, max_exponent].
     Uses the eta-quotient formula in the moonshine normalization (q^0 term = 0).
+
+    Class pA corresponds to the Hauptmodul for Gamma_0(p)+, which is the
+    normalizer-enlarged modular group (adding the Fricke involution).
     """
     if p not in (2, 3, 5, 7, 13):
         raise ValueError(f"formula only valid for p in 2,3,5,7,13; got {p}")
@@ -105,11 +108,46 @@ def compute_T_pA(p: int, max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_pB(p: int, max_exponent: int) -> dict[int, int]:
+    """Compute the McKay-Thompson series T_{pB}(tau) for p in {2,3,5,7,13}.
+
+    Class pB corresponds to the Hauptmodul for Gamma_0(p) (without the Fricke
+    involution) rather than Gamma_0(p)+. The formula is the "half" of pA:
+
+        T_{pB}(tau) = (eta(tau)/eta(p*tau))^k + k,  k = 24/(p-1)
+
+    in the moonshine normalization. Coefficients can be negative at higher
+    grades (reflecting the character-value structure of class-pB elements).
+    """
+    if p not in (2, 3, 5, 7, 13):
+        raise ValueError(f"formula only valid for p in 2,3,5,7,13; got {p}")
+    k = 24 // (p - 1)
+    assert 24 % (p - 1) == 0
+
+    N = max_exponent + 2
+    A = phi_power(k, 1, N)
+    B = phi_power(k, p, N)
+    A_over_B = _mul(A, _invert_unit(B, N), N)
+
+    const = k
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        term_X = A_over_B[m + 1] if 0 <= m + 1 <= N else 0
+        term_C = const if m == 0 else 0
+        out[m] = term_X + term_C
+    return out
+
+
 if __name__ == "__main__":
-    # Quick self-check: reproduce known T_{2A}_1 = 4372.
-    t = compute_T_pA(2, 5)
-    assert t[-1] == 1, t
-    assert t[0] == 0, t
-    assert t[1] == 4372, t
-    assert t[2] == 96256, t
-    print("eta_products self-check: T_{2A} head matches (1, 0, 4372, 96256, ...).")
+    # Self-checks: T_{2A}_1 = 4372, T_{2B}_1 = 276 (1 + 275 = 1 + chi_2(2B);
+    # 275 = Co_1 smallest non-trivial irrep dim - 1).
+    t_2a = compute_T_pA(2, 5)
+    assert t_2a[-1] == 1
+    assert t_2a[0] == 0
+    assert t_2a[1] == 4372
+    assert t_2a[2] == 96256
+    t_2b = compute_T_pB(2, 5)
+    assert t_2b[-1] == 1
+    assert t_2b[0] == 0
+    assert t_2b[1] == 276, t_2b
+    print("eta_products self-check: T_{2A} head = (4372, 96256, ...); T_{2B} head = (276, ...).")

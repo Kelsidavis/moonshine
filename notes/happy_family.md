@@ -31,21 +31,56 @@ Every number in the Happy Family table below was derived inside this repo, start
 
 ## The Happy Family table (what our data produces)
 
-| p  | T_{pA}_1 | χ_2(pA) | Centralizer of pA | Centralizer / centre | min non-triv irrep d | relation |
-|----|----------|---------|-------------------|----------------------|----------------------|----------|
-| 2  | 4372     | **4371** | 2·B               | B (Baby Monster)     | 4371                 | χ_2 = d  |
-| 3  | 783      | **782**  | 3·Fi_24'          | Fi_24' (Fischer)     | 8671                 | χ_2 = 783 − 1, where 783 is a 3·Fi_24' irrep dim |
-| 5  | 134      | **133**  | 5·HN              | HN (Harada-Norton)   | 133                  | χ_2 = d  |
-| 7  | 51       | **50**   | 7·He              | He (Held)            | 51                   | χ_2 = d − 1 |
-| 13 | 12       | **11**   | 13·L_3(3)         | L_3(3) = PSL_3(𝔽_3)  | 12                   | χ_2 = d − 1 |
+Ten rows now (iter 10): for each prime p ∈ {2, 3, 5, 7, 13} the Monster has two classes pA, pB (plus possibly pC etc. for p ≤ 6). We've bootstrapped both A and B:
 
-Two sub-patterns:
+| class | χ_2(class) | Centralizer | Quotient structure | χ_2 relation |
+|-------|-----------|-------------|--------------------|--------------|
+| 2A    | **4371**   | 2·B | Baby Monster | = d(B) (direct) |
+| 2B    | **275**    | 2^{1+24}·Co_1 | Conway group Co_1 | = d(Co_1) − 1 = 276 − 1 |
+| 3A    | **782**    | 3·Fi_24' | Fischer (triple-cover irrep 783) | = 783 − 1 |
+| 3B    | **53**     | 3^{1+12}·2·Suz | Suzuki (via 2·Suz) | no clean match yet |
+| 5A    | **133**    | 5·HN | Harada-Norton | = d(HN) (direct) |
+| 5B    | **8**      | 5^{1+6}·2·J_2 | Hall-Janko J_2 | no clean match yet |
+| 7A    | **50**     | 7·He | Held | = d(He) − 1 = 51 − 1 |
+| 7B    | **1**      | 7^{1+4}·(3×2·S_7) | non-sporadic | small integer |
+| 13A   | **11**     | 13·L_3(3) | L_3(3) (classical) | = d(L_3(3)) − 1 = 12 − 1 |
+| 13B   | **−2**     | 13^{1+2}·small | non-sporadic | negative (first so far) |
+
+## The pA-minus-pB identity (iter 10)
+
+The pB Hauptmoduln have a strikingly simple closed form in our convention: the same formula as pA but without the Fricke-involution term,
+
+    T_{pA}(τ) = (η/η_p)^k + p^(k/2) (η_p/η)^k + k
+    T_{pB}(τ) = (η/η_p)^k + k                              (both with k = 24/(p−1))
+
+Subtracting,
+
+    T_{pA}(τ) − T_{pB}(τ) = p^(k/2) · (η_p/η)^k = p^(k/2) · (q + O(q²)).
+
+The grade-1 coefficient of (η_p/η)^k is 1, so extracting χ_2 from T_(g)_1 = 1 + χ_2(g) gives
+
+    **χ_2(pA) − χ_2(pB) = p^(k/2) = p^(12/(p−1)).**
+
+Our bootstrap confirms this in every row:
+
+| p | χ_2(pA) | χ_2(pB) | difference | p^(12/(p−1)) |
+|---|---------|---------|------------|--------------|
+| 2 | 4371    | 275     | 4096       | 2¹² = 4096   |
+| 3 | 782     | 53      | 729        | 3⁶ = 729     |
+| 5 | 133     | 8       | 125        | 5³ = 125     |
+| 7 | 50      | 1       | 49         | 7² = 49      |
+| 13| 11      | −2      | 13         | 13¹ = 13     |
+
+This is exact by construction — it is the Atkin–Lehner eigenvalue structure at grade 1 — but it's a clean fingerprint that our ten independent bootstrap computations are mutually consistent with the eta-quotient formulas.
+
+## Two sub-patterns for pA only
+
 - **Direct match** at p ∈ {2, 5}: χ_2(pA) equals the minimal non-trivial irrep dimension of the centralizer-quotient.
 - **Off-by-one** at p ∈ {3, 7, 13}: χ_2(pA) = (minimal dimension) − 1.
 
 The off-by-one at p = 3 is best understood through the triple cover 3·Fi_24': this has a 783-dim irrep on which the central 3 acts by a primitive cube root of unity. The real part of that action on the paired (ω, ω²) copies contributes (−1)·(dim of one copy) to the integer trace; the "-1" is this eigenvalue artefact rather than a missing representation.
 
-Similar explanations should apply for p = 7 (7·He has a 51-dim irrep with central 7 acting by primitive 7-th roots) and p = 13, but we haven't verified the eigenvalue structure directly — it's a conjecture at our level of detail.
+Similar explanations should apply for p = 7 (7·He has a 51-dim irrep with central 7 acting by primitive 7-th roots) and p = 13, but we haven't verified the eigenvalue structure directly.
 
 ## L_3(3) is *not* sporadic
 

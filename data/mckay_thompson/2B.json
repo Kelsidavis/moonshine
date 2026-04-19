@@ -1,0 +1,25 @@
+{
+  "_comment": "Monster McKay-Thompson series T_{2B}(tau). Hauptmodul for Gamma_0(2). Centralizer 2^{1+24}.Co_1; quotient Conway group Co_1.",
+  "_sources": [
+    "eta-product formula (scripts/eta_products.py)",
+    "Conway-Norton 1979: T_{pB}(tau) = (eta/eta_p)^k + k, k = 24/(p-1)"
+  ],
+  "class": "2B",
+  "normalizer_group": "Gamma_0(2)",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 276,
+    "2": -2048,
+    "3": 11202,
+    "4": -49152,
+    "5": 184024,
+    "6": -614400,
+    "7": 1881471,
+    "8": -5373952,
+    "9": 14478180,
+    "10": -37122048
+  },
+  "_computed_through": 10
+}

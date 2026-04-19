@@ -1,0 +1,25 @@
+{
+  "_comment": "Monster McKay-Thompson series T_{7B}(tau). Hauptmodul for Gamma_0(7). Centralizer 7^{1+4}.(3 x 2.S_7); quotient non-sporadic (involves A_7/S_7).",
+  "_sources": [
+    "eta-product formula (scripts/eta_products.py)",
+    "Conway-Norton 1979: T_{pB}(tau) = (eta/eta_p)^k + k, k = 24/(p-1)"
+  ],
+  "class": "7B",
+  "normalizer_group": "Gamma_0(7)",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 2,
+    "2": 8,
+    "3": -5,
+    "4": -4,
+    "5": -10,
+    "6": 12,
+    "7": -7,
+    "8": 8,
+    "9": 46,
+    "10": -36
+  },
+  "_computed_through": 10
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "Monster McKay-Thompson series T_{3B}(tau). Hauptmodul for Gamma_0(3). Centralizer 3^{1+12}.2.Suz; quotient Suzuki sporadic (via 2.Suz).",
+  "_sources": [
+    "eta-product formula (scripts/eta_products.py)",
+    "Conway-Norton 1979: T_{pB}(tau) = (eta/eta_p)^k + k, k = 24/(p-1)"
+  ],
+  "class": "3B",
+  "normalizer_group": "Gamma_0(3)",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 54,
+    "2": -76,
+    "3": -243,
+    "4": 1188,
+    "5": -1384,
+    "6": -2916,
+    "7": 11934,
+    "8": -11580,
+    "9": -21870,
+    "10": 79704
+  },
+  "_computed_through": 10
+}

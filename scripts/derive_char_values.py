@@ -51,6 +51,7 @@ STRUCTURAL_EXPECTATIONS: dict[str, dict[int, tuple[int, str]]] = {
     # of order-p elements on the centralizer's minimal faithful rep. Note
     # L_3(3) is classical, not sporadic; moonshine reaches beyond the sporadics.
     "2A": {2: (4371, "Baby Monster smallest non-trivial irrep (centralizer 2.B)")},
+    "2B": {2: (275, "= 276 - 1; Conway group Co_1 smallest non-trivial complex irrep is 276 (centralizer 2^{1+24}.Co_1)")},
     "3A": {2: (782, "= 783 - 1; 3.Fi_24' has a 783-dim irrep (Fischer group triple cover)")},
     "5A": {2: (133, "Harada-Norton smallest non-trivial irrep (centralizer 5.HN)")},
     "7A": {2: (50, "= 51 - 1; Held group smallest non-trivial complex irrep is 51 (centralizer 7.He)")},
@@ -130,7 +131,7 @@ def main() -> None:
     }
 
     results: dict[str, BootstrapResult] = {}
-    for cls in ("2A", "3A", "5A", "7A", "13A"):
+    for cls in ("2A", "2B", "3A", "3B", "5A", "5B", "7A", "7B", "13A", "13B"):
         results[cls] = bootstrap(cls, dims, decompositions)
 
     out_file = ROOT / "data" / "character_values_bootstrap.json"
