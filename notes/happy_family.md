@@ -69,6 +69,16 @@ T_{2B}: 1, 0, 276, -2048, 11202, -49152, 184024, -614400, ...
 
 This is an explicit form of the power-map relation (4A)² = 2B at the level of McKay-Thompson series — under the double-cover map a 4A-element squares to a 2B-element, and the τ → τ + 1/2 shift is the corresponding action on the upper half-plane. Expected generalization: for any power-map relation g^m ∈ h between classes of order mN and N, there should be an analogous shift identity T_g(τ) = ζ · T_h(τ + 1/N) with ζ a root of unity. Testable in future iterations if we can compute T_g for composite classes (6A, 8A, etc.).
 
+**Companion self-twist identity** (iter 18): T_{4B}(τ) is *odd* under the same half-period shift:
+
+```
+T_{4B}(τ + 1/2) = −T_{4B}(τ).
+```
+
+This is because all even-index coefficients of T_{4B} vanish (T_{4B}: 1, 0, 20, 0, −62, 0, 216, 0, −641, …). Verified through q^20 by `scripts/verify_4B_self_twist.py`. Counterpart to the (4A, 2B) identity — 4A maps to a *different* class under the half-shift, while 4B maps to itself with a sign flip. Corresponds to the modular-group structure: T_{4B} is for Γ₀(4) (which contains the half-shift-swap identity), while T_{4A} is for Γ₀(4)+ (pair with 2B).
+
+Remarkably, this "self-odd" property holds *only* for T_{4B} among our 12 Hauptmoduln — T_{2A}, T_{2B}, T_{3A}, T_{3B}, T_{5A}, T_{5B}, T_{7A}, T_{7B}, T_{13A}, T_{13B} all have non-zero even-index coefficients. The half-period shift τ → τ + 1/2 is adapted to the 2-local structure, which only 4B's Hauptmodul (at level 4 without Fricke) is compatible with in this direct way.
+
 ## The pA-minus-pB identity (iter 10)
 
 The pB Hauptmoduln have a strikingly simple closed form in our convention: the same formula as pA but without the Fricke-involution term,

@@ -181,3 +181,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - README now lists: all 17 iterations of output organized by directory; the headline results (13-class partial char table, Happy Family pattern, Atkin-Lehner multiplier identity, 4A-2B sign-twist); the boundary of our machinery; what's still open.
 - This is a "checkpoint" iteration. Useful before drifting into speculative next directions.
 - Next (iter 18): with README up to date, resume computational progress. Options: (a) attempt 8A via (eta(4tau)^2 / (eta(2tau)eta(8tau)))^{12} (q^{-1} leading verified), (b) dig deeper on chi_5/chi_7 via more creative constraints (e.g. using column orthogonality estimates from centralizer sizes), (c) look at mock modular forms as an umbral moonshine onramp.
+
+## 2026-04-19 — iteration 18
+
+- Noticed T_{4B}(tau) has zero coefficient at every even q-power (beyond q^{-1}).
+- Proved identity T_{4B}(tau + 1/2) = -T_{4B}(tau) via `scripts/verify_4B_self_twist.py`. Verified through q^20.
+- Companion to iter-15 identity: T_{4A} maps to -T_{2B}; T_{4B} maps to -itself under same half-shift.
+- This "self-odd" property holds ONLY for T_{4B} among our 12 Hauptmoduln. T_{2A}, T_{2B}, T_{3A}, T_{3B}, ..., T_{13B} all have nonzero even-index coefficients. 4B's Hauptmodul (Gamma_0(4) without Fricke) is adapted to the 2-local structure in a special way.
+- Updated notes/happy_family.md with the companion identity.
+- Next (iter 19): explore (a) more half-shift behaviors for other classes (τ → τ + 1/3 for 3A/3B, τ → τ + 1/5 for 5-classes), or (b) try 8A via candidate formula.
