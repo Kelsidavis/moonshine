@@ -20,7 +20,7 @@ DIMS_FILE = ROOT / "data" / "monster_irrep_dims_partial.json"
 OUT_CSV = ROOT / "data" / "monster_character_partial.csv"
 
 
-CLASSES = ["1A", "2A", "2B", "3A", "3B", "5A", "5B", "7A", "7B", "13A", "13B"]
+CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "7A", "7B", "13A", "13B"]
 IRREPS = [1, 2, 3, 4, 6]  # chi_5, chi_7 currently underdetermined
 
 

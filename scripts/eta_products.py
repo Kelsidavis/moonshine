@@ -108,6 +108,58 @@ def compute_T_pA(p: int, max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_4A(max_exponent: int) -> dict[int, int]:
+    """Compute T_{4A}(tau), the Hauptmodul for Gamma_0(4)+.
+
+    Formula (derivation: Conway-Norton convention, using the level-4 analog of
+    the prime case with k = 24/gcd(N-1, 24) = 8 and Fricke coefficient N^(k/2) = 256):
+
+        T_{4A}(tau) = (eta(tau)/eta(4*tau))^8 + 256 * (eta(4*tau)/eta(tau))^8 + 8
+
+    Cross-check: T_{4A}_1 = 276 should equal T_{2B}_1, since (4A)^2 = 2B and the
+    grade-1 moonshine character often coincides for power-related classes. This
+    matches Conway-Norton Table 3.
+    """
+    k = 8
+    N_order = max_exponent + 2
+    A = phi_power(k, 1, N_order)
+    B = phi_power(k, 4, N_order)
+    A_over_B = _mul(A, _invert_unit(B, N_order), N_order)
+    B_over_A = _mul(B, _invert_unit(A, N_order), N_order)
+
+    mult = 4 ** (k // 2)  # 256
+    const = k  # 8
+
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        term_X = A_over_B[m + 1] if 0 <= m + 1 <= N_order else 0
+        term_Y = mult * B_over_A[m - 1] if m - 1 >= 0 and m - 1 <= N_order else 0
+        term_C = const if m == 0 else 0
+        out[m] = term_X + term_Y + term_C
+    return out
+
+
+def compute_T_4B(max_exponent: int) -> dict[int, int]:
+    """T_{4B}(tau), the Hauptmodul for Gamma_0(4) (no Fricke involution).
+
+        T_{4B}(tau) = (eta(tau)/eta(4*tau))^8 + 8
+    """
+    k = 8
+    N_order = max_exponent + 2
+    A = phi_power(k, 1, N_order)
+    B = phi_power(k, 4, N_order)
+    A_over_B = _mul(A, _invert_unit(B, N_order), N_order)
+
+    const = k
+
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        term_X = A_over_B[m + 1] if 0 <= m + 1 <= N_order else 0
+        term_C = const if m == 0 else 0
+        out[m] = term_X + term_C
+    return out
+
+
 def compute_T_pB(p: int, max_exponent: int) -> dict[int, int]:
     """Compute the McKay-Thompson series T_{pB}(tau) for p in {2,3,5,7,13}.
 

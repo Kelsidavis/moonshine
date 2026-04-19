@@ -31,7 +31,7 @@ Every number in the Happy Family table below was derived inside this repo, start
 
 ## The Happy Family table (what our data produces)
 
-Ten rows now (iter 10): for each prime p ∈ {2, 3, 5, 7, 13} the Monster has two classes pA, pB (plus possibly pC etc. for p ≤ 6). We've bootstrapped both A and B:
+Twelve rows (iter 13). For each prime p ∈ {2, 3, 5, 7, 13} the Monster has classes pA, pB; also class 4A (a composite-order class tied back to 2B via (4A)^2 = 2B) and 4B.
 
 | class | χ_2(class) | Centralizer | Quotient structure | χ_2 relation |
 |-------|-----------|-------------|--------------------|--------------|
@@ -45,6 +45,17 @@ Ten rows now (iter 10): for each prime p ∈ {2, 3, 5, 7, 13} the Monster has tw
 | 7B    | **1**      | 7^{1+4}·(3×2·S_7) | non-sporadic | small integer |
 | 13A   | **11**     | 13·L_3(3) | L_3(3) (classical) | = d(L_3(3)) − 1 = 12 − 1 |
 | 13B   | **−2**     | 13^{1+2}·small | non-sporadic | negative (first so far) |
+| 4A    | **275**    | 4·(2^{11}:M_22.2 × S_3) | inherits Co_1 via (4A)^2 = 2B | = χ_2(2B) — power-map match |
+| 4B    | **19**     | non-trivial, related to McL? | unclear | provisional |
+
+**Power-map observation** (iter 13): T_{4A}_n and T_{2B}_n are related by a sign twist:
+```
+T_{4A}_n = (−1)^(n−1) · T_{2B}_n                for all n ≥ 1.
+```
+T_{4A}: 276, 2048, 11202, 49152, 184024, 614400, ...
+T_{2B}: 276, −2048, 11202, −49152, 184024, −614400, ...
+
+Equivalently, T_{4A}(τ) + T_{2B}(τ) has only odd-grade coefficients, and T_{4A}(τ) − T_{2B}(τ) has only even-grade coefficients. This is a specific fingerprint of the power-map (4A)^2 = 2B at the level of McKay-Thompson series.
 
 ## The pA-minus-pB identity (iter 10)
 

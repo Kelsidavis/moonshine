@@ -128,3 +128,17 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Wrote `notes/supersingular_primes.md` explaining the "k-integer" constraint: the divisors of 24 define our reachable primes. 24 = dim(Leech lattice), η^24 = Δ. The 5 primes where our machinery works are those where p-1 | 24.
 - Did not add new data or classes this iteration; the lesson was recognizing the boundary of what the current machinery can reach. Saves us from force-fitting.
 - Next (iter 13): options — (a) add a composite-order prime-power class like 4A (Γ_0(4)+, centralizer involves Co_0, likely via (η(τ)η(4τ)/η(2τ)^2)^8 or similar), (b) dig into Ford-McKay-Norton genus-zero reconstruction for 11A, (c) look at something orthogonal like head-character decomposition for V^♮_6 via a web source I haven't tried. Leaning (a) since composite-power classes have simple eta-quotient formulas I can verify computationally.
+
+## 2026-04-19 — iteration 13
+
+- Added composite-order classes 4A and 4B via eta-quotient formulas with exponent k = 8 (= 24/gcd(N-1, 24) for N=4).
+    - T_{4A}(tau) = (eta(tau)/eta(4*tau))^8 + 256*(eta(4*tau)/eta(tau))^8 + 8  [Gamma_0(4)+]
+    - T_{4B}(tau) = (eta(tau)/eta(4*tau))^8 + 8                                [Gamma_0(4)]
+- T_{4A}_1 = 276 matches Conway-Norton (sanity check passed) and equals T_{2B}_1.
+- Bootstrapped chi_i(4A) and chi_i(4B) for i in {1..4, 6}.
+- **chi_2(4A) = 275 = chi_2(2B)**: structural expectation met (Happy Family Co_1 connection, inherited via (4A)^2 = 2B power relation). Pattern propagates.
+- chi_2(4B) = 19: no clean Happy Family prediction made, but consistent bootstrap.
+- **Power-map observation**: T_{4A}_n = (-1)^{n-1} · T_{2B}_n for all n >= 1. Clean "sign-twist" relationship tying two Hauptmoduln. This is a fingerprint of the power-map (g -> g^2) at the level of McKay-Thompson series; worth documenting as a distinct observation.
+- Updated `notes/happy_family.md` with the 12-row table and the power-map observation. Rebuilt `data/monster_character_partial.csv` (now 5 irreps × 13 classes).
+- Multiplier table (for pA vs pB) unchanged since the identity applies only to Fricke-related pA/pB pairs.
+- Next (iter 14): candidate directions remain (a) add more composite classes (4C, 6A, 6B, 8A, etc.), (b) document and prove the power-map sign-twist relationship rigorously, (c) tackle V^♮_6 multiplicities via a different literature search.

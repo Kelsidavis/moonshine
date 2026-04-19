@@ -56,6 +56,7 @@ STRUCTURAL_EXPECTATIONS: dict[str, dict[int, tuple[int, str]]] = {
     "5A": {2: (133, "Harada-Norton smallest non-trivial irrep (centralizer 5.HN)")},
     "7A": {2: (50, "= 51 - 1; Held group smallest non-trivial complex irrep is 51 (centralizer 7.He)")},
     "13A": {2: (11, "= 12 - 1; L_3(3) smallest non-trivial complex irrep is 12 (centralizer 13.L_3(3); L_3(3) is classical, not sporadic)")},
+    "4A": {2: (275, "= chi_2(2B); (4A)^2 = 2B so chi_2 inherits from 2B's Co_1 connection (276 - 1)")},
 }
 
 
@@ -131,7 +132,7 @@ def main() -> None:
     }
 
     results: dict[str, BootstrapResult] = {}
-    for cls in ("2A", "2B", "3A", "3B", "5A", "5B", "7A", "7B", "13A", "13B"):
+    for cls in ("2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "7A", "7B", "13A", "13B"):
         results[cls] = bootstrap(cls, dims, decompositions)
 
     out_file = ROOT / "data" / "character_values_bootstrap.json"

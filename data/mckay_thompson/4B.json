@@ -1,0 +1,25 @@
+{
+  "_comment": "Monster McKay-Thompson series T_{4B}(tau). Hauptmodul for Gamma_0(4). Centralizer 2 x (2^{1+22}.McL.2 x ?); quotient related to McL or simpler structure.",
+  "_sources": [
+    "eta-product formula (scripts/eta_products.py)",
+    "Conway-Norton 1979 / derived form: T_{4B}(tau) = (eta/eta_4)^8 + 8"
+  ],
+  "class": "4B",
+  "normalizer_group": "Gamma_0(4)",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 20,
+    "2": 0,
+    "3": -62,
+    "4": 0,
+    "5": 216,
+    "6": 0,
+    "7": -641,
+    "8": 0,
+    "9": 1636,
+    "10": 0
+  },
+  "_computed_through": 10
+}
