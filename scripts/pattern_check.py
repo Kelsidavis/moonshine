@@ -25,7 +25,9 @@ MT_DIR = ROOT / "data" / "mckay_thompson"
 
 CLASS_TO_QUOTIENT = {
     "2A": "B",
+    "2B": "Co_1",
     "3A": "Fi_24'",
+    "4A": "Co_1",  # inherits via (4A)^2 = 2B
     "5A": "HN",
     "7A": "He",
     "13A": "L_3(3)",
@@ -51,6 +53,8 @@ def classify(chi_val: int, chi_2: int, t_1: int, dims: list[int]) -> str:
         for e in dims:
             if chi_val == d + e:
                 return f"sum: {chi_val} = {d} + {e}"
+            if chi_val == d - e and e > 0 and d > e:
+                return f"diff: {chi_val} = {d} - {e}"
             if chi_val == d * e and d > 1 and e > 1:
                 return f"product: {chi_val} = {d} * {e}"
     return "no-match"

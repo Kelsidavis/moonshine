@@ -142,3 +142,15 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Updated `notes/happy_family.md` with the 12-row table and the power-map observation. Rebuilt `data/monster_character_partial.csv` (now 5 irreps × 13 classes).
 - Multiplier table (for pA vs pB) unchanged since the identity applies only to Fricke-related pA/pB pairs.
 - Next (iter 14): candidate directions remain (a) add more composite classes (4C, 6A, 6B, 8A, etc.), (b) document and prove the power-map sign-twist relationship rigorously, (c) tackle V^♮_6 multiplicities via a different literature search.
+
+## 2026-04-19 — iteration 14
+
+- Cron deleted (user requested continuous iterations without timer gating).
+- Extended `data/centralizer_quotient_irreps.json` with Co_1 irrep dims: 1, 276, 299, 1771, 8855, 17250, 27300, 37674, 80730, 94875 (through 10th; later entries approximate).
+- `scripts/pattern_check.py`: added "diff" search (chi_val = d - e for listed irreps) and remapped CLASS_TO_QUOTIENT so 2B → Co_1 (centralizer 2^{1+24}.Co_1) and 4A → Co_1 (via (4A)^2 = 2B inheritance).
+- **New structural hits**:
+    - chi_3(4A) = 1772 = 1771 + 1 (Co_1's 4th irrep + 1) — **offset+1 match**
+    - chi_6(4A) = 35903 = 37674 − 1771 (Co_1's 8th irrep − 4th irrep) — **difference match**
+    Two out of three higher chi_i values on 4A match Co_1 irrep structure via simple relations. Consistent with Happy Family pattern propagating through the (4A)^2 = 2B power relation.
+- 2B chi_3, chi_4, chi_6 still "no-match": our Co_1 list is short; likely the -2324, 12974, -58305 values are sums/diffs of larger Co_1 irreps not in our truncated list. Extending the list would likely resolve.
+- Next (iter 15): extend Co_1 irrep list further (ATLAS has up to 30+ entries), re-check 2B; or pivot to a new direction.

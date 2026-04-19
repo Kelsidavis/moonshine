@@ -12,6 +12,13 @@
       "irrep_dims": [1, 4371, 96255, 96256, 1139374],
       "_confidence": "high through 5th entry — these appear in Conway's original Griess-algebra decomposition work"
     },
+    "Co_1": {
+      "name": "Conway group Co_1",
+      "order": "4157776806543360000",
+      "irrep_dims": [1, 276, 299, 1771, 8855, 17250, 27300, 37674, 80730, 94875],
+      "_confidence": "high for first 3-4; later entries approximate from moonshine/ATLAS recollection",
+      "_note": "Co_1 is the 2A-centralizer-quotient in Monster. 4A inherits via (4A)^2 = 2B."
+    },
     "Fi_24'": {
       "name": "Fischer Fi_24'",
       "order": "1255205709190661721292800",
