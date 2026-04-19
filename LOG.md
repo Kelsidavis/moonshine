@@ -173,3 +173,11 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - The k=8 entry now fills in a gap between our previous integer-k values {24, 12, 6, 4, 2}. So our Atkin-Lehner machinery covers k in {24, 12, 8, 6, 4, 2} = all integer k's with 0 <= k <= 24 and k(N-1)=24 for some valid N.
 - Updated `notes/happy_family.md` multiplier table.
 - Next (iter 17): options — (a) look for other power-map identities analogous to T_{4A}(tau) = -T_{2B}(tau+1/2) that might hold between composite-order classes and their squares, (b) transcribe Conway-Norton T_{6A} to unblock 6A, (c) dig into chi_5/chi_7 disentanglement.
+
+## 2026-04-19 — iteration 17
+
+- Attempted to fetch T_{6A} coefficients from OEIS and arxiv — both blocked/wrong-paper.
+- Pivoted to consolidation: rewrote README.md to reflect current state.
+- README now lists: all 17 iterations of output organized by directory; the headline results (13-class partial char table, Happy Family pattern, Atkin-Lehner multiplier identity, 4A-2B sign-twist); the boundary of our machinery; what's still open.
+- This is a "checkpoint" iteration. Useful before drifting into speculative next directions.
+- Next (iter 18): with README up to date, resume computational progress. Options: (a) attempt 8A via (eta(4tau)^2 / (eta(2tau)eta(8tau)))^{12} (q^{-1} leading verified), (b) dig deeper on chi_5/chi_7 via more creative constraints (e.g. using column orthogonality estimates from centralizer sizes), (c) look at mock modular forms as an umbral moonshine onramp.
