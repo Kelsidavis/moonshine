@@ -190,3 +190,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - This "self-odd" property holds ONLY for T_{4B} among our 12 Hauptmoduln. T_{2A}, T_{2B}, T_{3A}, T_{3B}, ..., T_{13B} all have nonzero even-index coefficients. 4B's Hauptmodul (Gamma_0(4) without Fricke) is adapted to the 2-local structure in a special way.
 - Updated notes/happy_family.md with the companion identity.
 - Next (iter 19): explore (a) more half-shift behaviors for other classes (τ → τ + 1/3 for 3A/3B, τ → τ + 1/5 for 5-classes), or (b) try 8A via candidate formula.
+
+## 2026-04-19 — iteration 19
+
+- Attempted T_{6?} via (eta(2τ)eta(3τ)/[eta(τ)eta(6τ)])^12. Gave leading coefficients 78, 364, 1365, 4380, 12520, 32772, 80094, ...
+- T_1 = 78 is exactly Fi_22's smallest non-trivial complex irrep dimension. T_2 = 364 appears as Suz's 3rd complex irrep dim. Conflicting structural hints (Fi_22 vs Suz).
+- Wikipedia's Queen table says "T_3B and T_6B → Suzuki group 3.2.Suz", but our candidate T_1 = 78 matches Fi_22 not Suz. Possibilities: (a) formula is for a different order-6 class (maybe 6E or 6C, not 6B), (b) the centralizer-quotient match is more subtle than chi_2 = smallest irrep, (c) my memory of Conway-Norton values is off.
+- Without authoritative Conway-Norton table verification, not committing this candidate to the data directory. Documented the attempt in LOG for future reference.
+- Also checked mod-3 shift behaviors numerically (tau -> tau + 1/3). Not finding clean patterns analogous to the 4A/4B half-shift identities, because none of our Hauptmoduln have coefficients supported on a single residue class mod 3.
+- Next (iter 20): either (a) find a reliable Conway-Norton source for T_{6A}_1 or T_{6B}_1 to disambiguate, (b) shift to umbral moonshine (totally different framework), or (c) consolidate and stop.
