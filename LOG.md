@@ -261,3 +261,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - If this is correct, chi_2(9A) = 26. Not verified against an authoritative Conway-Norton value, so not committing to data/mckay_thompson/. Structural interpretation unclear (9A centralizer involves non-sporadic group structure).
 - Observation: there are MORE integer-N^{k/2} pairs than just N ∈ {2, 3, 4, 5, 7, 13}. N=9 (k=3), N=25 (k=1), potentially N=16 (k=??) etc. extend the framework to perfect-square N. Worth exploring if Conway-Norton data becomes available.
 - Next actions all blocked on getting authoritative Conway-Norton Table 3 access.
+
+## 2026-04-19 — iteration 25
+
+- scripts/run_all_checks.py: single-command verification suite. Runs 8 scripts in sequence:
+    j_invariant.py, mckay_check.py, compute_and_verify_mt.py, derive_char_values.py,
+    prove_multiplier_formulas.py, verify_sign_twist.py, verify_4B_self_twist.py, verify_mathieu_moonshine.py
+- All 8 pass. Project integrity verifiable end-to-end in one shot.
+- Updated README with how-to-run instruction.
+- 25 iterations. Stable stopping point; all claims computationally verified.
