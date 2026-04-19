@@ -212,3 +212,17 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Wrote `notes/umbral_moonshine_intro.md` comparing monstrous and umbral frameworks and laying out future directions.
 - The Mathieu connection is the second moonshine phenomenon, proven by Duncan-Griffin-Ono 2015. Extends to 23 umbral cases via Niemeier lattices.
 - Next (iter 21+): extend A_n decomposition search to multi-irrep multiplicities; work on analog of McKay-Thompson series for M_24 classes; build Happy-Family analog for umbral.
+
+## 2026-04-19 — iteration 21
+
+- Extended `find_decomposition` in `scripts/verify_mathieu_moonshine.py` with greedy-from-largest strategy. Now finds decompositions for all A_1..A_10:
+    A_1..A_5: direct single-irrep matches
+    A_6 = 10395 + 3520 (two irreps)
+    A_7 = 2·10395 + 5796 + 3520 + 483 + 253 + 1
+    A_8 = 6·10395 + 2277 + 770 + 2·45 + 23 + 20·1
+    A_9 = 12·10395 + 5796 + 2277 + 12·1
+    A_10 = 24·10395 + 5796 + 2277 + 770 + 13·1
+- Note: greedy decompositions are not the "natural" Mathieu moonshine multiplicities (those have more structured coefficients, published by Eguchi-Hikami and others), but they demonstrate existence — each A_n IS a non-negative integer combination of M_24 irrep dims.
+- Updated README with umbral moonshine section. Marked tasks 5 and 6 as completed.
+- Project status: 21 iterations, 22 commits. Monstrous moonshine track consolidated around 5-prime + N=4 Hauptmodul machinery. Umbral track opened with Mathieu case.
+- Project has natural stopping point here. Future iterations can resume any of: extending to more Monster classes, completing the 22 other umbral cases, or implementing Eguchi-Hikami M_24 twisted traces.

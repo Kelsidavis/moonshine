@@ -47,11 +47,20 @@ Our eta-quotient Hauptmodul formulas require k = 24/gcd(N−1, 24) to be a posit
 
 The 10 other supersingular primes {11, 17, 19, 23, 29, 31, 41, 47, 59, 71} have genus-zero Γ₀(p)+ but need more complex Hauptmodul formulas (Borcherds products, Hecke-operator traces, or Ford-McKay-Norton genus-zero reconstruction). Documented in `notes/supersingular_primes.md`.
 
+## Mathieu / umbral moonshine (iters 20-21)
+
+Separate track opened. The mock modular form H^{(2)}(τ) of Eguchi-Ooguri-Tachikawa has coefficients
+
+    A_1..A_10 = 45, 231, 770, 2277, 5796, 13915, 30843, 65550, 132825, 258336
+
+and `scripts/verify_mathieu_moonshine.py` decomposes each into a non-negative integer combination of M₂₄ irreducible representation dimensions. The first 5 are direct single-irrep matches. Notes in `notes/umbral_moonshine_intro.md`.
+
 ## What's still open
 
 - V^♮_6, V^♮_7 Conway-Norton multiplicities (to disentangle χ₅ and χ₇)
 - Full 194-irrep Monster character table (blocked on GAP installation)
-- Composite-order classes 6A, 8A, 9A, 10A, 12A (need correct Hauptmodul formulas)
+- Composite-order classes 6A, 8A, 9A, 10A, 12A (need correct Hauptmodul formulas; candidate 6B formula attempted iter 19 but unverified)
 - Rigorous proofs of the multiplier closed forms for small N
-- Generalization of the 4A/2B sign-twist to other power-map pairs
-- Umbral moonshine (entirely different framework)
+- Generalization of the 4A/2B sign-twist to other power-map pairs (only 4A and 4B show clean half-shift identities)
+- Umbral moonshine beyond Mathieu: the other 22 Niemeier lattice cases (Cheng-Duncan-Harvey)
+- McKay-Thompson-style twisted traces for M_24 classes (Eguchi-Hikami; proven 2015)

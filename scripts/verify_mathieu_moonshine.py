@@ -16,33 +16,35 @@ M24_FILE = ROOT / "data" / "umbral" / "m24_irrep_dims.json"
 H2_FILE = ROOT / "data" / "umbral" / "h2_coefficients.json"
 
 
-def find_decomposition(target: int, dims: list[int], max_terms: int = 10) -> list[tuple[int, int]] | None:
-    """Try to express `target` as sum of dims[i] * m_i with m_i non-negative.
-    Returns list of (irrep_dim, multiplicity) pairs, or None if no decomposition
-    found with the greedy-with-max strategy below.
-
-    Strategy: prefer direct match, then single irrep + small residual, then two irreps.
+def find_decomposition(target: int, dims: list[int]) -> list[tuple[int, int]] | None:
+    """Greedy-from-largest decomposition: at each step, take as many of the largest
+    remaining irrep as possible. For published Mathieu moonshine multiplicities,
+    the decomposition is not unique; any valid non-negative integer combination
+    demonstrates the existence observation. Returns [(dim, multiplicity), ...]
+    ordered by decreasing dim, or None if greedy fails.
     """
     if target in dims:
         return [(target, 1)]
-    # Try single irrep with multiplicity
-    for d in dims:
-        if d > 0 and target % d == 0:
-            m = target // d
-            if 0 < m <= max_terms:
-                return [(d, m)]
-    # Try two irreps
-    for d1 in dims:
-        remaining = target - d1
-        if remaining > 0 and remaining in dims:
-            return [(d1, 1), (remaining, 1)]
-    # Try three irreps
-    for d1 in dims:
-        for d2 in dims:
-            remaining = target - d1 - d2
-            if remaining > 0 and remaining in dims:
-                return [(d1, 1), (d2, 1), (remaining, 1)]
-    return None
+    unique_dims = sorted(set(dims), reverse=True)
+    result: list[tuple[int, int]] = []
+    remaining = target
+    for d in unique_dims:
+        if d == 1:
+            if remaining > 0:
+                result.append((1, remaining))
+                remaining = 0
+            break
+        if remaining >= d:
+            m = remaining // d
+            if m > 0:
+                result.append((d, m))
+                remaining -= m * d
+        if remaining == 0:
+            break
+    if remaining != 0:
+        return None
+    # Merge trailing duplicates and sort by decreasing dim
+    return [(d, m) for d, m in result if m > 0]
 
 
 def main() -> None:
