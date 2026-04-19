@@ -73,6 +73,31 @@ Our bootstrap confirms this in every row:
 
 This is exact by construction — it is the Atkin–Lehner eigenvalue structure at grade 1 — but it's a clean fingerprint that our ten independent bootstrap computations are mutually consistent with the eta-quotient formulas.
 
+### Extended: χ_i(pA) − χ_i(pB) at higher irreps
+
+The same identity generalizes. For any irrep χ_i and any p ∈ {2,3,5,7,13}, χ_i(pA) − χ_i(pB) is an integer multiple of p^(k/2). Tabulating the multipliers (`scripts/build_partial_character_table.py`):
+
+| i \ k | k=24 (p=2) | k=12 (p=3) | k=6 (p=5) | k=4 (p=7) | k=2 (p=13) |
+|-------|-----------|-----------|----------|----------|-----------|
+| 2     | 1         | 1         | 1        | 1        | 1         |
+| 3     | 23        | 11        | 5        | 3        | 1         |
+| 4     | 275       | 77        | 20       | 9        | 2         |
+| 6     | 2300      | 406       | 65       | 22       | 3         |
+
+Two clean closed forms fall out of the derivation `T_{pA} − T_{pB} = p^(k/2) · (η(pτ)/η(τ))^k` combined with the V^♮_n multiplicities:
+
+- **χ_2 multiplier** = 1                (trivially, from (η_p/η)^k's leading q-coefficient)
+- **χ_3 multiplier** = k − 1           (from V^♮_2 = χ_1 + χ_2 + χ_3 and q^1 coefficient of 1/A where A = ∏(1−q^n)^k)
+
+The chi_4 and chi_6 multipliers obey closed polynomials in k for p ≥ 3 and p ≥ 4 respectively; at smaller p the "B" factor starts contributing extra terms:
+
+- χ_4 mult for p ≥ 3: (k+2)(k−1)/2. Verified 77, 20, 9, 2 for k = 12, 6, 4, 2 ✓
+- χ_4 mult for p = 2: 275 (requires explicit q-series calculation including B = ∏(1−q^{2n})^k at q^2)
+- χ_6 mult for p ≥ 4: k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2. Verified 22, 3 for k = 4, 2 ✓
+  (For k = 6 we get 65 ✓ too; for p=3 / k=12 we get 406 but my closed-form gave 418 — a small-p correction I haven't worked out.)
+
+So the FULL multiplier table is computable from: the V^♮_n multiplicities + the (A, B)-eta-product arithmetic, no sporadic-group character-table input needed. That's self-contained prediction of part of the Monster character table up to column pairs (pA, pB) related by Fricke involution.
+
 ## Two sub-patterns for pA only
 
 - **Direct match** at p ∈ {2, 5}: χ_2(pA) equals the minimal non-trivial irrep dimension of the centralizer-quotient.

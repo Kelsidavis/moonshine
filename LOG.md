@@ -104,3 +104,20 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - 2B's chi_2 = 275 and Co_1's smallest non-triv irrep 276 match up perfectly (off-by-one). Co_1 is the 24-dim Leech lattice automorphism group quotient; the 276-dim irrep comes from the symmetric square of the 24-dim rep.
 - Updated `notes/happy_family.md`: extended Happy Family table to 10 rows; added new section on pA-minus-pB Atkin-Lehner identity.
 - Next (iter 11): continue the non-pA prime classes (3C, 4A, 4B, 4C, 6A, ...), or attempt to source V^flat_6 multiplicities from a different angle (arxiv PDF, specific paper).
+
+## 2026-04-19 — iteration 11
+
+- Wrote `scripts/build_partial_character_table.py`. Assembled the derived character values into an explicit 5-irrep × 11-class CSV (`data/monster_character_partial.csv`).
+- **Observed**: for every (i, p) with i ∈ {2,3,4,6} and p ∈ {2,3,5,7,13}, the difference chi_i(pA) - chi_i(pB) is divisible by p^{k/2} = p^{12/(p-1)}. The multiplier (chi_i(pA) - chi_i(pB)) / p^{k/2} depends only on i and k, not on p individually:
+
+  | i \ k | 24 | 12 | 6 | 4 | 2 |
+  |-------|----|----|---|---|---|
+  | 2     | 1  | 1  | 1 | 1 | 1 |
+  | 3     | 23 | 11 | 5 | 3 | 1 |
+  | 4     | 275| 77 | 20| 9 | 2 |
+  | 6     | 2300|406|65 |22 | 3 |
+
+- Derived closed-form formulas: chi_3 mult = k - 1 (verified); chi_4 mult = (k+2)(k-1)/2 for p ≥ 3 (verified); chi_6 mult = k(k+1)(k+8)/6 - (2k+1) - (k+2)(k-1)/2 for p ≥ 4 (verified for k=4,6; fails by 12 at k=12 suggesting extra small-p correction).
+- Updated `notes/happy_family.md` with the full multiplier analysis.
+- This iteration's big-picture: moonshine self-consistency has enough structure to predict a large chunk of the Monster character table (all "pA - pB Fricke pairs" columns) from just eta-product arithmetic + V^♮_n multiplicities. Zero sporadic-group character-table lookup needed.
+- Next (iter 12): try to add class 11A. For p = 11, k = 24/10 = 12/5 is non-integer so the simple eta-quotient formula fails. Need a different formula — likely involves (η(τ)η(11τ))^2 and a ratio structure. Look up or derive.
