@@ -226,3 +226,16 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Updated README with umbral moonshine section. Marked tasks 5 and 6 as completed.
 - Project status: 21 iterations, 22 commits. Monstrous moonshine track consolidated around 5-prime + N=4 Hauptmodul machinery. Umbral track opened with Mathieu case.
 - Project has natural stopping point here. Future iterations can resume any of: extending to more Monster classes, completing the 22 other umbral cases, or implementing Eguchi-Hikami M_24 twisted traces.
+
+## 2026-04-19 — iteration 22
+
+- Rigorous derivation of ALL multiplier closed forms. `scripts/prove_multiplier_formulas.py` now verifies each predicted multiplier against observed values programmatically:
+    chi_2 mult = 1 (all N)
+    chi_3 mult = k - 1 (all N)
+    chi_4 mult = (k+2)(k-1)/2 for N >= 3, (k-2)(k+1)/2 for N = 2
+    chi_6 mult = k(k+7)(k-1)/6 for N >= 4, k(k^2+6k-13)/6 for N = 3, k(k-1)(k+1)/6 for N = 2
+    (chi_5 + chi_7) mult = computed via (B/A)_4 and V^flat_5 structure
+- All 30 predictions (6 (N, k) pairs × 5 multipliers) match observed values exactly.
+- Derivation logic: (B/A)_n coefficients depend on N only through "when does B start contributing" — for B = prod(1-q^{Nm})^k, B_m = 0 for 0 < m < N. Small-N corrections to multipliers arise from B's low-order terms wrapping back to affect (B/A)_n at n ≥ N.
+- notes/happy_family.md rewritten to present the closed forms cleanly.
+- Future direction: disentangle chi_5 and chi_7 individually. Requires V^♮_6 Conway-Norton multiplicities — still unsourced.

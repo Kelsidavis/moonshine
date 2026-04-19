@@ -119,19 +119,30 @@ The same identity generalizes. For any irrep χ_i and any p ∈ {2,3,5,7,13}, χ
 
 Added column N=4 in iter 16: the composite class pair (4A, 4B) satisfies the same identity with `N = 4`, `k = 24/gcd(N−1, 24) = 8`. Multipliers 1, 7, 35, 140 all match closed-form predictions `c_2(8)=1, c_3(8)=k−1=7, c_4(8)=(k+2)(k−1)/2=35, c_6(8)=k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2 = 140`. The k=8 entry fills in a gap between our previous integer-k values {24, 12, 6, 4, 2}.
 
-Two clean closed forms fall out of the derivation `T_{pA} − T_{pB} = p^(k/2) · (η(pτ)/η(τ))^k` combined with the V^♮_n multiplicities:
+### Full closed-form derivation (iter 22)
 
-- **χ_2 multiplier** = 1                (trivially, from (η_p/η)^k's leading q-coefficient)
-- **χ_3 multiplier** = k − 1           (from V^♮_2 = χ_1 + χ_2 + χ_3 and q^1 coefficient of 1/A where A = ∏(1−q^n)^k)
+Starting from `T_{NA} − T_{NB} = N^(k/2) · q · (B/A)(q)` where A = ∏(1−q^m)^k and B = ∏(1−q^{Nm})^k, together with the V^♮_n multiplicities (Conway-Norton) we derive closed forms for every multiplier c_i(k, N) = (χ_i(NA) − χ_i(NB)) / N^(k/2):
 
-The chi_4 and chi_6 multipliers obey closed polynomials in k for p ≥ 3 and p ≥ 4 respectively; at smaller p the "B" factor starts contributing extra terms:
+**Universal (all N):**
+- **c_2(k, N) = 1**                            (from (B/A)_0 = 1)
+- **c_3(k, N) = k − 1**                        (from (B/A)_1 = k)
 
-- χ_4 mult for p ≥ 3: (k+2)(k−1)/2. Verified 77, 20, 9, 2 for k = 12, 6, 4, 2 ✓
-- χ_4 mult for p = 2: 275 (requires explicit q-series calculation including B = ∏(1−q^{2n})^k at q^2)
-- χ_6 mult for p ≥ 4: k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2. Verified 22, 3 for k = 4, 2 ✓
-  (For k = 6 we get 65 ✓ too; for p=3 / k=12 we get 406 but my closed-form gave 418 — a small-p correction I haven't worked out.)
+**N-dependent (corrections at small N from B's low-order terms):**
 
-So the FULL multiplier table is computable from: the V^♮_n multiplicities + the (A, B)-eta-product arithmetic, no sporadic-group character-table input needed. That's self-contained prediction of part of the Monster character table up to column pairs (pA, pB) related by Fricke involution.
+- **c_4(k, N)**
+  - for N ≥ 3:  (k+2)(k−1)/2
+  - for N = 2:  (k−2)(k+1)/2    (difference from "N ≥ 3" form: −k, from B_2 = −k at N=2)
+
+- **c_6(k, N)**
+  - for N ≥ 4:  k(k+7)(k−1)/6
+  - for N = 3:  k(k² + 6k − 13)/6        (correction −k from B_3 = −k at N=3)
+  - for N = 2:  k(k−1)(k+1)/6             (combined corrections from B_2 and B_4 at N=2)
+
+- **c_{5+7}(k, N)** — the combined (χ_5 + χ_7) multiplier, derived from `(B/A)_4` and V^♮_5 = 4χ_1 + 5χ_2 + 3χ_3 + 2χ_4 + χ_5 + χ_6 + χ_7. Since χ_5 and χ_7 first appear simultaneously at grade 5, they can only be disentangled with a second equation (e.g. V^♮_6 multiplicities, not yet transcribed). Computationally verified at all 6 (N, k) pairs via `scripts/prove_multiplier_formulas.py`: 15202, 1793, 482, 190, 51, 5.
+
+**Verification**: `scripts/prove_multiplier_formulas.py` asserts each predicted multiplier against observed values. All 30 predictions (6 (N, k) pairs × 5 multipliers = 30 — including c_{5+7}) match exactly.
+
+This is self-contained prediction of part of the Monster character table up to column pairs (NA, NB) related by Fricke involution — no sporadic character-table input needed.
 
 ## Two sub-patterns for pA only
 
