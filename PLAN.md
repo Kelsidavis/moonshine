@@ -51,16 +51,19 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 - **P1.1 done** (iter 1): j-invariant from E₄, E₆, Δ; first 12 coeffs match OEIS A000521; stored to q⁵⁰.
 - **P1.2 partial** (iter 2): 7 of 194 irrep dims acquired. Full table blocked — no web source exposes beyond r₇, GAP/Sage not installed locally. Deferred until user installs GAP or a fuller source is found.
-- **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1, 2, 3, 4, 5 all verified from our own computed j-coefficients and the head irrep dimensions. Multiplicity table stored in `data/head_character_decomposition.json`. This is McKay's observation, extended four grades further — all from first principles within this repo.
+- **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1..5 verified from our j-coefficients and head irrep dimensions.
+- **P1.4 started — 2A class** (iter 4): Transcribed first 5 coefficients of T_{2A}(τ) (Hauptmodul for Γ₀(2)⁺). Derived four Monster character values on class 2A purely by bootstrap consistency: χ₁(2A)=1, χ₂(2A)=4371 (= Baby Monster's smallest non-trivial irrep dim — structurally meaningful!), χ₃(2A)=91884, χ₄(2A)=1139374, χ₆(2A)=9362495. Remaining linear constraint: χ₅(2A) + χ₇(2A) = 62489366. Stored in `data/character_values_2A.json`.
 
 ## Next action
 
-Three candidate directions, roughly ordered by ROI given the current blocker:
+**Immediate**: disentangle χ₅(2A) and χ₇(2A).
 
-1. **P1.4 start — McKay-Thompson series for class 2A** (recommended). The T_g series for non-identity classes are the whole point of Conway-Norton: each is conjectured to be the Hauptmodul of a specific genus-zero subgroup of SL₂(ℝ). The 2A series T_{2A}(τ) has published q-expansion starting q⁻¹ + 4372 q + 96256 q² + 1240002 q³ + ... and corresponds to the genus-zero group Γ_0(2)+. Transcribe the first ~20 coefficients from a published source (Conway-Norton Table 3, or Ford-McKay-Norton 1994), store as `data/mckay_thompson/2A.json`, and verify structural properties we *can* check without needing to compute T_g from scratch: integer coefficients, correct leading behavior, match against character-twist 1+4371 = 4372 (head character on 2A-class).
+Need one more independent equation in those two unknowns. Two candidate paths:
 
-2. **Head irreps characters on class 2A** — use the fact that Monster chi_1..chi_7 restricted to class 2A take specific integer values (1, 4371, -28, 275, -53008, 87038, 250810 or similar — need to verify against a source). If we have these, we can compute the 2A-twist of V^♮_n for n ≤ 5 using the multiplicities already stored, and compare to the 2A McKay-Thompson coefficients. This is another first-principles consistency check for moonshine.
+- (a) Transcribe Conway-Norton V^♮_6 multiplicities and T_{2A}_6. V^♮_6 almost certainly involves χ₅, χ₇, and introduces χ₈; so the n=6 equation has three unknowns (χ₅, χ₇, χ₈). Combined with n=5 that's 2 equations in 3 unknowns — still underdetermined, but it pushes the boundary forward.
+- (b) Do the same bootstrap for a second conjugacy class (e.g. 3A, T_{3A} Hauptmodul for Γ₀(3)+). At n=5 we'd recover χ₅(3A) + χ₇(3A) = (something). That doesn't directly help disentangle χ₅(2A) vs χ₇(2A), but sets up orthogonality relations from the character table that constrain all of it globally.
+- (c) Accept one transcribed external value and call it done. e.g. Conway-Norton Table A lists χ_i values; record χ_5(2A) externally and derive χ_7(2A) algebraically.
 
-3. **Unblock P1.2** — ask the user whether to `brew install gap` (~200MB, a few minutes). Worth doing once; unlocks everything downstream. Frame the ask next time and let the user decide.
+Going with (a) next iteration: cleaner, stays inside the moonshine framework, and generates more data anyway.
 
-Going with track 1 next iteration — it's reproducible from transcribed published data and doesn't require any new infrastructure.
+**Parallel track**: if user agrees, `brew install gap` and use CharacterTable("M"). Unblocks everything including direct verification of derived χᵢ(2A) values.

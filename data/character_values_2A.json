@@ -1,0 +1,17 @@
+{
+  "_comment": "Monster irrep character values on conjugacy class 2A, derived by consistency with T_{2A} coefficients and Conway-Norton head multiplicities. See scripts/derive_char_2a.py.",
+  "class": "2A",
+  "derived": {
+    "1": 1,
+    "2": 4371,
+    "3": 91884,
+    "4": 1139374,
+    "6": 9362495
+  },
+  "underdetermined": {
+    "5": {
+      "constraint": "chi_5(2A) + chi_7(2A) = residual at n=5",
+      "sourced_from": "needs n>=6 data or external character table lookup"
+    }
+  }
+}

@@ -29,3 +29,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Extended `scripts/mckay_check.py` to verify all 5 decompositions. Result: V^♮_1..V^♮_5 each reconstructed exactly from head irrep dimensions × published multiplicities, matching j-coefficients computed in iteration 1. Four grades beyond McKay's original n=1 observation.
 - Specifically verified: j_5 = 333202640600 = 4·1 + 5·196883 + 3·21296876 + 2·842609326 + 18538750076 + 19360062527 + 293553734298.
 - Next (iteration 4): start P1.4 — transcribe first ~20 coefficients of the 2A McKay-Thompson series T_{2A}(tau) and store as structured data; set up the scaffold for all 194 McKay-Thompson series.
+
+## 2026-04-19 — iteration 4
+
+- Started P1.4 with class 2A. Transcribed first 5 coefficients of T_{2A}(tau): 4372, 96256, 1240002, 10698752, 74428120 (Conway-Norton 1979 Table 3 / OEIS A007267). Stored in `data/mckay_thompson/2A.json`.
+- Wrote `scripts/derive_char_2a.py`: back-substitutes T_{2A} coefficients through the Conway-Norton V^♮_n decompositions to recover Monster character values on class 2A. Each new grade introduces exactly one new irrep for n ≤ 4, so n=1..4 each solve for one character value. n=5 introduces chi_5 and chi_7 together → one equation in two unknowns.
+- Derived: chi_1(2A)=1, chi_2(2A)=4371, chi_3(2A)=91884, chi_4(2A)=1139374, chi_6(2A)=9362495. Stored in `data/character_values_2A.json`.
+- chi_2(2A) = 4371 matches the dimension of the Baby Monster's smallest non-trivial complex irrep. Structurally expected (2A centralizer is 2.B), but we derived it from moonshine self-consistency without ever touching a Baby Monster table. Nice.
+- Remaining constraint: chi_5(2A) + chi_7(2A) = 62489366.
+- Next (iter 5): transcribe V^♮_6 multiplicities and T_{2A}_6 to push chi_5, chi_7, chi_8 determination forward. Also consider asking user about installing GAP.
