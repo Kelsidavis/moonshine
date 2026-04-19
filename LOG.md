@@ -253,3 +253,11 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
   Each column corresponds to a specific modular function on Gamma_0(N) — the "Fricke-twist part" of T_{NA} - T_{NB}.
 - This completes the structural picture: the entire multiplier table is a quadratic/triangular function of (B/A) coefficients + V^flat multiplicities. No guesswork; everything derivable.
 - Project has natural stopping point with 23 iterations, rigorous multiplier analysis, 13-class bootstrap, Mathieu moonshine opened.
+
+## 2026-04-19 — iteration 24
+
+- Explored N = 9 (= 3² perfect square). For the eta-quotient formula with k = 24/gcd(8, 24) = 3: N^{k/2} = 9^{1.5} = 27 happens to be integer (because N is a perfect square). This extends our integer-k^{N} machinery beyond the {2, 3, 4, 5, 7, 13} set.
+- Candidate formula: T_{9A}(tau) = (eta/eta_9)^3 + 27*(eta_9/eta)^3 + 3. Computed coefficients: 1, 0, 27, 86, 243, 594, 1370, 2916, 5967, 11586, 21870, ...
+- If this is correct, chi_2(9A) = 26. Not verified against an authoritative Conway-Norton value, so not committing to data/mckay_thompson/. Structural interpretation unclear (9A centralizer involves non-sporadic group structure).
+- Observation: there are MORE integer-N^{k/2} pairs than just N ∈ {2, 3, 4, 5, 7, 13}. N=9 (k=3), N=25 (k=1), potentially N=16 (k=??) etc. extend the framework to perfect-square N. Worth exploring if Conway-Norton data becomes available.
+- Next actions all blocked on getting authoritative Conway-Norton Table 3 access.
