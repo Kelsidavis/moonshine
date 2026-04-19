@@ -66,3 +66,10 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - **Off-by-one sub-pattern**: direct match at p in {2,5}, off-by-one at p in {3,7,13}. Likely reflects the eigenvalue structure of an order-p element acting on the centralizer's minimal faithful rep.
 - **L_3(3) is classical, not sporadic** — moonshine's Happy Family pattern extends *past* the 20 sporadic groups into simple groups generally. This is a new observation for us (Conway's original framing was sporadic-focused).
 - Updated PLAN/LOG. Decided next iteration focuses on synthesis: write notes/happy_family.md to lock in what we've understood before drifting.
+
+## 2026-04-19 — iteration 8
+
+- Wrote `notes/happy_family.md`: first real synthesis document.
+- Contents: chain of derivations (j → head decomp → Hauptmoduln → bootstrap); the 5-row Happy Family table with both the direct-match and off-by-one pattern; the L_3(3)-is-classical-not-sporadic observation; the χ_3 data showing mixed-but-suggestive patterns; explicit list of six open questions.
+- Note is ~170 lines. Treats what we have as provisional (distinguishes established from conjectural clearly).
+- Next (iter 9): (d) add machine-readable centralizer-quotient irrep-dim data (B, Fi_24', HN, He, L_3(3)), extend `scripts/derive_char_values.py` to auto-check chi_3(pA), chi_4(pA), chi_6(pA) against those lists. This tests the happy_family note's open question #2 mechanically — either the pattern holds and we have a new observation, or it doesn't and we refine the story.

@@ -67,15 +67,15 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 ## Next action
 
-Three directions, pick one next iter:
+- **(c) done** (iter 8): `notes/happy_family.md` consolidates the pattern, the derivation chain, and the open questions. First real synthesis document.
 
-- (a) **Add class 11A** (p = 11, but 24/(p-1) = 24/10 = 12/5 is non-integer so the simple eta-quotient formula does *not* apply directly). Need a different form — Conway-Norton express the N = 11A Hauptmodul as (η(τ)η(11τ))^2 · (something) or via a different eta product. Look this up or derive. Same for 11B, 17A, 19A, 23A, 29A, 31A, 41A, 47A, 59A, 71A — the remaining primes in the Monster's supersingular list. Each gives another Happy Family row.
+- **(d) — programmatic verification of centralizer-quotient pattern** (recommended next): add `data/centralizer_quotient_irreps.json` listing the first several irrep dims of B, Fi_24', HN, He, L_3(3). Then extend `scripts/derive_char_values.py` to check χ_3(pA), χ_4(pA), χ_6(pA) against these lists automatically and flag the match pattern. This tests the note's open question #2 without further manual work.
 
-- (b) **Push grade 6-7 for existing classes**. Need V^♮_6, V^♮_7 Conway-Norton multiplicities. Then disentangle χ₅, χ₇, χ₈. The structural payoff: more character-value predictions, and potentially cross-class checks via character-table column orthogonality (partial sums).
+- **(a) — 11A and other supersingular primes**: for p ∈ {11, 17, 19, 23, 29, 31, 41, 47, 59, 71}, k = 24/(p-1) isn't an integer so the simple closed-form fails. Need Conway-Norton's explicit Hauptmoduln — these are expressible as eta quotients of different shape (e.g. T_{11A}(τ) = η(τ)²η(11τ)² · (Dedekind ratio) + …). Transcribe or derive one at a time.
 
-- (c) **Consolidate Happy Family insight into a structured document**. The off-by-one pattern, the 13A → L₃(3) extension, the implicit claim that "moonshine Hauptmoduln ↔ minimal irreps of almost-simple centralizer quotients" — this is worth a focused exposition. Write `notes/happy_family.md` with the table, formulas, derivations, and open questions. This is P4.1 (synthesis) in miniature, starting early because we have material.
+- **(b) — push to grade 6-7** for existing classes: needs V^♮_6 multiplicities. Gets us to χ_8, disentangles χ_5/χ_7. Probably worth doing after (d).
 
-Going with (c) next iteration. Then (a) after that. The synthesis step is cheap and locks in what we understand before drift.
+Going with (d) next iteration — it's cheap, builds on what we have, and answers open question #2 of the happy_family note directly.
 
 ## Open questions for future iterations
 
