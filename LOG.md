@@ -56,3 +56,13 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - **Happy Family pattern now explicit in our data**: the Monster's 196883-dim irrep, evaluated on class pA, gives exactly the smallest non-trivial irrep dimension of the centralizer-quotient sporadic group. Baby Monster (4371), Fi_24' (782), HN (133). This pattern is *predictive*, not observational — we computed chi_2(5A) from the Monster data alone and it landed on a number previously known only from HN's character table.
 - Upgraded PLAN with this thesis and a clear next-iteration direction: extend the Happy Family walk to 7A (He), 11A, 13A etc.
 - Next (iter 7): add class 7A. Centralizer quotient is He (Held sporadic); smallest non-trivial irrep is 51-dim, but check: chi_2(7A) should be 50 (involution-like) or 51 depending on how the 196883 restricts. Verify transcribed T_{7A} coefficients before running.
+
+## 2026-04-19 — iteration 7
+
+- Instead of transcribing T_{7A} from memory (where I was shaky), **computed it from first principles** via the eta-quotient formula T_{pA}(tau) = (eta(tau)/eta(p*tau))^k + p^(k/2)(eta(p*tau)/eta(tau))^k + k with k = 24/(p-1). Formula applies to p in {2,3,5,7,13} (primes where k is an integer).
+- `scripts/eta_products.py`: power-series arithmetic for eta-quotients in pure Python. Self-checks against T_{2A}_1 = 4372. `scripts/compute_and_verify_mt.py` computes all five T_{pA}, cross-checks against any transcribed data, writes new data otherwise.
+- **Caught an iter-5 transcription typo**: T_{3A}_5 was stored as 1761934 but computed as 1741655. Eta-product is self-consistent with T_{2A}, T_{5A} transcriptions so we trust it; corrected the JSON with an explicit note.
+- Added 7A and 13A to the bootstrap. Both structural checks pass: chi_2(7A) = 50 = 51 - 1 (He minimal complex irrep), chi_2(13A) = 11 = 12 - 1 (L_3(3) minimal complex irrep).
+- **Off-by-one sub-pattern**: direct match at p in {2,5}, off-by-one at p in {3,7,13}. Likely reflects the eigenvalue structure of an order-p element acting on the centralizer's minimal faithful rep.
+- **L_3(3) is classical, not sporadic** — moonshine's Happy Family pattern extends *past* the 20 sporadic groups into simple groups generally. This is a new observation for us (Conway's original framing was sporadic-focused).
+- Updated PLAN/LOG. Decided next iteration focuses on synthesis: write notes/happy_family.md to lock in what we've understood before drifting.

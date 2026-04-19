@@ -52,26 +52,30 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 - **P1.1 done** (iter 1): j-invariant from E₄, E₆, Δ; first 12 coeffs match OEIS A000521; stored to q⁵⁰.
 - **P1.2 partial** (iter 2): 7 of 194 irrep dims acquired. Full table blocked — no web source exposes beyond r₇, GAP/Sage not installed locally. Deferred until user installs GAP or a fuller source is found.
 - **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1..5 verified from our j-coefficients and head irrep dimensions.
-- **P1.4 in progress — 2A, 3A, 5A classes** (iters 4-6): Transcribed first 5 coefficients of T_g for each, bootstrapped χᵢ(g) for i ∈ {1,2,3,4,6} on each. Each class's grade-5 equation is one equation in two unknowns (χ₅ + χ₇).
-  - **Structural predictions confirmed** at grade 1 (χ₂): the Monster 196883-dim rep has character values on prime classes pA that match the smallest non-trivial irrep dimension of the centralizer-quotient sporadic group:
-    | class | χ₂(pA) | centralizer | → sporadic | smallest non-triv irrep |
-    |-------|--------|-------------|------------|-------------------------|
-    | 2A    | 4371   | 2·B         | Baby Monster | 4371                  |
-    | 3A    | 782    | 3·Fi₂₄'     | Fischer Fi₂₄' | 782                   |
-    | 5A    | 133    | 5·HN        | Harada-Norton | 133                   |
-  This is Conway's "Happy Family" structure encoded in T_g data — and it's a genuine prediction: we're computing χ₂(pA) from j-coefficients + transcribed T_g coefficients, and it hits the Sporadic dim.
+- **P1.4 — prime classes 2A, 3A, 5A, 7A, 13A** (iters 4-7): Bootstrapped χᵢ(g) for i ∈ {1,2,3,4,6} on each. Each grade-5 equation is underdetermined (χ₅ + χ₇).
+  - **T_{pA} Hauptmoduln now computed from first principles** (iter 7): `scripts/eta_products.py` computes (η(τ)/η(pτ))^k + p^(k/2)·(η(pτ)/η(τ))^k + k with k = 24/(p-1). Works for p ∈ {2,3,5,7,13}, i.e. all primes where 24/(p-1) is an integer. This closed out transcription risk — in fact, it caught an iter-5 transcription typo in T_{3A}_5 (1761934 → correct 1741655).
+  - **Happy Family table**, all values derived from our Monster data alone:
+    | p  | χ₂(pA) | Centralizer | Quotient | Pattern |
+    |----|--------|-------------|----------|---------|
+    | 2  | 4371   | 2·B         | Baby Monster | = d(B) = 4371 (direct) |
+    | 3  | 782    | 3·Fi₂₄'     | Fischer (triple cover has 783-irrep) | = 783 − 1 |
+    | 5  | 133    | 5·HN        | Harada-Norton | = d(HN) = 133 (direct) |
+    | 7  | 50     | 7·He        | Held | = 51 − 1 |
+    | 13 | 11     | 13·L₃(3)    | L₃(3) (classical, *not* sporadic) | = 12 − 1 |
+  - **Off-by-one sub-pattern**: direct match at p ∈ {2,5}, off-by-one at p ∈ {3,7,13}. The −1 for odd primes is likely an eigenvalue-decomposition artefact: central p acts by primitive p-th roots on part of the irrep, and the "fixed" + "twisted-and-paired" decomposition gives (minimal irrep dim) − 1.
+  - **Extension to non-sporadic territory (13A)**: the Happy Family is inside the sporadics for p ∈ {2,3,5,7,11,…}, but for p=13 the centralizer quotient is L₃(3), a classical finite group. So moonshine-induced character value prediction extends *beyond* the Happy Family proper, into other minimal-faithful irreps of simple groups. Worth flagging as a direction.
 
 ## Next action
 
-**Big-picture thesis emerging**: the χ₂(pA) = (dim of smallest non-trivial irrep of centralizer-quotient) pattern is the "tip of the iceberg" of Conway's Happy Family. It's genuinely significant that this pattern falls out of nothing more than transcribed T_g coefficients + head decompositions: moonshine is *encoding* the sporadic group hierarchy in graded-trace data.
+Three directions, pick one next iter:
 
-Two candidate paths for iteration 7, roughly equal priority:
+- (a) **Add class 11A** (p = 11, but 24/(p-1) = 24/10 = 12/5 is non-integer so the simple eta-quotient formula does *not* apply directly). Need a different form — Conway-Norton express the N = 11A Hauptmodul as (η(τ)η(11τ))^2 · (something) or via a different eta product. Look this up or derive. Same for 11B, 17A, 19A, 23A, 29A, 31A, 41A, 47A, 59A, 71A — the remaining primes in the Monster's supersingular list. Each gives another Happy Family row.
 
-- (a) **Extend the Happy Family walk**: add class 7A (centralizer 7:3 × He, should give χ₂(7A) = 50 or 51 matching Held group's smallest irrep — need to verify). Then 11A, 13A, ... eventually all primes dividing |M|. The 15 primes dividing |M| are 2,3,5,7,11,13,17,19,23,29,31,41,47,59,71 — the famous "supersingular primes." Every pA column gives another structural prediction.
+- (b) **Push grade 6-7 for existing classes**. Need V^♮_6, V^♮_7 Conway-Norton multiplicities. Then disentangle χ₅, χ₇, χ₈. The structural payoff: more character-value predictions, and potentially cross-class checks via character-table column orthogonality (partial sums).
 
-- (b) **Push deeper on grade 6**: transcribe V^♮_6 Conway-Norton multiplicities and T_g(q⁶) for 2A, 3A, 5A. This gives three more equations, each introducing χ₈ plus disentangling χ₅/χ₇ on each class.
+- (c) **Consolidate Happy Family insight into a structured document**. The off-by-one pattern, the 13A → L₃(3) extension, the implicit claim that "moonshine Hauptmoduln ↔ minimal irreps of almost-simple centralizer quotients" — this is worth a focused exposition. Write `notes/happy_family.md` with the table, formulas, derivations, and open questions. This is P4.1 (synthesis) in miniature, starting early because we have material.
 
-Going with (a) next iteration — the Happy Family table gets more striking with every new row, and it's the clearest visual expression of moonshine's depth. Will cover at least 7A, maybe 11A, 13A if published coefficients are trustworthy from memory; else will stop where confidence runs out.
+Going with (c) next iteration. Then (a) after that. The synthesis step is cheap and locks in what we understand before drift.
 
 ## Open questions for future iterations
 

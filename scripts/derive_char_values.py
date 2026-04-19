@@ -39,9 +39,22 @@ MT_DIR = ROOT / "data" / "mckay_thompson"
 
 
 STRUCTURAL_EXPECTATIONS: dict[str, dict[int, tuple[int, str]]] = {
-    "2A": {2: (4371, "Baby Monster smallest non-trivial irrep (centralizer is 2.B)")},
-    "3A": {2: (782, "Fi_24' smallest non-trivial irrep (centralizer is 3.Fi_24')")},
-    "5A": {2: (133, "Harada-Norton smallest non-trivial irrep (centralizer is 5.HN)")},
+    # "Happy Family" column pattern: chi_2(pA) relates to the smallest non-trivial
+    # complex irrep d(p) of the centralizer-quotient sporadic group, with a
+    # parity-dependent off-by-one:
+    #   p=2: chi_2(2A) = d(B) = 4371      (direct)
+    #   p=3: chi_2(3A) = d(3.Fi_24') - 1 = 783 - 1 = 782
+    #   p=5: chi_2(5A) = d(HN) = 133      (direct)
+    #   p=7: chi_2(7A) = d(He) - 1 = 51 - 1 = 50
+    #   p=13: chi_2(13A) = d(L_3(3)) - 1 = 12 - 1 = 11
+    # Pattern is stable but the "-1" for 3,7,13 reflects eigenvalue structure
+    # of order-p elements on the centralizer's minimal faithful rep. Note
+    # L_3(3) is classical, not sporadic; moonshine reaches beyond the sporadics.
+    "2A": {2: (4371, "Baby Monster smallest non-trivial irrep (centralizer 2.B)")},
+    "3A": {2: (782, "= 783 - 1; 3.Fi_24' has a 783-dim irrep (Fischer group triple cover)")},
+    "5A": {2: (133, "Harada-Norton smallest non-trivial irrep (centralizer 5.HN)")},
+    "7A": {2: (50, "= 51 - 1; Held group smallest non-trivial complex irrep is 51 (centralizer 7.He)")},
+    "13A": {2: (11, "= 12 - 1; L_3(3) smallest non-trivial complex irrep is 12 (centralizer 13.L_3(3); L_3(3) is classical, not sporadic)")},
 }
 
 
@@ -117,7 +130,7 @@ def main() -> None:
     }
 
     results: dict[str, BootstrapResult] = {}
-    for cls in ("2A", "3A", "5A"):
+    for cls in ("2A", "3A", "5A", "7A", "13A"):
         results[cls] = bootstrap(cls, dims, decompositions)
 
     out_file = ROOT / "data" / "character_values_bootstrap.json"

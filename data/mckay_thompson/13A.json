@@ -1,0 +1,25 @@
+{
+  "_comment": "Monster McKay-Thompson series T_{13A}(tau). Hauptmodul for Gamma_0(13)+. Centralizer 13.(L_3(3)); quotient PSL_3(3) / Q_13 non-sporadic.",
+  "_sources": [
+    "eta-product formula (scripts/eta_products.py)",
+    "Conway-Norton 1979: T_{pA}(tau) = (eta/eta_p)^k + p^(k/2)(eta_p/eta)^k + k, k = 24/(p-1)"
+  ],
+  "class": "13A",
+  "normalizer_group": "Gamma_0(13)+",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 12,
+    "2": 28,
+    "3": 66,
+    "4": 132,
+    "5": 258,
+    "6": 468,
+    "7": 843,
+    "8": 1428,
+    "9": 2406,
+    "10": 3900
+  },
+  "_computed_through": 10
+}

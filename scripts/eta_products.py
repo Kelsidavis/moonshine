@@ -1,0 +1,115 @@
+"""Power-series arithmetic for eta-product expressions.
+
+eta(tau) = q^{1/24} * prod_{n>=1} (1 - q^n).
+
+Many Hauptmoduln in monstrous moonshine (for Gamma_0(p)+ with p in {2,3,5,7,13})
+admit closed-form expressions as integer-coefficient eta quotients:
+
+    T_{pA}(tau) = (eta(tau)/eta(p*tau))^k + p^(k/2) * (eta(p*tau)/eta(tau))^k + k
+
+where k = 24/(p-1). The q^{k/24} fractional-power factors of eta cancel in the
+ratio, leaving a power series with an integer-exponent leading term at q^{-1}.
+
+Representation: coefficients of q^0, q^1, ..., q^order as a list[int]. Negative
+q-powers are handled explicitly in callers (q^{-1} shift).
+"""
+
+from __future__ import annotations
+
+from math import comb
+
+
+def _mul(a: list[int], b: list[int], order: int) -> list[int]:
+    out = [0] * (order + 1)
+    for i in range(min(len(a), order + 1)):
+        ai = a[i]
+        if ai == 0:
+            continue
+        jmax = min(len(b), order + 1 - i)
+        for j in range(jmax):
+            out[i + j] += ai * b[j]
+    return out
+
+
+def _invert_unit(a: list[int], order: int) -> list[int]:
+    if a[0] != 1:
+        raise ValueError(f"need a[0] = 1, got {a[0]}")
+    inv = [0] * (order + 1)
+    inv[0] = 1
+    for n in range(1, order + 1):
+        s = 0
+        for k in range(1, n + 1):
+            if k < len(a):
+                s += a[k] * inv[n - k]
+        inv[n] = -s
+    return inv
+
+
+def phi_power(power: int, step: int, order: int) -> list[int]:
+    """(prod_{n>=1} (1 - q^{step*n}))^power, as coefficients q^0 .. q^order.
+
+    `power` may be positive or negative. For negative exponents we first
+    compute the positive-exponent series then invert.
+    """
+    if power == 0:
+        out = [0] * (order + 1)
+        out[0] = 1
+        return out
+    if power < 0:
+        return _invert_unit(phi_power(-power, step, order), order)
+
+    # Multiply by (1 - q^{step*n})^power for n = 1, 2, ...
+    result = [0] * (order + 1)
+    result[0] = 1
+    max_n = order // step
+    for n in range(1, max_n + 1):
+        d = step * n
+        # (1 - q^d)^power = sum_{j=0..power} C(power, j) * (-1)^j * q^{d*j}
+        new = [0] * (order + 1)
+        for j in range(power + 1):
+            if d * j > order:
+                break
+            coeff = comb(power, j) * (-1 if j % 2 else 1)
+            for i in range(order + 1 - d * j):
+                new[i + d * j] += coeff * result[i]
+        result = new
+    return result
+
+
+def compute_T_pA(p: int, max_exponent: int) -> dict[int, int]:
+    """Compute the McKay-Thompson series T_{pA}(tau) for p in {2,3,5,7,13}.
+
+    Returns {m: coeff of q^m} for m in [-1, max_exponent].
+    Uses the eta-quotient formula in the moonshine normalization (q^0 term = 0).
+    """
+    if p not in (2, 3, 5, 7, 13):
+        raise ValueError(f"formula only valid for p in 2,3,5,7,13; got {p}")
+    k = 24 // (p - 1)
+    assert 24 % (p - 1) == 0
+
+    N = max_exponent + 2
+    A = phi_power(k, 1, N)       # prod(1 - q^n)^k
+    B = phi_power(k, p, N)       # prod(1 - q^{pn})^k
+    A_over_B = _mul(A, _invert_unit(B, N), N)
+    B_over_A = _mul(B, _invert_unit(A, N), N)
+
+    mult = p ** (k // 2)
+    const = k
+
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        term_X = A_over_B[m + 1] if 0 <= m + 1 <= N else 0
+        term_Y = mult * B_over_A[m - 1] if m - 1 >= 0 and m - 1 <= N else 0
+        term_C = const if m == 0 else 0
+        out[m] = term_X + term_Y + term_C
+    return out
+
+
+if __name__ == "__main__":
+    # Quick self-check: reproduce known T_{2A}_1 = 4372.
+    t = compute_T_pA(2, 5)
+    assert t[-1] == 1, t
+    assert t[0] == 0, t
+    assert t[1] == 4372, t
+    assert t[2] == 96256, t
+    print("eta_products self-check: T_{2A} head matches (1, 0, 4372, 96256, ...).")

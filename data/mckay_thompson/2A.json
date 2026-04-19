@@ -2,7 +2,8 @@
   "_comment": "First several coefficients of the McKay-Thompson series T_{2A}(tau) = sum_{n >= -1} tr(g_{2A} | V^flat_n) q^n in the moonshine normalization (constant term 0). g_{2A} is any element of the Monster's 2A conjugacy class (involutions with centralizer 2.B, B = Baby Monster). Hauptmodul for Gamma_0(2)+.",
   "_sources": [
     "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (2A column)",
-    "OEIS A007267 (coefficients of the 2A McKay-Thompson series)"
+    "OEIS A007267 (coefficients of the 2A McKay-Thompson series)",
+    "eta-product formula (scripts/eta_products.py)"
   ],
   "class": "2A",
   "normalizer_group": "Gamma_0(2)+",
@@ -14,7 +15,13 @@
     "2": 96256,
     "3": 1240002,
     "4": 10698752,
-    "5": 74428120
+    "5": 74428120,
+    "6": 431529984,
+    "7": 2206741887,
+    "8": 10117578752,
+    "9": 42616961892,
+    "10": 166564106240
   },
-  "_verification_pending": "q^6..q^15 transcription and cross-check against independent sources."
+  "_verification_pending": "q^6..q^15 transcription and cross-check against independent sources.",
+  "_computed_through": 10
 }

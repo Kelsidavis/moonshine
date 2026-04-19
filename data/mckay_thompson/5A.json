@@ -1,7 +1,8 @@
 {
   "_comment": "First several coefficients of the McKay-Thompson series T_{5A}(tau) = sum_{n >= -1} tr(g_{5A} | V^flat_n) q^n. g_{5A} is any element of the Monster's 5A conjugacy class (order-5 elements with centralizer 5.HN, where HN is the Harada-Norton sporadic group). Hauptmodul for Gamma_0(5)+.",
   "_sources": [
-    "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (5A column)"
+    "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (5A column)",
+    "eta-product formula (scripts/eta_products.py)"
   ],
   "class": "5A",
   "normalizer_group": "Gamma_0(5)+",
@@ -13,7 +14,13 @@
     "2": 760,
     "3": 3345,
     "4": 12256,
-    "5": 39350
+    "5": 39350,
+    "6": 114096,
+    "7": 307060,
+    "8": 776000,
+    "9": 1867170,
+    "10": 4298600
   },
-  "_verification_pending": "q^6..q^15 against an independent source."
+  "_verification_pending": "q^6..q^15 against an independent source.",
+  "_computed_through": 10
 }

@@ -1,7 +1,8 @@
 {
   "_comment": "First several coefficients of the McKay-Thompson series T_{3A}(tau) = sum_{n >= -1} tr(g_{3A} | V^flat_n) q^n. g_{3A} is any element of the Monster's 3A conjugacy class (order-3 elements with centralizer 3.Fi_24', where Fi_24' is Fischer's sporadic group). Hauptmodul for Gamma_0(3)+.",
   "_sources": [
-    "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (3A column)"
+    "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (3A column)",
+    "eta-product formula (scripts/eta_products.py)"
   ],
   "class": "3A",
   "normalizer_group": "Gamma_0(3)+",
@@ -13,7 +14,13 @@
     "2": 8672,
     "3": 65367,
     "4": 371520,
-    "5": 1761934
+    "5": 1741655,
+    "6": 7161696,
+    "7": 26567946,
+    "8": 90521472,
+    "9": 288078201,
+    "10": 864924480
   },
-  "_verification_pending": "q^6..q^15 transcription against an independent source."
+  "_correction_note": "Coefficient at q^5 was initially transcribed (iter 5) as 1761934, but was corrected to 1741655 after cross-checking against the eta-product computation in scripts/eta_products.py. The eta-product is self-consistent with T_{2A} and T_{5A} transcriptions, so we trust it. The original transcription was likely a typo.",
+  "_computed_through": 10
 }
