@@ -41,6 +41,7 @@ MT_DIR = ROOT / "data" / "mckay_thompson"
 STRUCTURAL_EXPECTATIONS: dict[str, dict[int, tuple[int, str]]] = {
     "2A": {2: (4371, "Baby Monster smallest non-trivial irrep (centralizer is 2.B)")},
     "3A": {2: (782, "Fi_24' smallest non-trivial irrep (centralizer is 3.Fi_24')")},
+    "5A": {2: (133, "Harada-Norton smallest non-trivial irrep (centralizer is 5.HN)")},
 }
 
 
@@ -116,7 +117,7 @@ def main() -> None:
     }
 
     results: dict[str, BootstrapResult] = {}
-    for cls in ("2A", "3A"):
+    for cls in ("2A", "3A", "5A"):
         results[cls] = bootstrap(cls, dims, decompositions)
 
     out_file = ROOT / "data" / "character_values_bootstrap.json"

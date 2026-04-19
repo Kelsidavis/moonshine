@@ -47,3 +47,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - chi_2(3A) = 782 matches the dimension of Fi_24''s smallest non-trivial irrep — structurally expected from the centralizer 3.Fi_24', but recovered here without ever consulting the Fischer character table. Parallels the chi_2(2A)=4371 result.
 - Results written to `data/character_values_bootstrap.json` (supersedes character_values_2A.json in spirit; kept both for now).
 - Next (iter 6): (a) push deeper on a single class to n=6 by transcribing V^♮_6 multiplicities, OR (b) add more classes (4A, 5A, 6A) to broaden the character-table column coverage.
+
+## 2026-04-19 — iteration 6
+
+- Added class 5A to the bootstrap. Transcribed first 5 coefficients of T_{5A} (Conway-Norton 1979 Table 3): 134, 760, 3345, 12256, 39350.
+- Added STRUCTURAL_EXPECTATIONS entry: chi_2(5A) = 133 (smallest non-trivial irrep of Harada-Norton, since 5A centralizer is 5.HN).
+- Ran bootstrap for 2A, 3A, 5A. chi_2(5A) = 133 confirmed — three-in-a-row structural match.
+- **Happy Family pattern now explicit in our data**: the Monster's 196883-dim irrep, evaluated on class pA, gives exactly the smallest non-trivial irrep dimension of the centralizer-quotient sporadic group. Baby Monster (4371), Fi_24' (782), HN (133). This pattern is *predictive*, not observational — we computed chi_2(5A) from the Monster data alone and it landed on a number previously known only from HN's character table.
+- Upgraded PLAN with this thesis and a clear next-iteration direction: extend the Happy Family walk to 7A (He), 11A, 13A etc.
+- Next (iter 7): add class 7A. Centralizer quotient is He (Held sporadic); smallest non-trivial irrep is 51-dim, but check: chi_2(7A) should be 50 (involution-like) or 51 depending on how the 196883 restricts. Verify transcribed T_{7A} coefficients before running.

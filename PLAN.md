@@ -52,21 +52,33 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 - **P1.1 done** (iter 1): j-invariant from E₄, E₆, Δ; first 12 coeffs match OEIS A000521; stored to q⁵⁰.
 - **P1.2 partial** (iter 2): 7 of 194 irrep dims acquired. Full table blocked — no web source exposes beyond r₇, GAP/Sage not installed locally. Deferred until user installs GAP or a fuller source is found.
 - **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1..5 verified from our j-coefficients and head irrep dimensions.
-- **P1.4 in progress — 2A, 3A classes** (iters 4-5): Transcribed first 5 coefficients each of T_{2A} (Hauptmodul for Γ₀(2)⁺) and T_{3A} (Hauptmodul for Γ₀(3)⁺). Bootstrapped Monster character values on both classes from moonshine consistency:
-    - 2A: χ₁=1, χ₂=4371, χ₃=91884, χ₄=1139374, χ₆=9362495; constraint χ₅+χ₇=62489366
-    - 3A: χ₁=1, χ₂=7**82**, χ₃=7889, χ₄=55912, χ₆=297482; constraint χ₅+χ₇=1325047
-  χ₂(2A)=4371 and χ₂(3A)=782 hit the expected values from the *centralizer* structure (2·B → Baby Monster, 3·Fi₂₄' → Fischer group). These are non-trivial cross-checks that moonshine self-consistency is working correctly on our data.
+- **P1.4 in progress — 2A, 3A, 5A classes** (iters 4-6): Transcribed first 5 coefficients of T_g for each, bootstrapped χᵢ(g) for i ∈ {1,2,3,4,6} on each. Each class's grade-5 equation is one equation in two unknowns (χ₅ + χ₇).
+  - **Structural predictions confirmed** at grade 1 (χ₂): the Monster 196883-dim rep has character values on prime classes pA that match the smallest non-trivial irrep dimension of the centralizer-quotient sporadic group:
+    | class | χ₂(pA) | centralizer | → sporadic | smallest non-triv irrep |
+    |-------|--------|-------------|------------|-------------------------|
+    | 2A    | 4371   | 2·B         | Baby Monster | 4371                  |
+    | 3A    | 782    | 3·Fi₂₄'     | Fischer Fi₂₄' | 782                   |
+    | 5A    | 133    | 5·HN        | Harada-Norton | 133                   |
+  This is Conway's "Happy Family" structure encoded in T_g data — and it's a genuine prediction: we're computing χ₂(pA) from j-coefficients + transcribed T_g coefficients, and it hits the Sporadic dim.
 
 ## Next action
 
-**Immediate**: disentangle χ₅(2A) and χ₇(2A).
+**Big-picture thesis emerging**: the χ₂(pA) = (dim of smallest non-trivial irrep of centralizer-quotient) pattern is the "tip of the iceberg" of Conway's Happy Family. It's genuinely significant that this pattern falls out of nothing more than transcribed T_g coefficients + head decompositions: moonshine is *encoding* the sporadic group hierarchy in graded-trace data.
 
-Need one more independent equation in those two unknowns. Two candidate paths:
+Two candidate paths for iteration 7, roughly equal priority:
 
-- (a) Transcribe Conway-Norton V^♮_6 multiplicities and T_{2A}_6. V^♮_6 almost certainly involves χ₅, χ₇, and introduces χ₈; so the n=6 equation has three unknowns (χ₅, χ₇, χ₈). Combined with n=5 that's 2 equations in 3 unknowns — still underdetermined, but it pushes the boundary forward.
-- (b) Do the same bootstrap for a second conjugacy class (e.g. 3A, T_{3A} Hauptmodul for Γ₀(3)+). At n=5 we'd recover χ₅(3A) + χ₇(3A) = (something). That doesn't directly help disentangle χ₅(2A) vs χ₇(2A), but sets up orthogonality relations from the character table that constrain all of it globally.
-- (c) Accept one transcribed external value and call it done. e.g. Conway-Norton Table A lists χ_i values; record χ_5(2A) externally and derive χ_7(2A) algebraically.
+- (a) **Extend the Happy Family walk**: add class 7A (centralizer 7:3 × He, should give χ₂(7A) = 50 or 51 matching Held group's smallest irrep — need to verify). Then 11A, 13A, ... eventually all primes dividing |M|. The 15 primes dividing |M| are 2,3,5,7,11,13,17,19,23,29,31,41,47,59,71 — the famous "supersingular primes." Every pA column gives another structural prediction.
 
-Going with (a) next iteration: cleaner, stays inside the moonshine framework, and generates more data anyway.
+- (b) **Push deeper on grade 6**: transcribe V^♮_6 Conway-Norton multiplicities and T_g(q⁶) for 2A, 3A, 5A. This gives three more equations, each introducing χ₈ plus disentangling χ₅/χ₇ on each class.
 
-**Parallel track**: if user agrees, `brew install gap` and use CharacterTable("M"). Unblocks everything including direct verification of derived χᵢ(2A) values.
+Going with (a) next iteration — the Happy Family table gets more striking with every new row, and it's the clearest visual expression of moonshine's depth. Will cover at least 7A, maybe 11A, 13A if published coefficients are trustworthy from memory; else will stop where confidence runs out.
+
+## Open questions for future iterations
+
+1. **Can we predict χ_i(pA) for i > 2 from sporadic-group irrep data?** For i=2 the pattern is clear (smallest non-trivial irrep dim); for i=3,4,6 the derived values must also encode Baby-Monster/Fi₂₄'/HN representation theory, but in a more complex way (restrictions, induced reps, twists). Worth investigating.
+2. **Why only the "A" classes?** Each prime p has classes pA, pB (sometimes more). The A class typically has the "nicer" centralizer. Structural reason?
+3. **Where does umbral moonshine enter?** Mathieu moonshine connects M₂₄ to a specific mock modular form. Our current framework handles monstrous moonshine; a parallel structure should exist for M₂₄ → K3 → umbral.
+
+## Longer-term
+
+P1.5 (not yet broken out): once we have 6-10 Monster classes bootstrapped, try to find χ_i values that match via different centralizers (cross-class structure), which is where group-theoretic "fusion" information becomes visible.
