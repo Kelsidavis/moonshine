@@ -51,22 +51,36 @@ def write_csv(table: dict[int, dict[str, int]]) -> None:
 
 
 def check_ak_lehner(table: dict[int, dict[str, int]]) -> None:
-    """For each (p, i), compute chi_i(pA) - chi_i(pB), divide by p^(k/2) = p^(12/(p-1)),
-    and print the multiplier. Identity predicts the multiplier depends only on (k, i)
-    — NOT on p individually."""
-    print("\nGeneralized Atkin-Lehner differences:")
-    print(f"{'p':<4} {'k':<4} {'p^(k/2)':<12} {'chi_2 mult':<12} {'chi_3 mult':<12} {'chi_4 mult':<12} {'chi_6 mult':<12}")
+    """For each (N, i), compute chi_i(NA) - chi_i(NB), divide by N^(k/2), and
+    print the multiplier. Expected to depend only on (k, i), not on N.
+
+    k = 24/gcd(N-1, 24) for integer-k cases: N in {2,3,4,5,7,13} give
+    k in {24,12,8,6,4,2}.
+    """
+    print("\nGeneralized Atkin-Lehner differences (across Fricke pairs (NA, NB)):")
+    print(f"{'N':<4} {'k':<4} {'N^(k/2)':<12} {'chi_2 mult':<12} {'chi_3 mult':<12} {'chi_4 mult':<12} {'chi_6 mult':<12}")
     print("-" * 80)
-    for p, k in [(2, 24), (3, 12), (5, 6), (7, 4), (13, 2)]:
-        pk2 = p ** (k // 2)
-        line = [p, k, pk2]
+    for N, k in [(2, 24), (3, 12), (4, 8), (5, 6), (7, 4), (13, 2)]:
+        Nk2 = N ** (k // 2)
+        line = [N, k, Nk2]
         for i in (2, 3, 4, 6):
-            diff = table[i][f"{p}A"] - table[i][f"{p}B"]
-            if diff % pk2 != 0:
-                line.append(f"NON-INT: {diff}/{pk2}")
+            diff = table[i][f"{N}A"] - table[i][f"{N}B"]
+            if diff % Nk2 != 0:
+                line.append(f"NON-INT: {diff}/{Nk2}")
             else:
-                line.append(diff // pk2)
+                line.append(diff // Nk2)
         print(f"{line[0]:<4} {line[1]:<4} {line[2]:<12} {line[3]!s:<12} {line[4]!s:<12} {line[5]!s:<12} {line[6]!s:<12}")
+
+    print()
+    print("Predicted closed forms (valid where p >= 3 for chi_4, p >= 4 for chi_6):")
+    print(f"{'k':<4} {'chi_2 mult = 1':<18} {'chi_3 mult = k-1':<20} {'chi_4 mult = (k+2)(k-1)/2':<28} {'chi_6 mult':<20}")
+    print("-" * 80)
+    for k in (24, 12, 8, 6, 4, 2):
+        c2 = 1
+        c3 = k - 1
+        c4 = (k + 2) * (k - 1) // 2
+        c6 = k * (k + 1) * (k + 8) // 6 - (2 * k + 1) - (k + 2) * (k - 1) // 2
+        print(f"{k:<4} {c2:<18} {c3:<20} {c4:<28} {c6:<20}")
 
     print(
         "\n"

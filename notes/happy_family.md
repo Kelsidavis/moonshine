@@ -100,12 +100,14 @@ This is exact by construction — it is the Atkin–Lehner eigenvalue structure 
 
 The same identity generalizes. For any irrep χ_i and any p ∈ {2,3,5,7,13}, χ_i(pA) − χ_i(pB) is an integer multiple of p^(k/2). Tabulating the multipliers (`scripts/build_partial_character_table.py`):
 
-| i \ k | k=24 (p=2) | k=12 (p=3) | k=6 (p=5) | k=4 (p=7) | k=2 (p=13) |
-|-------|-----------|-----------|----------|----------|-----------|
-| 2     | 1         | 1         | 1        | 1        | 1         |
-| 3     | 23        | 11        | 5        | 3        | 1         |
-| 4     | 275       | 77        | 20       | 9        | 2         |
-| 6     | 2300      | 406       | 65       | 22       | 3         |
+| i \ k | k=24 (N=2) | k=12 (N=3) | k=8 (N=4) | k=6 (N=5) | k=4 (N=7) | k=2 (N=13) |
+|-------|-----------|-----------|----------|-----------|----------|-----------|
+| 2     | 1         | 1         | 1        | 1         | 1        | 1         |
+| 3     | 23        | 11        | 7        | 5         | 3        | 1         |
+| 4     | 275       | 77        | **35**   | 20        | 9        | 2         |
+| 6     | 2300      | 406       | **140**  | 65        | 22       | 3         |
+
+Added column N=4 in iter 16: the composite class pair (4A, 4B) satisfies the same identity with `N = 4`, `k = 24/gcd(N−1, 24) = 8`. Multipliers 1, 7, 35, 140 all match closed-form predictions `c_2(8)=1, c_3(8)=k−1=7, c_4(8)=(k+2)(k−1)/2=35, c_6(8)=k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2 = 140`. The k=8 entry fills in a gap between our previous integer-k values {24, 12, 6, 4, 2}.
 
 Two clean closed forms fall out of the derivation `T_{pA} − T_{pB} = p^(k/2) · (η(pτ)/η(τ))^k` combined with the V^♮_n multiplicities:
 

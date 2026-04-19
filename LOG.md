@@ -164,3 +164,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - `scripts/verify_sign_twist.py` re-derives both series from first principles and asserts the identity; integrated self-check.
 - Conjectured generalization: for any power map g^m in h (with orders mN, N), expect T_g(tau) = zeta * T_h(tau + 1/N) for some root of unity zeta. Testable once we have more composite-order Hauptmoduln.
 - Next (iter 16): finding the right 6A formula. Options: (a) transcribe T_{6A} coefficients from Conway-Norton and verify by (6A)^3 = 2A power-map identity, (b) look up Γ_0(6)+ Hauptmodul in a specific paper, (c) pivot to extending Co_1 list for 2B/4A structural verification.
+
+## 2026-04-19 — iteration 16
+
+- Checked: does the Atkin-Lehner multiplier identity extend to (4A, 4B)?  YES, exactly.
+- (4A, 4B) pair: N=4, k=8=24/gcd(N-1,24). Observed multipliers (chi_i(4A)-chi_i(4B))/4^{k/2} = {1, 7, 35, 140} for i=2,3,4,6 — matching closed-form predictions c_2=1, c_3=k-1=7, c_4=(k+2)(k-1)/2=35, c_6=k(k+1)(k+8)/6-(2k+1)-(k+2)(k-1)/2=140 exactly.
+- Closed-form multiplier predictions for chi_4 and chi_6 valid for N >= 3 and N >= 4 respectively. For N=2 (k=24) and N=3 (k=12) they diverge by a correction term (24 and 12 respectively at chi_6). That's consistent with the earlier-observed structure: small-N introduces extra terms from the B-eta-product.
+- The k=8 entry now fills in a gap between our previous integer-k values {24, 12, 6, 4, 2}. So our Atkin-Lehner machinery covers k in {24, 12, 8, 6, 4, 2} = all integer k's with 0 <= k <= 24 and k(N-1)=24 for some valid N.
+- Updated `notes/happy_family.md` multiplier table.
+- Next (iter 17): options — (a) look for other power-map identities analogous to T_{4A}(tau) = -T_{2B}(tau+1/2) that might hold between composite-order classes and their squares, (b) transcribe Conway-Norton T_{6A} to unblock 6A, (c) dig into chi_5/chi_7 disentanglement.
