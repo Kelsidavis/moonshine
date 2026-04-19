@@ -1,0 +1,13 @@
+{
+  "_comment": "Conway-Norton decomposition of V^flat_n into Monster irreducibles chi_1, ..., chi_7 for small n. Multiplicities indexed by the position in the 'head' sequence of irreps (chi_i corresponds to dims[i-1] in data/monster_irrep_dims_partial.json). Zero multiplicities omitted from the dict.",
+  "_source": "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), 308-339, Table 4. Values independently verified against j-coefficients computed in scripts/j_invariant.py.",
+  "_irrep_labels": ["chi_1 (trivial)", "chi_2 (196883)", "chi_3 (21296876)", "chi_4 (842609326)", "chi_5 (18538750076)", "chi_6 (19360062527)", "chi_7 (293553734298)"],
+  "decompositions": {
+    "1": {"1": 1, "2": 1},
+    "2": {"1": 1, "2": 1, "3": 1},
+    "3": {"1": 2, "2": 2, "3": 1, "4": 1},
+    "4": {"1": 2, "2": 3, "3": 2, "4": 1, "6": 1},
+    "5": {"1": 4, "2": 5, "3": 3, "4": 2, "5": 1, "6": 1, "7": 1}
+  },
+  "_verified": "All five decompositions verified to sum to j_n in scripts/mckay_check.py (iteration 3)."
+}

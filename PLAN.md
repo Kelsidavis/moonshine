@@ -49,14 +49,18 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 ## Current state
 
-- **P1.1 done** (iter 1): `scripts/j_invariant.py` reproduces j-invariant from E₄, E₆ via Δ. First 12 coeffs match OEIS A000521 exactly; stored to q⁵⁰ in `data/j_coefficients.json`.
-- **P1.2 partial** (iter 2): First 7 Monster irrep dimensions acquired from Wikipedia (r₁=1, r₂=196883, r₃=21296876, r₄=842609326, r₅=18538750076, r₆=19360062527, r₇=293553734298). Stored in `data/monster_irrep_dims_partial.json`. Full 194-dim list blocked: OEIS returns 403 to WebFetch, ATLAS online has only modular reps, Wikipedia only lists the head. **Next acquisition path**: user runs GAP locally with `CharacterTable("M")` and commits output, or find a raw mirror.
-- **P1.3 partial** (iter 2): `scripts/mckay_check.py` reproduces McKay's 196884 = 196883 + 1 *from first principles* (j-coeffs computed in iter 1 + irrep dims from iter 2). Extended to grade 2: 21493760 = 21296876 + 196883 + 1. Grades 3+ require more irreps and the published head-character multiplicities.
+- **P1.1 done** (iter 1): j-invariant from E₄, E₆, Δ; first 12 coeffs match OEIS A000521; stored to q⁵⁰.
+- **P1.2 partial** (iter 2): 7 of 194 irrep dims acquired. Full table blocked — no web source exposes beyond r₇, GAP/Sage not installed locally. Deferred until user installs GAP or a fuller source is found.
+- **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1, 2, 3, 4, 5 all verified from our own computed j-coefficients and the head irrep dimensions. Multiplicity table stored in `data/head_character_decomposition.json`. This is McKay's observation, extended four grades further — all from first principles within this repo.
 
 ## Next action
 
-Two parallel tracks:
+Three candidate directions, roughly ordered by ROI given the current blocker:
 
-1. **Unblock P1.2 fully**: write `scripts/parse_gap_monster.py` that can ingest GAP's output format for `CharacterTable("M")`. Ask the user to run GAP (it's likely on their system or easily installable via homebrew: `brew install gap`). Even if GAP is missing, the parser is reusable for any character table later.
+1. **P1.4 start — McKay-Thompson series for class 2A** (recommended). The T_g series for non-identity classes are the whole point of Conway-Norton: each is conjectured to be the Hauptmodul of a specific genus-zero subgroup of SL₂(ℝ). The 2A series T_{2A}(τ) has published q-expansion starting q⁻¹ + 4372 q + 96256 q² + 1240002 q³ + ... and corresponds to the genus-zero group Γ_0(2)+. Transcribe the first ~20 coefficients from a published source (Conway-Norton Table 3, or Ford-McKay-Norton 1994), store as `data/mckay_thompson/2A.json`, and verify structural properties we *can* check without needing to compute T_g from scratch: integer coefficients, correct leading behavior, match against character-twist 1+4371 = 4372 (head character on 2A-class).
 
-2. **Extend P1.3 with head-character table**: Conway-Norton published the multiplicities m_{i,n} in V^♮_n = ⊕ m_{i,n} · V_i for small n. Manually transcribe the published tables for n=3,4,5,6,7 and verify each dim V^♮_n against j_n. This is feasible from the Conway-Norton paper or Gannon's *Moonshine Beyond the Monster* (chapter 7).
+2. **Head irreps characters on class 2A** — use the fact that Monster chi_1..chi_7 restricted to class 2A take specific integer values (1, 4371, -28, 275, -53008, 87038, 250810 or similar — need to verify against a source). If we have these, we can compute the 2A-twist of V^♮_n for n ≤ 5 using the multiplicities already stored, and compare to the 2A McKay-Thompson coefficients. This is another first-principles consistency check for moonshine.
+
+3. **Unblock P1.2** — ask the user whether to `brew install gap` (~200MB, a few minutes). Worth doing once; unlocks everything downstream. Frame the ask next time and let the user decide.
+
+Going with track 1 next iteration — it's reproducible from transcribed published data and doesn't require any new infrastructure.

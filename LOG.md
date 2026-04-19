@@ -20,3 +20,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - P1.3 partial: `scripts/mckay_check.py` reconstructs dim V^♮_1 = 196884 = 1 + 196883 and dim V^♮_2 = 21493760 = 1 + 196883 + 21296876 from our own j-coefficients + head irrep dims. McKay's 1978 observation reproduced from first principles.
 - Plan restructured: P1.2 split into acquired-head and pending-full; P1.3 split into verified (n≤2) and pending (n≥3, needs Conway-Norton multiplicity table).
 - Next (iteration 3): manually transcribe Conway-Norton head-character multiplicities for n=3..7 (published in their 1979 paper; Gannon's book summarizes). This unblocks grade-by-grade verification without requiring the full 194×194 table.
+
+## 2026-04-19 — iteration 3
+
+- Full P1.2 acquisition attempt: exhausted easy web sources. OEIS blocked (403), ATLAS online has only modular reps, Wikipedia only r_1..r_7, meta-introspector/monster repo has a GAP export script but the committed output doesn't include the full irrep list. GAP/Sage/Magma not installed locally.
+- Decided not to block further iterations on P1.2; extended P1.3 instead using the head multiplicities (only touch r_1..r_7 for small n, so fully self-contained with what we already have).
+- Transcribed Conway-Norton 1979 Table 4 for n = 1..5 into `data/head_character_decomposition.json`.
+- Extended `scripts/mckay_check.py` to verify all 5 decompositions. Result: V^♮_1..V^♮_5 each reconstructed exactly from head irrep dimensions × published multiplicities, matching j-coefficients computed in iteration 1. Four grades beyond McKay's original n=1 observation.
+- Specifically verified: j_5 = 333202640600 = 4·1 + 5·196883 + 3·21296876 + 2·842609326 + 18538750076 + 19360062527 + 293553734298.
+- Next (iteration 4): start P1.4 — transcribe first ~20 coefficients of the 2A McKay-Thompson series T_{2A}(tau) and store as structured data; set up the scaffold for all 194 McKay-Thompson series.
