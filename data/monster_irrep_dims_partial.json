@@ -1,0 +1,18 @@
+{
+  "_comment": "First 7 irreducible representation dimensions of the Monster group. The full list contains 194 entries; remaining 187 still to be acquired (see TODO in PLAN.md).",
+  "_sources": [
+    "Wikipedia: Monstrous moonshine (r_1..r_7)",
+    "Conway-Norton 1979, Monstrous Moonshine, Bull. LMS 11, 308-339"
+  ],
+  "dimensions": [
+    1,
+    196883,
+    21296876,
+    842609326,
+    18538750076,
+    19360062527,
+    293553734298
+  ],
+  "count_acquired": 7,
+  "count_total": 194
+}

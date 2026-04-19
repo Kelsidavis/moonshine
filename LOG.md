@@ -12,3 +12,11 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Stored through q⁵⁰ in `data/j_coefficients.json`
 - Committed
 - Next (iteration 2): P1.2 Monster irrep dimensions (194 integers), prep for McKay-decomposition check
+
+## 2026-04-19 — iteration 2
+
+- Attempted P1.2 (full 194 Monster irrep dimensions). OEIS blocks WebFetch with 403. ATLAS online site only exposes modular (over finite field) reps. Wikipedia exposes r₁..r₇.
+- P1.2 partial: acquired and stored 7 dimensions in `data/monster_irrep_dims_partial.json`. Full 194 deferred — requires GAP locally or a non-OEIS, non-ATLAS mirror.
+- P1.3 partial: `scripts/mckay_check.py` reconstructs dim V^♮_1 = 196884 = 1 + 196883 and dim V^♮_2 = 21493760 = 1 + 196883 + 21296876 from our own j-coefficients + head irrep dims. McKay's 1978 observation reproduced from first principles.
+- Plan restructured: P1.2 split into acquired-head and pending-full; P1.3 split into verified (n≤2) and pending (n≥3, needs Conway-Norton multiplicity table).
+- Next (iteration 3): manually transcribe Conway-Norton head-character multiplicities for n=3..7 (published in their 1979 paper; Gannon's book summarizes). This unblocks grade-by-grade verification without requiring the full 194×194 table.

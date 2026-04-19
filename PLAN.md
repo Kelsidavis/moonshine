@@ -49,11 +49,14 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 ## Current state
 
-- **P1.1 done** (iteration 1, 2026-04-19): `scripts/j_invariant.py` reproduces j-invariant coefficients from E₄, E₆ via Δ. Verified against first 12 published coefficients (OEIS A000521). Computed through q⁵⁰; stored in `data/j_coefficients.json`.
-- **P1.2 next**: Monster character table ingestion.
+- **P1.1 done** (iter 1): `scripts/j_invariant.py` reproduces j-invariant from E₄, E₆ via Δ. First 12 coeffs match OEIS A000521 exactly; stored to q⁵⁰ in `data/j_coefficients.json`.
+- **P1.2 partial** (iter 2): First 7 Monster irrep dimensions acquired from Wikipedia (r₁=1, r₂=196883, r₃=21296876, r₄=842609326, r₅=18538750076, r₆=19360062527, r₇=293553734298). Stored in `data/monster_irrep_dims_partial.json`. Full 194-dim list blocked: OEIS returns 403 to WebFetch, ATLAS online has only modular reps, Wikipedia only lists the head. **Next acquisition path**: user runs GAP locally with `CharacterTable("M")` and commits output, or find a raw mirror.
+- **P1.3 partial** (iter 2): `scripts/mckay_check.py` reproduces McKay's 196884 = 196883 + 1 *from first principles* (j-coeffs computed in iter 1 + irrep dims from iter 2). Extended to grade 2: 21493760 = 21296876 + 196883 + 1. Grades 3+ require more irreps and the published head-character multiplicities.
 
 ## Next action
 
-Obtain the Monster irreducible representation dimensions (all 194) as structured data. Minimum viable: the 194 dimensions as a sorted JSON list, sourced from ATLAS. Stretch: full 194×194 character table.
+Two parallel tracks:
 
-After that, P1.3: decompose j-coefficients into non-negative integer combinations of those dimensions (ILP or greedy against the Conway-Norton head-character table).
+1. **Unblock P1.2 fully**: write `scripts/parse_gap_monster.py` that can ingest GAP's output format for `CharacterTable("M")`. Ask the user to run GAP (it's likely on their system or easily installable via homebrew: `brew install gap`). Even if GAP is missing, the parser is reusable for any character table later.
+
+2. **Extend P1.3 with head-character table**: Conway-Norton published the multiplicities m_{i,n} in V^♮_n = ⊕ m_{i,n} · V_i for small n. Manually transcribe the published tables for n=3,4,5,6,7 and verify each dim V^♮_n against j_n. This is feasible from the Conway-Norton paper or Gannon's *Moonshine Beyond the Monster* (chapter 7).
