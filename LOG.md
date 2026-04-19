@@ -121,3 +121,10 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Updated `notes/happy_family.md` with the full multiplier analysis.
 - This iteration's big-picture: moonshine self-consistency has enough structure to predict a large chunk of the Monster character table (all "pA - pB Fricke pairs" columns) from just eta-product arithmetic + V^♮_n multiplicities. Zero sporadic-group character-table lookup needed.
 - Next (iter 12): try to add class 11A. For p = 11, k = 24/10 = 12/5 is non-integer so the simple eta-quotient formula fails. Need a different formula — likely involves (η(τ)η(11τ))^2 and a ratio structure. Look up or derive.
+
+## 2026-04-19 — iteration 12
+
+- Attempted 11A extension. Hit the non-integer-k wall: our eta-quotient machinery fundamentally requires k = 24/(p-1) ∈ Z, which holds iff p ∈ {2, 3, 5, 7, 13}. For the other 10 supersingular primes (11, 17, 19, 23, 29, 31, 41, 47, 59, 71), Hauptmoduln exist (Γ_0(p)+ is still genus-zero) but require more complex constructions.
+- Wrote `notes/supersingular_primes.md` explaining the "k-integer" constraint: the divisors of 24 define our reachable primes. 24 = dim(Leech lattice), η^24 = Δ. The 5 primes where our machinery works are those where p-1 | 24.
+- Did not add new data or classes this iteration; the lesson was recognizing the boundary of what the current machinery can reach. Saves us from force-fitting.
+- Next (iter 13): options — (a) add a composite-order prime-power class like 4A (Γ_0(4)+, centralizer involves Co_0, likely via (η(τ)η(4τ)/η(2τ)^2)^8 or similar), (b) dig into Ford-McKay-Norton genus-zero reconstruction for 11A, (c) look at something orthogonal like head-character decomposition for V^♮_6 via a web source I haven't tried. Leaning (a) since composite-power classes have simple eta-quotient formulas I can verify computationally.
