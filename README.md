@@ -64,3 +64,11 @@ and `scripts/verify_mathieu_moonshine.py` decomposes each into a non-negative in
 - Generalization of the 4A/2B sign-twist to other power-map pairs (only 4A and 4B show clean half-shift identities)
 - Umbral moonshine beyond Mathieu: the other 22 Niemeier lattice cases (Cheng-Duncan-Harvey)
 - McKay-Thompson-style twisted traces for M_24 classes (Eguchi-Hikami; proven 2015)
+
+## Running everything
+
+```
+python3 scripts/run_all_checks.py
+```
+
+Runs 8 verification scripts in sequence; all pass end-to-end. Pure Python stdlib, no external deps.
