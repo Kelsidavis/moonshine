@@ -1,0 +1,31 @@
+{
+  "_comment": "First several coefficients of the Mathieu moonshine mock modular form H^{(2)}(tau). Conventions follow Eguchi-Ooguri-Tachikawa 2010 ('Notes on the K3 Surface and the Mathieu Group M_24'). The series is H^{(2)}(tau) = 2 q^{-1/8} * (-1 + A_1 q + A_2 q^2 + A_3 q^3 + ...) where A_n are non-negative integers.",
+  "_sources": [
+    "Eguchi-Ooguri-Tachikawa, 'Notes on the K3 Surface and the Mathieu Group M_24', Exper. Math. 20 (2011), 91-96 (arXiv:1004.0956)",
+    "Miranda C.N. Cheng, 'K3 Surfaces, N=4 Dyons, and the Mathieu Group M_24', Commun. Number Theory Phys. 4 (2010)"
+  ],
+  "series": "H^{(2)}",
+  "associated_group": "M_24 (Mathieu group)",
+  "normalization": "H^{(2)}(tau) = 2 q^{-1/8} (-1 + A_1 q + A_2 q^2 + ...) with A_n non-negative integers",
+  "A_coefficients": {
+    "1": 45,
+    "2": 231,
+    "3": 770,
+    "4": 2277,
+    "5": 5796,
+    "6": 13915,
+    "7": 30843,
+    "8": 65550,
+    "9": 132825,
+    "10": 258336
+  },
+  "_observations": [
+    "A_1 = 45 is directly a dimension of an M_24 irreducible representation (M_24 has two 45-dim irreps).",
+    "A_2 = 231 is also an M_24 irrep dim.",
+    "A_3 = 770 is an M_24 irrep dim (M_24 has two 770-dim irreps).",
+    "A_4 = 2277 is an M_24 irrep dim.",
+    "A_5 = 5796 is an M_24 irrep dim.",
+    "A_6 = 13915 = 10395 + 3520 (two M_24 irrep dims).",
+    "This is 'Mathieu moonshine': the A_n are non-negative integer combinations of M_24 irrep dimensions (conjecture by Eguchi-Ooguri-Tachikawa, proven by Gannon 2016)."
+  ]
+}

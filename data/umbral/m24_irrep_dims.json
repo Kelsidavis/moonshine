@@ -1,0 +1,8 @@
+{
+  "_comment": "Dimensions of the 26 irreducible complex representations of the Mathieu group M_24. Source: ATLAS of Finite Groups. Listed in ascending order.",
+  "group": "M_24",
+  "order": 244823040,
+  "num_conjugacy_classes": 26,
+  "num_irreps": 26,
+  "irrep_dims": [1, 23, 45, 45, 231, 252, 253, 483, 770, 770, 990, 990, 1035, 1035, 1035, 1771, 2024, 2277, 3312, 3520, 5313, 5544, 5796, 10395, 10395, 10395]
+}

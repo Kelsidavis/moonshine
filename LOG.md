@@ -199,3 +199,16 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Without authoritative Conway-Norton table verification, not committing this candidate to the data directory. Documented the attempt in LOG for future reference.
 - Also checked mod-3 shift behaviors numerically (tau -> tau + 1/3). Not finding clean patterns analogous to the 4A/4B half-shift identities, because none of our Hauptmoduln have coefficients supported on a single residue class mod 3.
 - Next (iter 20): either (a) find a reliable Conway-Norton source for T_{6A}_1 or T_{6B}_1 to disambiguate, (b) shift to umbral moonshine (totally different framework), or (c) consolidate and stop.
+
+## 2026-04-19 — iteration 20
+
+- Pivoted to option (b): opened the umbral-moonshine track (P3 from original plan).
+- Added `data/umbral/m24_irrep_dims.json` (26 M_24 irrep dimensions from ATLAS).
+- Added `data/umbral/h2_coefficients.json` (first 10 A_n coefficients of H^{(2)}(tau) from Eguchi-Ooguri-Tachikawa 2010).
+- `scripts/verify_mathieu_moonshine.py` decomposes each A_n into M_24 irrep dims with greedy search. First 6 coefficients match directly:
+    A_1=45, A_2=231, A_3=770, A_4=2277, A_5=5796 are M_24 irrep dims.
+    A_6=13915 = 10395 + 3520 (sum).
+  A_7..A_10 need multi-term decompositions with multiplicities; greedy didn't find them in this iteration (published literature has explicit values).
+- Wrote `notes/umbral_moonshine_intro.md` comparing monstrous and umbral frameworks and laying out future directions.
+- The Mathieu connection is the second moonshine phenomenon, proven by Duncan-Griffin-Ono 2015. Extends to 23 umbral cases via Niemeier lattices.
+- Next (iter 21+): extend A_n decomposition search to multi-irrep multiplicities; work on analog of McKay-Thompson series for M_24 classes; build Happy-Family analog for umbral.
