@@ -48,14 +48,26 @@ Twelve rows (iter 13). For each prime p ∈ {2, 3, 5, 7, 13} the Monster has cla
 | 4A    | **275**    | 4·(2^{11}:M_22.2 × S_3) | inherits Co_1 via (4A)^2 = 2B | = χ_2(2B) — power-map match |
 | 4B    | **19**     | non-trivial, related to McL? | unclear | provisional |
 
-**Power-map observation** (iter 13): T_{4A}_n and T_{2B}_n are related by a sign twist:
-```
-T_{4A}_n = (−1)^(n−1) · T_{2B}_n                for all n ≥ 1.
-```
-T_{4A}: 276, 2048, 11202, 49152, 184024, 614400, ...
-T_{2B}: 276, −2048, 11202, −49152, 184024, −614400, ...
+**Power-map identity** (iters 13, 15): T_{4A} and T_{2B} are related by a half-period shift. Verified through q^20 by `scripts/verify_sign_twist.py`:
 
-Equivalently, T_{4A}(τ) + T_{2B}(τ) has only odd-grade coefficients, and T_{4A}(τ) − T_{2B}(τ) has only even-grade coefficients. This is a specific fingerprint of the power-map (4A)^2 = 2B at the level of McKay-Thompson series.
+```
+T_{4A}(τ) = −T_{2B}(τ + 1/2).
+```
+
+Since τ → τ + 1/2 acts as q → −q, equating Fourier coefficients gives
+
+```
+T_{4A}_n = (−1)^(n−1) · T_{2B}_n                for all n ≥ -1.
+```
+
+Sample coefficients:
+
+```
+T_{4A}: 1, 0, 276,  2048, 11202,  49152, 184024,  614400, ...
+T_{2B}: 1, 0, 276, -2048, 11202, -49152, 184024, -614400, ...
+```
+
+This is an explicit form of the power-map relation (4A)² = 2B at the level of McKay-Thompson series — under the double-cover map a 4A-element squares to a 2B-element, and the τ → τ + 1/2 shift is the corresponding action on the upper half-plane. Expected generalization: for any power-map relation g^m ∈ h between classes of order mN and N, there should be an analogous shift identity T_g(τ) = ζ · T_h(τ + 1/N) with ζ a root of unity. Testable in future iterations if we can compute T_g for composite classes (6A, 8A, etc.).
 
 ## The pA-minus-pB identity (iter 10)
 

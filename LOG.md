@@ -154,3 +154,13 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
     Two out of three higher chi_i values on 4A match Co_1 irrep structure via simple relations. Consistent with Happy Family pattern propagating through the (4A)^2 = 2B power relation.
 - 2B chi_3, chi_4, chi_6 still "no-match": our Co_1 list is short; likely the -2324, 12974, -58305 values are sums/diffs of larger Co_1 irreps not in our truncated list. Extending the list would likely resolve.
 - Next (iter 15): extend Co_1 irrep list further (ATLAS has up to 30+ entries), re-check 2B; or pivot to a new direction.
+
+## 2026-04-19 — iteration 15
+
+- First attempted 6A via candidate eta-quotient (η(τ)η(3τ)/[η(2τ)η(6τ)])^6 + its Fricke dual. Formula gives T_{6A}_1 = 16, which doesn't match any known Conway-Norton value (should be around 79 for Gamma_0(6)+ or 10 for a different subgroup). Reverted: removed compute_T_6A from eta_products.py.
+- Redirected to formalizing the iter-13 sign-twist observation.
+- **Theorem verified**: T_{4A}(tau) = -T_{2B}(tau + 1/2). Holds through q^20. Since tau -> tau + 1/2 induces q -> -q, this is equivalent to the earlier stated T_{4A}_n = (-1)^{n-1} T_{2B}_n.
+- Interpretation: explicit half-period-shift identity between Gamma_0(4)+ and Gamma_0(2) Hauptmoduln; the McKay-Thompson-series form of the power-map relation (4A)^2 = 2B.
+- `scripts/verify_sign_twist.py` re-derives both series from first principles and asserts the identity; integrated self-check.
+- Conjectured generalization: for any power map g^m in h (with orders mN, N), expect T_g(tau) = zeta * T_h(tau + 1/N) for some root of unity zeta. Testable once we have more composite-order Hauptmoduln.
+- Next (iter 16): finding the right 6A formula. Options: (a) transcribe T_{6A} coefficients from Conway-Norton and verify by (6A)^3 = 2A power-map identity, (b) look up Γ_0(6)+ Hauptmodul in a specific paper, (c) pivot to extending Co_1 list for 2B/4A structural verification.
