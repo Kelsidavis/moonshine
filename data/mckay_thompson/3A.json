@@ -1,0 +1,19 @@
+{
+  "_comment": "First several coefficients of the McKay-Thompson series T_{3A}(tau) = sum_{n >= -1} tr(g_{3A} | V^flat_n) q^n. g_{3A} is any element of the Monster's 3A conjugacy class (order-3 elements with centralizer 3.Fi_24', where Fi_24' is Fischer's sporadic group). Hauptmodul for Gamma_0(3)+.",
+  "_sources": [
+    "Conway & Norton, 'Monstrous Moonshine', Bull. LMS 11 (1979), Table 3 (3A column)"
+  ],
+  "class": "3A",
+  "normalizer_group": "Gamma_0(3)+",
+  "normalization": "moonshine (q^{-1} + 0 + sum_{n>=1} a_n q^n)",
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 783,
+    "2": 8672,
+    "3": 65367,
+    "4": 371520,
+    "5": 1761934
+  },
+  "_verification_pending": "q^6..q^15 transcription against an independent source."
+}

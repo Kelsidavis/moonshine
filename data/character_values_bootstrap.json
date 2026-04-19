@@ -1,0 +1,43 @@
+{
+  "_comment": "Monster irrep character values chi_i(class) derived by moonshine self-consistency, for each conjugacy class whose McKay-Thompson series is stored in data/mckay_thompson/.",
+  "classes": {
+    "2A": {
+      "derived": {
+        "1": 1,
+        "2": 4371,
+        "3": 91884,
+        "4": 1139374,
+        "6": 9362495
+      },
+      "linear_constraints": [
+        {
+          "grade": 5,
+          "coefficients": {
+            "5": 1,
+            "7": 1
+          },
+          "equals": 62489366
+        }
+      ]
+    },
+    "3A": {
+      "derived": {
+        "1": 1,
+        "2": 782,
+        "3": 7889,
+        "4": 55912,
+        "6": 297482
+      },
+      "linear_constraints": [
+        {
+          "grade": 5,
+          "coefficients": {
+            "5": 1,
+            "7": 1
+          },
+          "equals": 1325047
+        }
+      ]
+    }
+  }
+}

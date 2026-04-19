@@ -38,3 +38,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - chi_2(2A) = 4371 matches the dimension of the Baby Monster's smallest non-trivial complex irrep. Structurally expected (2A centralizer is 2.B), but we derived it from moonshine self-consistency without ever touching a Baby Monster table. Nice.
 - Remaining constraint: chi_5(2A) + chi_7(2A) = 62489366.
 - Next (iter 5): transcribe V^♮_6 multiplicities and T_{2A}_6 to push chi_5, chi_7, chi_8 determination forward. Also consider asking user about installing GAP.
+
+## 2026-04-19 — iteration 5
+
+- Generalized bootstrap: `scripts/derive_char_values.py` (replaces derive_char_2a.py, which can be deleted later) works for any class whose T_g coefficients are stored.
+- Added class 3A: transcribed first 5 coefficients of T_{3A} (Conway-Norton 1979 Table 3, 3A column) to `data/mckay_thompson/3A.json`. Coefficients: 783, 8672, 65367, 371520, 1761934.
+- Ran bootstrap for 2A and 3A. Derived chi_i(g) for i in {1,2,3,4,6} on each class; constraint equation relating chi_5+chi_7 on each.
+- chi_2(3A) = 782 matches the dimension of Fi_24''s smallest non-trivial irrep — structurally expected from the centralizer 3.Fi_24', but recovered here without ever consulting the Fischer character table. Parallels the chi_2(2A)=4371 result.
+- Results written to `data/character_values_bootstrap.json` (supersedes character_values_2A.json in spirit; kept both for now).
+- Next (iter 6): (a) push deeper on a single class to n=6 by transcribing V^♮_6 multiplicities, OR (b) add more classes (4A, 5A, 6A) to broaden the character-table column coverage.

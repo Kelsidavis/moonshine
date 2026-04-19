@@ -52,7 +52,10 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 - **P1.1 done** (iter 1): j-invariant from E₄, E₆, Δ; first 12 coeffs match OEIS A000521; stored to q⁵⁰.
 - **P1.2 partial** (iter 2): 7 of 194 irrep dims acquired. Full table blocked — no web source exposes beyond r₇, GAP/Sage not installed locally. Deferred until user installs GAP or a fuller source is found.
 - **P1.3 done through grade 5** (iter 3): Conway-Norton decompositions of V^♮_n for n = 1..5 verified from our j-coefficients and head irrep dimensions.
-- **P1.4 started — 2A class** (iter 4): Transcribed first 5 coefficients of T_{2A}(τ) (Hauptmodul for Γ₀(2)⁺). Derived four Monster character values on class 2A purely by bootstrap consistency: χ₁(2A)=1, χ₂(2A)=4371 (= Baby Monster's smallest non-trivial irrep dim — structurally meaningful!), χ₃(2A)=91884, χ₄(2A)=1139374, χ₆(2A)=9362495. Remaining linear constraint: χ₅(2A) + χ₇(2A) = 62489366. Stored in `data/character_values_2A.json`.
+- **P1.4 in progress — 2A, 3A classes** (iters 4-5): Transcribed first 5 coefficients each of T_{2A} (Hauptmodul for Γ₀(2)⁺) and T_{3A} (Hauptmodul for Γ₀(3)⁺). Bootstrapped Monster character values on both classes from moonshine consistency:
+    - 2A: χ₁=1, χ₂=4371, χ₃=91884, χ₄=1139374, χ₆=9362495; constraint χ₅+χ₇=62489366
+    - 3A: χ₁=1, χ₂=7**82**, χ₃=7889, χ₄=55912, χ₆=297482; constraint χ₅+χ₇=1325047
+  χ₂(2A)=4371 and χ₂(3A)=782 hit the expected values from the *centralizer* structure (2·B → Baby Monster, 3·Fi₂₄' → Fischer group). These are non-trivial cross-checks that moonshine self-consistency is working correctly on our data.
 
 ## Next action
 
