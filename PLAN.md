@@ -49,8 +49,11 @@ Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact ari
 
 ## Current state
 
-Iteration 1 (2026-04-19): scaffolding + starting P1.1.
+- **P1.1 done** (iteration 1, 2026-04-19): `scripts/j_invariant.py` reproduces j-invariant coefficients from E₄, E₆ via Δ. Verified against first 12 published coefficients (OEIS A000521). Computed through q⁵⁰; stored in `data/j_coefficients.json`.
+- **P1.2 next**: Monster character table ingestion.
 
 ## Next action
 
-Write `scripts/j_invariant.py`: pure-Python E₄, E₆, Δ, j power series to order ≥ 50. Verify against OEIS A000521 head terms.
+Obtain the Monster irreducible representation dimensions (all 194) as structured data. Minimum viable: the 194 dimensions as a sorted JSON list, sourced from ATLAS. Stretch: full 194×194 character table.
+
+After that, P1.3: decompose j-coefficients into non-negative integer combinations of those dimensions (ILP or greedy against the Conway-Norton head-character table).
