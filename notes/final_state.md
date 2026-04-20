@@ -19,41 +19,50 @@ A self-contained computational walk through monstrous moonshine. Verifiable end-
 - **Modular constraints on Monster irrep dims**: at p = 41, all 194 dims are in {0, 1, 40} mod 41 (iter 43).
 - **Combinatorial interpretation of multipliers**: (B/A)_n = k-colored partition count of n for n < N; Ramanujan tau values appear as B-coefficients at (N=2, k=24) (iters 26, 28).
 
-### First-occurrence (conformal-weight) table — extended through V^♮_20
+### First-occurrence (conformal-weight) table — through V^♮_24
 
-`h(χ_i)` = minimum grade where χ_i first appears in V^♮. Derived for 46 of Monster's 194 irreps through V^♮_20:
+`h(χ_i)` = minimum grade where χ_i first appears in V^♮. Determined for 63 of Monster's 194 irreps:
 
-| χ_i   | h    | χ_i   | h    | χ_i   | h    |
-|-------|------|-------|------|-------|------|
-| 1     | 1    | 18    | 10   | 43    | 17   |
-| 2     | 1    | 19    | 11   | 46    | 17   |
-| 3     | 2    | 20    | 11   | 49    | 19   |
-| 4     | 3    | 21    | 13   | 50    | 20   |
-| 5     | 5    | 22    | 12   | 52    | 18   |
-| 6     | 4    | 23    | 12   | 57    | 19   |
-| 7     | 5    | 24    | 13   | 58    | 18   |
-| 8     | 6    | 25    | 14   | 61    | 20   |
-| 9     | 7    | 28    | 14   | 62    | 19   |
-| 10    | 8    | 29    | 15   | 63    | 19   |
-| 11    | 9    | 30    | 14   | 64    | 20   |
-| 12    | 8    | 31    | 15   | 65    | 20   |
-| 13    | 10   | 32    | 17   | 67    | 20   |
-| 14    | 11   | 33    | 15   |       |      |
-| 15    | 9    | 34    | 19   |       |      |
-| 16    | **≥21** | 36 | 17   |       |      |
-| 17    | **≥21** | 37 | 16   |       |      |
-|       |      | 38    | 16   |       |      |
+| χ_i | h | χ_i | h | χ_i | h | χ_i | h |
+|-----|---|-----|---|-----|---|-----|---|
+| 1   | 1 | 20  | 11 | 46  | 17 | 78  | 22 |
+| 2   | 1 | 21  | 13 | 49  | 19 | 79  | 23 |
+| 3   | 2 | 22  | 12 | 50  | 20 | 80  | 22 |
+| 4   | 3 | 23  | 12 | 52  | 18 | 92  | 23 |
+| 5   | 5 | 24  | 13 | 57  | 19 | 93  | 22 |
+| 6   | 4 | 25  | 14 | 58  | 18 | 94  | 24 |
+| 7   | 5 | 28  | 14 | 61  | 20 | 95  | 23 |
+| 8   | 6 | 29  | 15 | 62  | 19 | 97  | 23 |
+| 9   | 7 | 30  | 14 | 63  | 19 | 101 | 23 |
+| 10  | 8 | 31  | 15 | 64  | 20 | 104 | 24 |
+| 11  | 9 | 32  | 17 | 65  | 20 | 110 | 24 |
+| 12  | 8 | 33  | 15 | 66  | 21 | 111 | 24 |
+| 13  | 10 | 34 | 19 | 67  | 20 | 112 | 24 |
+| 14  | 11 | 36 | 17 | 68  | 21 |     |    |
+| 15  | 9 | 37  | 16 | 76  | 21 |     |    |
+| 16  | **≥25** | 38 | 16 | 77 | 21 |      |    |
+| 17  | **≥25** | 43 | 17 |     |    |      |    |
+| 18  | 10 |     |    |      |    |      |    |
+| 19  | 11 |     |    |      |    |      |    |
 
 Notable: **χ_16 and χ_17 (both dim 8.98 × 10^15, Galois-conjugate via ℚ(√-23)) are delayed at least 15 grades past their dimensional lower bound of n=10.** They must enter V^♮ simultaneously at some h(χ_16) = h(χ_17) ≥ 25 (rigorously proven through n=24 derivation; m_{16}=m_{17}=0 at every intermediate grade via either rational-subspace exclusion + dim constraint, or explicit Galois-merged inclusion).
 
 ### Non-monotonic conformal weights (quantified)
 
-Confirmed non-monotonic:
-- χ_18 (dim 1.52 × 10^16) at h = 10, while χ_14 (dim 1.11 × 10^15, 10× smaller) at h = 11
-- χ_37 (dim 1.30 × 10^20) at h = 16, while χ_32 (dim 3.08 × 10^19, 4× smaller) at h = 17
-- χ_38 (dim 1.56 × 10^20) at h = 16, while χ_34 (dim 4.74 × 10^19, 3× smaller) at h = 19
+h is demonstrably NOT monotonic in dimension. Confirmed inversions:
 
-h is demonstrably NOT monotonic in dimension across three+ inversions — a specific structural property of the moonshine VOA that our data quantifies.
+| χ_small | dim_small | h_small | χ_large | dim_large | h_large |
+|---------|-----------|---------|---------|-----------|---------|
+| χ_14 | 1.11×10¹⁵ | 11 | χ_18 | 1.52×10¹⁶ | 10 |
+| χ_32 | 3.08×10¹⁹ | 17 | χ_37 | 1.30×10²⁰ | 16 |
+| χ_34 | 4.74×10¹⁹ | 19 | χ_38 | 1.56×10²⁰ | 16 |
+| χ_77 | 9.11×10²² | 21 | χ_80 | 1.47×10²³ | 22 (larger dim, LARGER h — monotonic) |
+| χ_79 | 1.15×10²³ | 23 | χ_80 | 1.47×10²³ | 22 |
+| χ_94 | 3.31×10²³ | 24 | χ_95 | 3.52×10²³ | 23 |
+
+Most striking: χ_16 and χ_17 (dim 8.98×10¹⁵, Galois-conjugate via ℚ(√-23)) have h ≥ 25 while χ_18 (dim 1.52×10¹⁶, larger) already appears at h=10, and χ_78 (dim 1.14×10²³, 10⁷ times larger) appears at h=22.
+
+The non-monotonicity is not a mild perturbation — certain Monster irreps are fundamentally "late" regardless of dimension.
 
 ## Technique: rational-subspace restriction
 
