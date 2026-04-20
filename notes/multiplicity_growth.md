@@ -44,3 +44,26 @@ Heuristics so far:
 3. Among Monster irreps, the complex-conjugate pairs at primes p = 23, 47, 59, 71 all have some form of delay. But χ_16/17 stand out dramatically.
 
 This asymmetry between rational and irrational-χ irreps, quantified through 15 grades of absence, is the most specific numerical anomaly our data surfaces about V^♮'s structure.
+
+## Support density decreases
+
+The fraction of dim-fitting irreps that actually appear in V^♮_n decreases with n:
+
+| n | dim-fit count | in V^♮_n | fraction |
+|---|---------------|----------|----------|
+| 1 | 2 | 2 | 1.00 |
+| 5 | 7 | 7 | 1.00 |
+| 10 | 18 | 15 | 0.83 |
+| 15 | 36 | 28 | 0.78 |
+| 20 | 84 | 46 | 0.55 |
+| 24 | 147 | 63 | 0.43 |
+
+Early V^♮_n grades fill up nearly every dim-allowed irrep. By n = 24, less than half of dim-fitting irreps are present.
+
+## Breaking down the "absent" irreps at n=24
+
+At n = 24, 147 irreps dim-fit. 63 appear. 84 absent. Among absent:
+- 44 are Galois-conjugate pair members (22 pairs) — structural pattern
+- 40 are fully rational irreps delayed beyond their dim bound
+
+The rational-but-delayed 40 irreps (e.g., χ_35, χ_51, χ_69, χ_70, χ_73, χ_87, χ_88, χ_91, χ_96, χ_98, χ_109, χ_113, χ_114, χ_115...) are a distinct phenomenon from the Galois-pair absence. Their eventual appearance depends on Monster's internal subgroup structure — some irreps relate to small-centralizer subgroups that V^♮ picks up later.
