@@ -1,5 +1,5 @@
 """Faster n solve: LLL-reduce null basis first for shorter search vectors."""
-load("/Users/k/remote/moonshine/scripts/solve_n25_sage.sage")
+load("/Users/k/remote/moonshine/scripts/solve_n_sage_common.sage")
 
 import time
 

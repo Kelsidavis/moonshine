@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it as below.
+title: "Monstrous moonshine: computational walk through V^♮_n for n ≤ 28"
+authors:
+  - family-names: Davis
+    given-names: Kelsi
+version: "1.0.0"
+date-released: "2026-04-20"
+abstract: >
+  Pure-Python (+ Sage) computational derivation of the Conway-Norton V^♮_n
+  multiplicities in the Monster moonshine module for grades n = 1..28.
+  Includes 95 validated McKay-Thompson eta-quotient formulas, the full
+  194×194 Monster character table, the extended T_g signatures for all 194
+  classes at n = 1..28, and six independent validation scripts covering
+  ~6300+ mathematical identities.
+
+  Novel structural observations:
+  (i) All 22 Galois-conjugate Monster irrep pairs have multiplicity zero at
+      every grade n ≤ 28, so V^♮_{n≤28} lies entirely in the ℚ-rational
+      subspace of the Monster representation ring.
+  (ii) h(χ_16) = h(χ_17) ≥ 29 — the conformal-weight lower bound for the
+      ℚ(√-23) Galois-conjugate pair of dim 8.98×10^15.
+  (iii) Non-monotonicity of h in dim is quantified with four+ concrete
+      inversions.
+keywords:
+  - monstrous moonshine
+  - Monster group
+  - McKay-Thompson series
+  - vertex operator algebra
+  - modular forms
+  - hauptmodul
+  - eta quotient
+license: MIT
