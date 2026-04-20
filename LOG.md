@@ -371,3 +371,13 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - At n=21 enhanced: nullity 1, derivation doesn't close; standard merge (excluding chi_16/17) still gives unique dim-matching solution, so h >= 22 holds via dim constraint.
 - Added 5 more validated T_g classes (24I, 24J, 28B, 30C, 30F) via V^flat-extended signature validation (15-coefficient match).
 
+
+## 2026-04-19 — iteration 83 (critical bug + V^flat_22)
+
+- **Critical bug found in derive_v_flat_rational.py and derive_v_flat_galois.py**: EXTRA_PA rows used `j_mod_p_signed(j_n, p)` as RHS, which is only correct at small n where T_{pA}(n) fits in the signed-residue range [-p/2, p/2]. At higher n, the actual T_{pA}(n) = signed + k*p for integer k >= 1, so the equation was being given wrong RHS.
+- Our rref() implementation doesn't validate dependent rows, so it silently produced x_part satisfying the OUR_CLASSES equations and ignoring EXTRA_PA inconsistencies. That's why V^flat_1..21 came out correct despite wrong equations.
+- **Fix**: New scripts/derive_v_flat_clean.py drops EXTRA_PA entirely. OUR_CLASSES + Galois merging + dim constraint + integer/nonneg is sufficient.
+- Result: **V^flat_22 uniquely determined** (89 unknowns, rank 84, nullity 5, exactly 1 solution in ±3 search range with t=0).
+- chi_16 = chi_17 = 0 at every n=1..22.
+- **h(chi_16) = h(chi_17) >= 23** — strengthened again.
+

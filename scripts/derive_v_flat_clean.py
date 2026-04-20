@@ -62,7 +62,7 @@ def derive_all():
 
     print(f"rat size: {len(rat)}, galois groups: {len(unique_rep)}")
 
-    for n in range(1, 23):
+    for n in range(1, 26):
         j_n = j_coeffs[str(n)]
         rational_unknowns = [i for i in rat if dims[i] <= j_n]
         merged = []
