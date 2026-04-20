@@ -360,3 +360,14 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
   3. Exact extraction of the Conway-Norton Hauptmodul for 11A (known to be non-eta-quotient) at n=21 via specialized modular-forms machinery (beyond our pure-Python scope).
 - State documented. No code changes this iteration; achievement frozen at iter 78.
 
+
+## 2026-04-19 — iteration 80-81 (breakthrough)
+
+- Discovered 2 bugs in older formulas: 24J and 57A had eta-quotient formulas matching n=1..8 but diverging at n=10 and n=9 respectively. These were signature-collision false positives. Removed.
+- V^flat_21 unlocked via Galois-conjugate-pair merging: at n=21 without merging, 8 null directions were exactly the 8 Galois-conjugate pairs (chi_26/27, 47/48, 59/60, 71/72, 81/82, 89/90, 105/106, 107/108). Merging each pair (integer-mult V^flat forces m_{i1}=m_{i2}) yields full rank, unique integer solution.
+- V^flat_21 has 50 nonzero multiplicities. chi_16 and chi_17 both 0.
+- **h(chi_16) = h(chi_17) >= 22** — strengthened from >= 21.
+- Enhanced Galois merging using Python complex-number cyclotomic arithmetic (parsing GAP's E(n)^k strings) allows including irrational-chi pairs as merged unknowns. At n=10..20 this INCLUDES chi_16/17 as a merged unknown and derives uniquely m_{16/17} = 0. Makes h >= 21 UNCONDITIONAL (no longer reliant on dim-constraint corollary).
+- At n=21 enhanced: nullity 1, derivation doesn't close; standard merge (excluding chi_16/17) still gives unique dim-matching solution, so h >= 22 holds via dim constraint.
+- Added 5 more validated T_g classes (24I, 24J, 28B, 30C, 30F) via V^flat-extended signature validation (15-coefficient match).
+
