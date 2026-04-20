@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{18E}(tau). Validated iter 65 by extended eta-quotient search + GAP.",
+  "class": "18E",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^-3 * eta(2*tau)^3 * eta(9*tau)^3 * eta(18*tau)^-3"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 6,
+    "2": 13,
+    "3": 24,
+    "4": 42,
+    "5": 73,
+    "6": 120,
+    "7": 192,
+    "8": 299,
+    "9": 456,
+    "10": 684,
+    "11": 1007,
+    "12": 1464,
+    "13": 2100,
+    "14": 2976,
+    "15": 4176
+  }
+}

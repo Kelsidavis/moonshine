@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{10D}(tau). Validated iter 65 by extended eta-quotient search + GAP.",
+  "class": "10D",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^-6 * eta(2*tau)^6 * eta(5*tau)^6 * eta(10*tau)^-6"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 21,
+    "2": 62,
+    "3": 162,
+    "4": 378,
+    "5": 819,
+    "6": 1680,
+    "7": 3276,
+    "8": 6138,
+    "9": 11145,
+    "10": 19662,
+    "11": 33840,
+    "12": 57048,
+    "13": 94362,
+    "14": 153432,
+    "15": 245757
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{8E}(tau). Validated iter 65 by extended eta-quotient search + GAP.",
+  "class": "8E",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^-4 * eta(2*tau)^10 * eta(4*tau)^-2 * eta(8*tau)^-4"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 4,
+    "2": 0,
+    "3": 2,
+    "4": 0,
+    "5": -8,
+    "6": 0,
+    "7": -1,
+    "8": 0,
+    "9": 20,
+    "10": 0,
+    "11": -2,
+    "12": 0,
+    "13": -40,
+    "14": 0,
+    "15": 3
+  }
+}

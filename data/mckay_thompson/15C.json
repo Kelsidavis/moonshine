@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{15C}(tau). Validated iter 65 by extended eta-quotient search + GAP.",
+  "class": "15C",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^-3 * eta(3*tau)^3 * eta(5*tau)^3 * eta(15*tau)^-3"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 9,
+    "2": 19,
+    "3": 42,
+    "4": 78,
+    "5": 146,
+    "6": 249,
+    "7": 429,
+    "8": 695,
+    "9": 1125,
+    "10": 1749,
+    "11": 2713,
+    "12": 4086,
+    "13": 6123,
+    "14": 8986,
+    "15": 13122
+  }
+}

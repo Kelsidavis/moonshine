@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{18B}(tau). Validated iter 65 by extended eta-quotient search + GAP.",
+  "class": "18B",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^-2 * eta(2*tau)^-2 * eta(3*tau)^4 * eta(6*tau)^4 * eta(9*tau)^-2 * eta(18*tau)^-2"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 7,
+    "2": 10,
+    "3": 27,
+    "4": 38,
+    "5": 82,
+    "6": 108,
+    "7": 207,
+    "8": 278,
+    "9": 486,
+    "10": 644,
+    "11": 1052,
+    "12": 1404,
+    "13": 2182,
+    "14": 2880,
+    "15": 4293
+  }
+}

@@ -14,11 +14,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 OUR_CLASSES = [
-    "1A", "2A", "2B", "3A", "3B", "4A", "4B", "4D", "5A", "5B",
-    "6A", "6B", "6C", "6D", "6E", "6F", "7A", "7B",
-    "8A", "8B", "9A", "10B",
+    "1A", "2A", "2B", "3A", "3B", "4A", "4B", "4D",
+    "5A", "5B",
+    "6A", "6B", "6C", "6D", "6E", "6F",
+    "7A", "7B",
+    "8A", "8B", "8D", "8E", "8F",
+    "9A", "9B",
+    "10B", "10C", "10D", "10E",
     "12A", "12B", "12E", "12F", "12G", "12H", "12I", "12J",
-    "13A", "13B"
+    "13A", "13B",
+    "15B", "15C", "15D",
+    "18A", "18B", "18C", "18D", "18E",
 ]
 GAP_MAPPING = {
     "1A": "1a", "2A": "2a", "2B": "2b", "3A": "3a", "3B": "3b",
@@ -26,11 +32,14 @@ GAP_MAPPING = {
     "5A": "5a", "5B": "5b",
     "6A": "6a", "6B": "6b", "6C": "6c", "6D": "6d", "6E": "6e", "6F": "6f",
     "7A": "7a", "7B": "7b",
-    "8A": "8a", "8B": "8b",
-    "9A": "9a", "10B": "10b",
+    "8A": "8a", "8B": "8b", "8D": "8d", "8E": "8e", "8F": "8f",
+    "9A": "9a", "9B": "9b",
+    "10B": "10b", "10C": "10c", "10D": "10d", "10E": "10e",
     "12A": "12a", "12B": "12b", "12E": "12e", "12F": "12f",
     "12G": "12g", "12H": "12h", "12I": "12i", "12J": "12j",
     "13A": "13a", "13B": "13b",
+    "15B": "15b", "15C": "15c", "15D": "15d",
+    "18A": "18a", "18B": "18b", "18C": "18c", "18D": "18d", "18E": "18e",
 }
 EXTRA_PA = [("41a", 41), ("47a", 47), ("59a", 59), ("71a", 71)]
 
@@ -92,8 +101,17 @@ def solve_grade(n: int, gap, j_coeffs, max_search: int = 5):
             A.append(row); b.append(Fraction(t_n[cls]))
     for gap_name, p in EXTRA_PA:
         gap_idx = names.index(gap_name)
-        A.append([Fraction(ct[i][gap_idx]) for i in range(N_IRREPS)])
-        b.append(Fraction(j_mod_p_signed(j_n, p)))
+        row = []
+        ok = True
+        for i in range(N_IRREPS):
+            v = ct[i][gap_idx]
+            if not isinstance(v, int):
+                ok = False
+                break
+            row.append(Fraction(v))
+        if ok:
+            A.append(row)
+            b.append(Fraction(j_mod_p_signed(j_n, p)))
 
     reduced, pivots = rref(A, b)
     free_cols = [c for c in range(N_IRREPS) if c not in pivots]
@@ -151,7 +169,7 @@ def main():
     j_coeffs = json.loads((ROOT / "data/j_coefficients.json").read_text())
     existing = json.loads((ROOT / "data/v_flat_multiplicities_extended.json").read_text())
 
-    for n in range(10, 16):
+    for n in range(10, 21):
         result = solve_grade(n, gap, j_coeffs, max_search=30)
         if result:
             existing["grades"][str(n)] = result
