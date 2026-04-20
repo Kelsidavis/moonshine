@@ -94,10 +94,13 @@ Breaking requires either:
 ## Reproducibility
 
 Every result is reproducible via:
-```bash
+```bashsource /Users/k/remote/moonshine/.venv/bin/activate                                                                   
+  pip install python-flint
+
 python3 scripts/run_all_checks.py           # 12 verification checks
 python3 scripts/verify_v_flat_all.py         # cross-validation (2256 checks)
 python3 scripts/derive_v_flat_dfs.py         # re-derives V^flat_1..24
 ```
 
 All scripts are pure Python 3 (standard library + no external deps).
+
