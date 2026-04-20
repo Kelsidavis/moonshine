@@ -96,3 +96,22 @@ Fix for future iterations: use a different scaling or change the formulation
 so the mod-p system has better rank structure. One option: use LLL on the
 integer null space generators to get a "small" basis with fewer zero
 entries mod p. Another: use Smith normal form instead of per-prime CRT.
+
+## Iter 103: Attempted pure-Python integer RREF — too slow
+
+Implementation of Euclidean-style integer row reduction for the 94 × 140
+integer system at n=25 timed out (> 60s for partial reduction). The
+coefficients (∼10²⁴) combined with the Euclidean algorithm's worst-case
+bound ~log(max value) steps per column reduction makes pure-Python
+integer RREF infeasible at this scale.
+
+**Realistic path forward**: reuse existing libraries (GMP via gmpy2, or
+numpy-based approximations), or find additional T_g classes to reduce
+nullity via better eta-quotient search.
+
+Session at iter 103 with progress already achieved:
+- V^flat_1..24 uniquely derived
+- 22 Galois-conjugate pairs absent (structural observation)
+- 95 validated T_g formulas
+- 63 of 194 Monster irrep first-occurrence values determined
+- h(chi_16) = h(chi_17) >= 25 rigorous
