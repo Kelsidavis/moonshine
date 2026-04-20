@@ -348,3 +348,15 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - scripts/all_mckay_thompson_small_n.py: computes T_g_n for all 194 Monster classes at grades 1..5 using our Conway-Norton V^flat_n + GAP's char table. Cross-check T_{1A}_n = j_n ✓ for all five.
 - Highlight: T_{pA}_n for the 10 "hard" supersingular primes (11, 17, 19, 23, 29, 31, 41, 47, 59, 71) is now computable at grades 1-5 — data we couldn't access via our eta-quotient machinery alone.
 - Closes "open question #1" from the 28-iteration summary: we now have χ_5/χ_7 disentangled AND V^flat_n multiplicities for n up to 8.
+
+## 2026-04-19 — iteration 79 (dynamic /loop)
+
+- Resumed after compaction. Reviewed state: V^flat_n derived 1..20, chi_16/17 barrier at h >= 21, rank deficit 8 at n=21 with denominator ~10^30.
+- Checked Koike 1985 for additional constraint input: Koike maps 5 L_2(7) elements to Monster classes (1A, 3A, 4A, 7A, 8B) all of which are already in OUR_CLASSES. No new rank from Koike.
+- Checked whether extended T_g values for small primes 11a, 19a, 23a, 29a, 31a (already computed for n=1..20 via V^flat decomposition) could add constraints at n=21: they can't, since those T_g values are DERIVED from V^flat, not independently known. Using them would be circular.
+- Key insight: the n=21 rank barrier is GENUINELY structural. Our eta-quotient library + GAP character table has exhausted its independent constraints. Breaking it would need:
+  1. An independent source of T_g(21) for some new Monster class (non-eta-quotient modular form, e.g., theta series, Hecke eigenforms on X_0(p)+ for larger primes).
+  2. Theoretical progress showing chi_16/17 must enter V^flat at some specific grade via VOA structure (L_{-1} action, Virasoro relations) rather than via linear algebra.
+  3. Exact extraction of the Conway-Norton Hauptmodul for 11A (known to be non-eta-quotient) at n=21 via specialized modular-forms machinery (beyond our pure-Python scope).
+- State documented. No code changes this iteration; achievement frozen at iter 78.
+
