@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{12F}(tau). Validated iter 61 by brute-force eta-quotient search + GAP comparison.",
+  "class": "12F",
+  "_sources": [
+    "eta-quotient: eta(2*tau)^-6 * eta(4*tau)^6 * eta(6*tau)^6 * eta(12*tau)^-6 + moonshine normalization const"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 6,
+    "2": 0,
+    "3": 21,
+    "4": 0,
+    "5": 56,
+    "6": 0,
+    "7": 126,
+    "8": 0,
+    "9": 258,
+    "10": 0,
+    "11": 498,
+    "12": 0,
+    "13": 924,
+    "14": 0,
+    "15": 1659
+  }
+}

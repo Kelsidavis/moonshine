@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{12J}(tau). Validated iter 61 by brute-force eta-quotient search + GAP comparison.",
+  "class": "12J",
+  "_sources": [
+    "eta-quotient: eta(6*tau)^4 * eta(12*tau)^-4 + moonshine normalization const"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": -4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 6,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0
+  }
+}

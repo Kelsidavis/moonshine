@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{6E}(tau). Validated iter 61 by brute-force eta-quotient search + GAP comparison.",
+  "class": "6E",
+  "_sources": [
+    "eta-quotient: eta(1*tau)^5 * eta(2*tau)^-1 * eta(3*tau)^1 * eta(6*tau)^-5 + moonshine normalization const"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 6,
+    "2": 4,
+    "3": -3,
+    "4": -12,
+    "5": -8,
+    "6": 12,
+    "7": 30,
+    "8": 20,
+    "9": -30,
+    "10": -72,
+    "11": -46,
+    "12": 60,
+    "13": 156,
+    "14": 96,
+    "15": -117
+  }
+}

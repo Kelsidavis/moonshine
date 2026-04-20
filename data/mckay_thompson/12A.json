@@ -1,8 +1,8 @@
 {
-  "_comment": "T_{12A}(tau). Validated iter 56.",
+  "_comment": "T_{12A}(tau). Validated iter 61 by brute-force eta-quotient search + GAP comparison.",
   "class": "12A",
   "_sources": [
-    "eta: (eta_3 eta_4 / eta eta_12)^4 + inverse + const"
+    "eta-quotient: eta(1*tau)^-6 * eta(2*tau)^12 * eta(3*tau)^-6 * eta(4*tau)^-6 * eta(6*tau)^12 * eta(12*tau)^-6 + moonshine normalization const"
   ],
   "_computed_through": 15,
   "coefficients": {

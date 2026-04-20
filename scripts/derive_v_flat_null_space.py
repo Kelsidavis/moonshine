@@ -13,15 +13,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-OUR_CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "4D", "5A", "5B",
-               "6A", "6B", "7A", "7B", "8A", "8B", "9A", "10B", "12B", "13A", "13B"]
+OUR_CLASSES = [
+    "1A", "2A", "2B", "3A", "3B", "4A", "4B", "4D", "5A", "5B",
+    "6A", "6B", "6C", "6D", "6E", "6F", "7A", "7B",
+    "8A", "8B", "9A", "10B",
+    "12A", "12B", "12E", "12F", "12G", "12H", "12I", "12J",
+    "13A", "13B"
+]
 GAP_MAPPING = {
     "1A": "1a", "2A": "2a", "2B": "2b", "3A": "3a", "3B": "3b",
     "4A": "4a", "4B": "4c", "4D": "4d",
     "5A": "5a", "5B": "5b",
-    "6A": "6a", "6B": "6b", "7A": "7a", "7B": "7b",
+    "6A": "6a", "6B": "6b", "6C": "6c", "6D": "6d", "6E": "6e", "6F": "6f",
+    "7A": "7a", "7B": "7b",
     "8A": "8a", "8B": "8b",
-    "9A": "9a", "10B": "10b", "12B": "12b",
+    "9A": "9a", "10B": "10b",
+    "12A": "12a", "12B": "12b", "12E": "12e", "12F": "12f",
+    "12G": "12g", "12H": "12h", "12I": "12i", "12J": "12j",
     "13A": "13a", "13B": "13b",
 }
 EXTRA_PA = [("41a", 41), ("47a", 47), ("59a", 59), ("71a", 71)]
@@ -143,7 +151,7 @@ def main():
     j_coeffs = json.loads((ROOT / "data/j_coefficients.json").read_text())
     existing = json.loads((ROOT / "data/v_flat_multiplicities_extended.json").read_text())
 
-    for n in range(10, 13):
+    for n in range(10, 16):
         result = solve_grade(n, gap, j_coeffs, max_search=30)
         if result:
             existing["grades"][str(n)] = result
