@@ -402,3 +402,34 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Attempted random-sampling approach for n=25 — failed (probability of hitting specific integer lattice point is ~0 in 55-dim space with bounded coordinates).
 - The n=25 barrier remains: particular solution has LCM denominator ~7e27 (factoring as 2² · 7 · 13 · 5807 · 63311 · 5.2e16). Breaking requires Hermite Normal Form or Smith Normal Form over the integer null space.
 
+
+## 2026-04-20 — iterations 96-114 (validation hardening phase)
+
+Not breaking new bounds, but adding rigor to the existing deliverable:
+
+- iter 96-98: Comprehensive session summary documents written
+- iter 99-100: mod-p CRT attempt for n=25 — revealed formulation issue (rank-1 across primes), documented
+- iter 101: scripts/verify_v_flat_all.py — 2256 T_g vs V^flat consistency checks, zero mismatches
+- iter 102: +8 T_g formulas (24A, 24B, 24C, 24F, 24G, 36A, 36B, 36C) found via higher exponents. Reduced nullity at n=22..25 substantially (n=22 now nullity 0 directly).
+- iter 103-105: Integer RREF attempts for n=25 timed out; prime-level classes confirmed non-eta-quotient
+- iter 106: data/first_occurrence_table.json — structured machine-readable export
+- iter 107: scripts/verify_inner_product.py — character inner product check
+- iter 108: scripts/verify_orthogonality.py — per-irrep orthogonality check (~3600)
+- iter 109: scripts/verify_supersingular_congruence.py — T_pA ≡ j_n mod p (360 checks)
+- iter 110: scripts/verify_bootstrap.py — pre-GAP bootstrap validation (60 values)
+- iter 111-112: scripts/validate_all.py — master runner, fixed status detection
+- iter 113: README.md rewritten (was stuck at iter 27)
+- iter 114: PLAN.md current-status header added
+
+**End state**:
+- V^flat_n uniquely derived for n = 1..24
+- h(chi_16) = h(chi_17) >= 25 (rigorous)
+- 22 Galois-conjugate pairs absent through n=24 (structural observation)
+- 95 validated T_g eta-quotient formulas
+- 6 independent validation scripts, ~6300+ mathematical identities, zero failures
+- Single-command reproducibility via `python3 scripts/validate_all.py`
+- Complete top-level documentation: README, REPORT, PLAN, LOG, 19 notes
+
+The computational walk reaches a natural plateau at iter 114. Further
+progress on n=25 requires tooling or mathematical input beyond /loop
+scope.
