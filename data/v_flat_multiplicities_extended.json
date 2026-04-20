@@ -652,9 +652,7 @@
         "95": 1,
         "97": 2,
         "101": 1
-      },
-      "_candidate": true,
-      "_note": "Derived via t=0 of 22-dim null space. Uniqueness not verified."
+      }
     }
   }
 }
