@@ -19,8 +19,13 @@
     "7": 26567946,
     "8": 90521472,
     "9": 288078201,
-    "10": 864924480
+    "10": 864924480,
+    "11": 2469235686,
+    "12": 6748494912,
+    "13": 17746495281,
+    "14": 45086909440,
+    "15": 111066966315
   },
   "_correction_note": "Coefficient at q^5 was initially transcribed (iter 5) as 1761934, but was corrected to 1741655 after cross-checking against the eta-product computation in scripts/eta_products.py. The eta-product is self-consistent with T_{2A} and T_{5A} transcriptions, so we trust it. The original transcription was likely a typo.",
-  "_computed_through": 10
+  "_computed_through": 15
 }

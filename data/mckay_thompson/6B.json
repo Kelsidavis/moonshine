@@ -1,0 +1,28 @@
+{
+  "_comment": "T_{6B}(tau) \u2014 Hauptmodul for a specific Gamma_0(6) extension. Validated iter 48 by exact match against GAP-derived values for n = 1..8.",
+  "class": "6B",
+  "_sources": [
+    "eta-quotient formula: (eta(2*tau)*eta(3*tau)/(eta(tau)*eta(6*tau)))^12 + moonshine normalization constant",
+    "validated against authoritative GAP Monster character table"
+  ],
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 78,
+    "2": 364,
+    "3": 1365,
+    "4": 4380,
+    "5": 12520,
+    "6": 32772,
+    "7": 80094,
+    "8": 185276,
+    "9": 409578,
+    "10": 871272,
+    "11": 1792754,
+    "12": 3582708,
+    "13": 6977100,
+    "14": 13277472,
+    "15": 24747867
+  },
+  "_computed_through": 15
+}

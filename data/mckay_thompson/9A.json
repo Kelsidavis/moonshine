@@ -1,0 +1,28 @@
+{
+  "_comment": "T_{9A}(tau) \u2014 Hauptmodul for Gamma_0(9)+. Validated iter 48 by exact match against GAP-derived values for n = 1..8.",
+  "class": "9A",
+  "_sources": [
+    "eta-quotient formula: (eta(tau)/eta(9*tau))^3 + 27*(eta(9*tau)/eta(tau))^3 + 3",
+    "validated against authoritative GAP Monster character table"
+  ],
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 27,
+    "2": 86,
+    "3": 243,
+    "4": 594,
+    "5": 1370,
+    "6": 2916,
+    "7": 5967,
+    "8": 11586,
+    "9": 21870,
+    "10": 39852,
+    "11": 71052,
+    "12": 123444,
+    "13": 210654,
+    "14": 352480,
+    "15": 581013
+  },
+  "_computed_through": 15
+}

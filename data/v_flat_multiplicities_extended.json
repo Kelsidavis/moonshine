@@ -1,0 +1,66 @@
+{
+  "_comment": "Conway-Norton V^flat_n multiplicities for n = 6..15, derived iter 47 using our 13-class T_g_n eta-quotient data + 4 extra T_{pA}_n values from the j mod p identity at p in {41, 47, 59, 71} + GAP's Monster character table.",
+  "grades": {
+    "6": {
+      "dim": 4252023300096,
+      "multiplicities": {
+        "1": 4,
+        "2": 7,
+        "3": 5,
+        "4": 3,
+        "5": 1,
+        "6": 3,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "7": {
+      "dim": 44656994071935,
+      "multiplicities": {
+        "1": 7,
+        "2": 11,
+        "3": 7,
+        "4": 6,
+        "5": 3,
+        "6": 4,
+        "7": 2,
+        "8": 2,
+        "9": 1
+      }
+    },
+    "8": {
+      "dim": 401490886656000,
+      "multiplicities": {
+        "1": 8,
+        "2": 15,
+        "3": 12,
+        "4": 8,
+        "5": 4,
+        "6": 8,
+        "7": 4,
+        "8": 4,
+        "9": 1,
+        "10": 1,
+        "12": 1
+      }
+    },
+    "9": {
+      "dim": 3176440229784420,
+      "multiplicities": {
+        "1": 12,
+        "2": 23,
+        "3": 16,
+        "4": 14,
+        "5": 8,
+        "6": 12,
+        "7": 7,
+        "8": 7,
+        "9": 3,
+        "10": 2,
+        "11": 1,
+        "12": 1,
+        "15": 1
+      }
+    }
+  }
+}

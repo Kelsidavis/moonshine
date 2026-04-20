@@ -160,6 +160,51 @@ def compute_T_4B(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_6B(max_exponent: int) -> dict[int, int]:
+    """Compute T_{6B}(tau), validated iter 48 against GAP-derived values.
+
+    Formula: (eta(2*tau) * eta(3*tau) / (eta(tau) * eta(6*tau)))^12, plus the
+    constant that zeroes q^0. First coefficients: 78, 364, 1365, 4380, 12520, ...
+    """
+    k = 12
+    N_order = max_exponent + 2
+    P1 = _mul(phi_power(k, 2, N_order), phi_power(k, 3, N_order), N_order)
+    P2 = _mul(phi_power(k, 1, N_order), phi_power(k, 6, N_order), N_order)
+    Fq = _mul(P1, _invert_unit(P2, N_order), N_order)
+    const = -Fq[1]  # cancel q^0 term in moonshine normalization
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = Fq[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0:
+            val += const
+        out[m] = val
+    return out
+
+
+def compute_T_9A(max_exponent: int) -> dict[int, int]:
+    """Compute T_{9A}(tau), validated iter 48 against GAP-derived values.
+
+    Formula: (eta(tau)/eta(9*tau))^3 + 27*(eta(9*tau)/eta(tau))^3 + 3.
+    First coefficients: 27, 86, 243, 594, 1370, 2916, ...
+    """
+    k = 3
+    N_order = max_exponent + 2
+    A = phi_power(k, 1, N_order)
+    B = phi_power(k, 9, N_order)
+    A_over_B = _mul(A, _invert_unit(B, N_order), N_order)
+    B_over_A = _mul(B, _invert_unit(A, N_order), N_order)
+    mult = 27
+    const = 3
+
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        term_X = A_over_B[m + 1] if 0 <= m + 1 <= N_order else 0
+        term_Y = mult * B_over_A[m - 1] if m - 1 >= 0 and m - 1 <= N_order else 0
+        term_C = const if m == 0 else 0
+        out[m] = term_X + term_Y + term_C
+    return out
+
+
 def compute_T_pB(p: int, max_exponent: int) -> dict[int, int]:
     """Compute the McKay-Thompson series T_{pB}(tau) for p in {2,3,5,7,13}.
 
