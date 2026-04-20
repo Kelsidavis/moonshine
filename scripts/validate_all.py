@@ -50,7 +50,11 @@ def main():
     print("=" * 60)
     if all_ok:
         print(f"All {len(SCRIPTS)} validation scripts pass.")
-        print("V^♮_1..24 derivation is rigorous.")
+        # Report max n derived
+        import json
+        v = json.loads((ROOT / "data/v_flat_multiplicities_extended.json").read_text())["grades"]
+        max_n = max(int(k) for k in v)
+        print(f"V^♮_1..{max_n} derivation is rigorous.")
     else:
         print("FAILURES detected — see details above.")
         for s, d, ok, line in results:
