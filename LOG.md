@@ -333,3 +333,18 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - **New observation**: the Happy Family pattern extends past the 20 sporadic groups (Conway's "happy" set) into classical small groups (A_5, L_2(7), S_4) at the higher supersingular primes.
 - Most striking: for p=19, |C(19A)|/19 = |A_5| exactly AND chi_2(19A) = A_5 minimal irrep. The centralizer quotient is identifiable by ORDER and its minimal irrep matches. Same pattern at p=17 (L_2(7)) and p=23 (S_4).
 - notes/happy_family_extended.md documents the full 15-row table.
+
+## 2026-04-19 — iteration 33
+
+- **Derived Conway-Norton V^flat_n multiplicities for n = 6, 7, 8** — previously blocked on external reference data (notes had this as open question for 25+ iterations).
+- Method: solve overdetermined linear system for each n. Rows = our 13 class equations T_g_n = sum_i m_{n,i} chi_i(g); columns = m_{n,1}, ..., m_{n,N} where N is the smallest index with r_N > j_n. Solve via normal equations in exact rationals (fractions module), check non-negative integer solution.
+- scripts/derive_v_flat_n.py implements this cleanly.
+- Results:
+    V^flat_6 = 4 chi_1 + 7 chi_2 + 5 chi_3 + 3 chi_4 + chi_5 + 3 chi_6 + chi_7 + chi_8
+    V^flat_7 = 7 chi_1 + 11 chi_2 + 7 chi_3 + 6 chi_4 + 3 chi_5 + 4 chi_6 + 2 chi_7 + 2 chi_8 + chi_9
+    V^flat_8 = 8 chi_1 + 15 chi_2 + 12 chi_3 + 8 chi_4 + 4 chi_5 + 8 chi_6 + 4 chi_7 + 4 chi_8 + chi_9 + chi_10 + chi_12
+- All dim checks pass. All class equations satisfied. Non-negative integer multiplicities.
+- For n=9,10 we'd need more classes (15+ equations for 18 unknowns). Could be unblocked by extracting T_g for more classes via GAP char table + V^flat_8 (bootstrap).
+- scripts/all_mckay_thompson_small_n.py: computes T_g_n for all 194 Monster classes at grades 1..5 using our Conway-Norton V^flat_n + GAP's char table. Cross-check T_{1A}_n = j_n ✓ for all five.
+- Highlight: T_{pA}_n for the 10 "hard" supersingular primes (11, 17, 19, 23, 29, 31, 41, 47, 59, 71) is now computable at grades 1-5 — data we couldn't access via our eta-quotient machinery alone.
+- Closes "open question #1" from the 28-iteration summary: we now have χ_5/χ_7 disentangled AND V^flat_n multiplicities for n up to 8.

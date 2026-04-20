@@ -1,0 +1,15 @@
+{
+  "_comment": "V^flat_6 Conway-Norton multiplicities, derived iter 33 from our 13-class T_g_6 eta-quotient data + GAP Monster character table by solving an overdetermined linear system.",
+  "grade": 6,
+  "dim": 4252023300096,
+  "multiplicities": {
+    "1": 4,
+    "2": 7,
+    "3": 5,
+    "4": 3,
+    "5": 1,
+    "6": 3,
+    "7": 1,
+    "8": 1
+  }
+}
