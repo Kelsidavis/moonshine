@@ -393,3 +393,12 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - **n=25 barrier**: particular solution x_part has fractional entries with denominators ~3.5e27. DFS over integer t_k shifts can't reach integer pivot values without a finer analysis (Smith normal form, integer null-space lattice basis).
 - Added scripts/derive_v_flat_dfs.py as canonical derivation pipeline (unifies clean + DFS search for large nullities).
 
+
+## 2026-04-19 — iteration 89-90
+
+- Updated first-occurrence table to 63 irreps through V^flat_24.
+- Added 17 new h(chi_i) entries: chi_66, 68, 76, 77 at h=21; chi_78, 80, 93 at h=22; chi_79, 92, 95, 97, 101 at h=23; chi_94, 104, 110, 111, 112 at h=24.
+- Updated non-monotonicity analysis with 3 more confirmed inversions (chi_79 vs chi_80 at h=22, chi_94 vs chi_95 at h=23, chi_37 vs chi_32 at h=17 etc).
+- Attempted random-sampling approach for n=25 — failed (probability of hitting specific integer lattice point is ~0 in 55-dim space with bounded coordinates).
+- The n=25 barrier remains: particular solution has LCM denominator ~7e27 (factoring as 2² · 7 · 13 · 5807 · 63311 · 5.2e16). Breaking requires Hermite Normal Form or Smith Normal Form over the integer null space.
+
