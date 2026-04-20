@@ -4,6 +4,23 @@ Goal: build from first principles a working computational understanding of monst
 
 Tooling constraint: pure Python 3 (no sympy/sage on this machine yet). Exact arithmetic via `fractions.Fraction` and `int`. Defer installing Sage until the pure-Python path gets expensive.
 
+## Current status (iter 113+)
+
+**Major results achieved** — see `REPORT.md` and `README.md` for current deliverables. Summary:
+- **V^♮_n uniquely derived for n = 1..24** (all 6 validation scripts pass)
+- **h(χ_16) = h(χ_17) ≥ 25** rigorous
+- **22 Galois-conjugate pairs absent** through n=24 (structural observation)
+- **95 validated T_g eta-quotient formulas**
+- **~6300+ mathematical identities verified** across 6 independent scripts
+
+**Phase 1 done** — all P1.x goals achieved or exceeded. GAP was installed at iter 31. Full 194×194 character table loaded. 95 of 194 class T_g formulas discovered (eta-quotient ceiling for our approach).
+
+**Current barrier**: n = 25 requires Smith Normal Form / Hermite Normal Form over integer null space, or theta-function-based T_g formulas for remaining classes (11A, 17A, 23A/B, ...). See `notes/next_steps.md`.
+
+The rest of this document reflects the original phase-1 planning from iter 0; retained for historical context.
+
+---
+
 ## Phase 1 — Foundational computations
 
 **P1.1** j-invariant q-expansion to order 200
