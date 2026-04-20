@@ -65,18 +65,36 @@ def build_merges(ct, dims, all_rows, tol=1e-6):
     for i in range(len(dims)):
         dim_groups.setdefault(dims[i], []).append(i)
 
+    # An irrep is FULLY RATIONAL if chi_i has integer value on all 194 classes
+    # (not just our rows). Fully-rational irreps belong in their own singleton group.
+    n_classes = len(ct[0])
+    fully_rational = set(
+        i for i in range(len(dims))
+        if all(isinstance(ct[i][g], int) for g in range(n_classes))
+    )
+
     merges = []  # (subset, row_sum_dict | None)
     for dim, group in sorted(dim_groups.items()):
-        if len(group) == 1:
-            merges.append((group, None))
+        # Separate fully-rational from Galois-action irreps within this dim-group
+        fr = [i for i in group if i in fully_rational]
+        non_fr = [i for i in group if i not in fully_rational]
+
+        # Fully-rational irreps are individual unknowns
+        for i in fr:
+            merges.append(([i], None))
+
+        if not non_fr:
             continue
-        rs = row_sum_int(group)
+        if len(non_fr) == 1:
+            merges.append((non_fr, None))
+            continue
+        rs = row_sum_int(non_fr)
         if rs is not None:
-            merges.append((group, rs))
+            merges.append((non_fr, rs))
             continue
         # Try size-2 subgroups
         placed = set()
-        for pair in combinations(group, 2):
+        for pair in combinations(non_fr, 2):
             if pair[0] in placed or pair[1] in placed:
                 continue
             rs_pair = row_sum_int(list(pair))
@@ -84,7 +102,7 @@ def build_merges(ct, dims, all_rows, tol=1e-6):
                 merges.append((list(pair), rs_pair))
                 placed.update(pair)
         # Remaining singletons
-        for i in group:
+        for i in non_fr:
             if i not in placed:
                 merges.append(([i], None))
     return merges
