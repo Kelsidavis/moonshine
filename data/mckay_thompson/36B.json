@@ -4,7 +4,7 @@
   "_sources": [
     "eta-quotient: eta(1tau)^-2 * eta(2tau)^5 * eta(3tau)^1 * eta(4tau)^-2 * eta(6tau)^-2 * eta(9tau)^-1 * eta(12tau)^1 * eta(18tau)^1 * eta(36tau)^-1"
   ],
-  "_computed_through": 25,
+  "_computed_through": 35,
   "coefficients": {
     "-1": 1,
     "0": 0,
@@ -32,6 +32,16 @@
     "22": 0,
     "23": 0,
     "24": 0,
-    "25": 0
+    "25": 0,
+    "26": 2,
+    "27": 0,
+    "28": 0,
+    "29": -3,
+    "30": 0,
+    "31": 0,
+    "32": 1,
+    "33": 0,
+    "34": 0,
+    "35": 4
   }
 }
