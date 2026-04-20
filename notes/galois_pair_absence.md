@@ -4,7 +4,7 @@
 
 For every Galois-conjugate pair (χ_i, χ_j) of Monster irreducible representations, m_i(n) = m_j(n) = 0 for all n = 1..24. This is rigorously proven for n ≤ 20 via the enhanced Galois-merged derivation, and for n ≤ 24 via the rational-subspace dim-ok argument (our derived V^♮_n achieves total dim = j_n using only rational-χ irreps).
 
-## The Galois-conjugate pairs (20 pairs)
+## The Galois-conjugate pairs (22 pairs, covering 44 of 194 Monster irreps)
 
 | pair | dim | smallest n with j_n > dim | delay so far |
 |------|-----|----------------------------|--------------|
@@ -28,6 +28,8 @@ For every Galois-conjugate pair (χ_i, χ_j) of Monster irreducible representati
 | (χ_105, χ_106) | 6.90×10²³ | 21 | ≥4 |
 | (χ_107, χ_108) | 6.90×10²³ | 21 | ≥4 |
 | (χ_124, χ_125) | 5.51×10²⁴ | 23 | ≥2 |
+| (χ_128, χ_129) | 7.57×10²⁴ | 23 | ≥2 |
+| (χ_135, χ_136) | 9.59×10²⁴ | 23 | ≥2 |
 
 ## The self-conjugate comparisons
 
