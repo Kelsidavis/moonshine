@@ -77,3 +77,22 @@ Implementation needed for Path 1:
 4. For free-col values t_fc ∈ ℤ^55, search systematically
 
 Estimated work: 200 lines, including careful handling of fixed-pivot mod-p elimination.
+
+## Iter 100 attempt
+
+Implemented fixed-pivot mod-p Gaussian elimination for the congruence
+system with D = 2² · 3 · 7 · 13 · 5807 · 63311 · 52287355887788051.
+
+Results revealed a formulation issue:
+- mod 4: INCONSISTENT — suggests direct formulation is wrong
+- mod 3, 7, 13, 5807, 63311, 5.2×10¹⁶: rank 1 of 55 (mostly zero)
+
+The "rank 1" pattern means the scaled null basis B[pc][k] = D · null_basis[k][pc]
+is mostly zero mod p for each p. This happens because null_basis entries
+have denominators that divide D but the numerators happen to be 0 mod p
+in most positions.
+
+Fix for future iterations: use a different scaling or change the formulation
+so the mod-p system has better rank structure. One option: use LLL on the
+integer null space generators to get a "small" basis with fewer zero
+entries mod p. Another: use Smith normal form instead of per-prime CRT.
