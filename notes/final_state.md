@@ -1,4 +1,4 @@
-# Project state — 77 iterations, 78 commits
+# Project state — 88 iterations
 
 ## What we built
 
@@ -8,7 +8,7 @@ A self-contained computational walk through monstrous moonshine. Verifiable end-
 - **67 validated McKay-Thompson eta-quotient formulas** (`data/mckay_thompson/*.json`), each matching authoritative V^♮-derived values. Each formula is double-validated: (1) matches GAP signature at n=1..8 (from V^♮_1..8), (2) matches V^♮-extended signature at n=1..15.
 - **Full 194×194 Monster character table** (`data/monster_character_full.json`), extracted from GAP's `CharacterTable("M")`.
 - **Extended authoritative T_g signatures for all 194 Monster classes at n=1..20** (`data/all_mckay_thompson_extended.json`), derived from V^♮ decomposition + GAP character table.
-- **Conway-Norton V^♮_n multiplicities for n = 1..20** (`data/v_flat_multiplicities_extended.json`). Transcribed for n=1..5 (Conway-Norton 1979); derived for n=6..20 via rational-subspace constrained linear systems.
+- **Conway-Norton V^♮_n multiplicities for n = 1..24** (`data/v_flat_multiplicities_extended.json`). Transcribed for n=1..5 (Conway-Norton 1979); derived for n=6..24 via rational-subspace constrained linear systems + Galois-pair merging + DFS with bounded max_m.
 
 ### Derived structural results
 - **Happy Family pattern** across all 15 supersingular primes: χ_2(pA) matches centralizer-quotient minimal irrep (iter 32). Extends to classical groups L_2(7), A_5, S_4 at higher primes — past Conway's 20 sporadics.
@@ -44,7 +44,7 @@ A self-contained computational walk through monstrous moonshine. Verifiable end-
 | 17    | **≥21** | 37 | 16   |       |      |
 |       |      | 38    | 16   |       |      |
 
-Notable: **χ_16 and χ_17 (both dim 8.98 × 10^15, Galois-conjugate via ℚ(√-23)) are delayed at least 11 grades past their dimensional lower bound of n=10.** The null-space direction at every V^♮_n derivation for n = 10..20 keeps these two coupled together — they must enter V^♮ simultaneously at some h(χ_16) = h(χ_17) ≥ 21.
+Notable: **χ_16 and χ_17 (both dim 8.98 × 10^15, Galois-conjugate via ℚ(√-23)) are delayed at least 15 grades past their dimensional lower bound of n=10.** They must enter V^♮ simultaneously at some h(χ_16) = h(χ_17) ≥ 25 (rigorously proven through n=24 derivation; m_{16}=m_{17}=0 at every intermediate grade via either rational-subspace exclusion + dim constraint, or explicit Galois-merged inclusion).
 
 ### Non-monotonic conformal weights (quantified)
 
