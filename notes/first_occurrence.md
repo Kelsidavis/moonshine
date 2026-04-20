@@ -55,3 +55,43 @@ But the "delayed" cases (χ_5, χ_11, χ_13, χ_14, and presumably many more at 
 - Is there a closed-form formula for h(χ_i)?
 
 Deriving V^♮_10 would answer #2. From iter 48, that's blocked on getting one more independent T_g series beyond our 15 currently known. Candidate: find a working eta-quotient formula for 10A, 12A, 8A, or similar — each validated via GAP comparison.
+
+## Update — V^♮_10 derived (iter 54)
+
+After validating T_{6A}(τ) = X + X^{-1} − 12 (with X = (η(2τ)η(3τ)/η(τ)η(6τ))^{12}) as a new eta-quotient class (iter 53), the V^♮_10 linear system became rank 17 with 18 unknowns. Null space is 1-dim, parameterized by trading χ_16 ↔ χ_17. Non-negative integer constraint picks the unique solution:
+
+```
+V^♮_10 = 14χ_1 + 31χ_2 + 25χ_3 + 20χ_4 + 11χ_5 + 21χ_6 + 11χ_7 + 13χ_8
+       + 5χ_9 + 4χ_10 + χ_11 + 3χ_12 + χ_13 + 2χ_15 + χ_18
+```
+
+### Extended first-occurrence table (through chi_18)
+
+| χ_i | dim r_i          | h(χ_i) = first(i) |
+|-----|------------------|-------------------|
+| 1   | 1                | 1                 |
+| 2   | 196,883          | 1                 |
+| 3   | 21,296,876       | 2                 |
+| 4   | 8.4 × 10^8       | 3                 |
+| 5   | 1.85 × 10^10     | 5 (delayed)       |
+| 6   | 1.94 × 10^10     | 4                 |
+| 7   | 2.94 × 10^11     | 5                 |
+| 8   | 3.88 × 10^12     | 6                 |
+| 9   | 3.62 × 10^13     | 7                 |
+| 10  | 1.26 × 10^14     | 8                 |
+| 11  | 1.90 × 10^14     | 9 (delayed)       |
+| 12  | 2.23 × 10^14     | 8                 |
+| 13  | 1.04 × 10^15     | 10 (delayed by 1) |
+| 14  | 1.11 × 10^15     | ≥ 11 (delayed ≥ 2)|
+| 15  | 2.37 × 10^15     | 9                 |
+| 16  | 8.98 × 10^15     | ≥ 11              |
+| 17  | 8.98 × 10^15     | ≥ 11              |
+| 18  | 1.52 × 10^16     | **10**            |
+
+### Key new observation: h is not monotonic in dimension
+
+χ_18 has dim ~10× larger than χ_14, but χ_18 enters at h=10 while χ_14 doesn't appear through n=10.
+
+So the first-occurrence function h(χ_i) does NOT increase monotonically with dim(χ_i). This is a specific structural fact about the moonshine VOA V^♮: certain large-dimensional irreps enter earlier than certain small-dimensional ones.
+
+Concrete next question: is h(χ_14) = 11, or later? And h(χ_16), h(χ_17)? Getting V^♮_11 would clarify.
