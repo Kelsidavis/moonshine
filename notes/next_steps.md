@@ -130,3 +130,10 @@ Confirming: the current set of 95 validated T_g formulas represents the
 accessible ceiling for eta-quotient-based discovery. Further classes
 require theta-function expansions or direct Fourier-coefficient imports
 from published tables.
+
+## Iter 120: Bareiss + DFS attempts failed
+
+- Bareiss fraction-free elimination at 94×140 scale: divisibility failures (requires non-singular leading principal minors; our matrix has degenerate sub-minors)
+- Naive DFS with actual max_m bounds: 0 solutions found in 60s timeout — search space of ~5^55 ≈ 10^38 is infeasible with simple pruning
+
+Confirmed: the n=25 barrier genuinely needs Hermite/Smith Normal Form or external mathematical input. Pure-Python with stdlib alone cannot break it within /loop-fire time budget.
