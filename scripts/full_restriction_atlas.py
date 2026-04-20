@@ -21,16 +21,38 @@ GAP_FILE = ROOT / "data" / "monster_character_full.json"
 OUT_CSV = ROOT / "data" / "monster_restriction_atlas.csv"
 
 
+def _signed(*dims: int) -> set:
+    """Return {0, ±d for each d in dims}."""
+    s = {0}
+    for d in dims:
+        s.add(d)
+        s.add(-d)
+    return s
+
+
 # Groups whose signed-irrep-dim sets we can check V(g) against.
+# For each group, include ALL distinct irrep dimensions.
 GROUP_DIM_SETS = {
-    "trivial":   {0, 1, -1},
-    "C_p":       {0, 1, -1},      # cyclic abelian, 1-dim irreps only (signed ± 1)
-    "S_3":       {0, 1, -1, 2, -2},
-    "S_4":       {0, 1, -1, 2, -2, 3, -3},
-    "A_5":       {0, 1, -1, 3, -3, 4, -4, 5, -5},
-    "L_2(7)":    {0, 1, -1, 3, -3, 6, -6, 7, -7, 8, -8},
-    "M_12":      {0, 1, -1, 11, -11, 16, -16, 45, -45, 54, -54, 55, -55, 66, -66, 99, -99, 120, -120, 144, -144, 176, -176},
-    # Larger groups' sets omitted — would need complete irrep lists.
+    "trivial":   _signed(1),
+    "S_3":       _signed(1, 2),
+    "D_5":       _signed(1, 2),            # same as S_3's dim set
+    "S_4":       _signed(1, 2, 3),
+    "A_4":       _signed(1, 3),
+    "2.A_4":     _signed(1, 2, 3),
+    "A_5":       _signed(1, 3, 4, 5),
+    "2.A_5":     _signed(1, 2, 3, 4, 5, 6),  # SL_2(5), adds 2,4,6
+    "S_5":       _signed(1, 4, 5, 6),
+    "L_2(7)":    _signed(1, 3, 6, 7, 8),
+    "2.L_2(7)":  _signed(1, 3, 4, 6, 7, 8),  # adds 4, 8 faithful
+    "A_6":       _signed(1, 5, 8, 9, 10),
+    "S_6":       _signed(1, 5, 9, 10, 16),
+    "L_2(8)":    _signed(1, 7, 8, 9),
+    "A_7":       _signed(1, 6, 10, 14, 15, 21, 35),
+    "L_2(11)":   _signed(1, 5, 10, 11, 12),
+    "L_2(13)":   _signed(1, 7, 12, 13, 14),
+    "M_11":      _signed(1, 10, 11, 16, 44, 45, 55),
+    "M_12":      _signed(1, 11, 16, 45, 54, 55, 66, 99, 120, 144, 176),
+    "L_3(3)":    _signed(1, 12, 13, 16, 26, 27, 39),
 }
 
 
