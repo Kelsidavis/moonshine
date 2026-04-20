@@ -160,6 +160,30 @@ def compute_T_4B(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_6A(max_exponent: int) -> dict[int, int]:
+    """T_{6A}(tau), Gamma_0(6)+ Hauptmodul. Validated iter 53.
+
+    Fricke-symmetric form: T_{6A} = X + X^{-1} - 12, where
+    X = (eta(2*tau)*eta(3*tau)/(eta(tau)*eta(6*tau)))^{12}.
+    First coefficients: 79, 352, 1431, 4160, 13015, ...
+    """
+    N_order = max_exponent + 2
+    # X = q^{-1} * (num_X / den_X), with leading q^{-1} coefficient 1.
+    num_X = _mul(phi_power(12, 2, N_order), phi_power(12, 3, N_order), N_order)
+    den_X = _mul(phi_power(12, 1, N_order), phi_power(12, 6, N_order), N_order)
+    X_series = _mul(num_X, _invert_unit(den_X, N_order), N_order)
+    # X_inv = q * (num_Xinv / den_Xinv), with leading q coefficient 1.
+    Xinv_series = _mul(den_X, _invert_unit(num_X, N_order), N_order)
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        # X at q^m = X_series[m+1]; X^{-1} at q^m for m>=1: Xinv_series[m-1].
+        X_m = X_series[m + 1] if 0 <= m + 1 <= N_order else 0
+        Xinv_m = Xinv_series[m - 1] if m >= 1 and m - 1 <= N_order else 0
+        const = -12 if m == 0 else 0
+        out[m] = X_m + Xinv_m + const
+    return out
+
+
 def compute_T_10B(max_exponent: int) -> dict[int, int]:
     """T_{10B}(tau). Validated iter 51. Formula: (eta(tau)*eta(5tau)/(eta(2tau)*eta(10tau)))^4 + const."""
     N_order = max_exponent + 2

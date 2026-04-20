@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{6A}(tau), Gamma_0(6)+ Hauptmodul. Validated iter 53 against GAP.",
+  "class": "6A",
+  "_sources": [
+    "eta-quotient: (eta(2*tau)*eta(3*tau)/(eta(tau)*eta(6*tau)))^12 + inverse + (-12)"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 79,
+    "2": 352,
+    "3": 1431,
+    "4": 4160,
+    "5": 13015,
+    "6": 31968,
+    "7": 81162,
+    "8": 183680,
+    "9": 412857,
+    "10": 864320,
+    "11": 1805030,
+    "12": 3564864,
+    "13": 7000753,
+    "14": 13243392,
+    "15": 24805035
+  }
+}
