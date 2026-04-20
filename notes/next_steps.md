@@ -61,3 +61,19 @@ If Path 1 reveals h(χ_16) = 25 or 26, we've exactly determined the first-appear
 **Path 3 (more formulas)** gives broader progress but requires luck — most remaining classes aren't pure eta-quotients.
 
 **Paths 2 and 4** are longer-term investments.
+
+## Attempted path 1 implementation (iter 99)
+
+Tried mod-p Gaussian elimination for primes {5807, 63311, 10007, ...}. Key findings:
+
+- Mod-p solve works cleanly: rank=85 over each prime, <0.1s per prime
+- **Pivot choice differs across primes**: some matrix entries accidentally ≡ 0 mod p cause different pivot columns to be chosen. Direct CRT of mod-p solutions doesn't work without pivot alignment.
+- **Q-rank pivot structure**: over ℚ, first 85 columns are pivots; all 85 have fractional x_part values (no lucky integer pivots).
+
+Implementation needed for Path 1:
+1. Fix pivot columns globally from Q-rank analysis
+2. For each prime p, do LDU-style decomposition using those fixed pivots (skip in-prime pivot selection)
+3. CRT the pivot values across primes to get pivot-col values mod ∏p_i
+4. For free-col values t_fc ∈ ℤ^55, search systematically
+
+Estimated work: 200 lines, including careful handling of fixed-pivot mod-p elimination.
