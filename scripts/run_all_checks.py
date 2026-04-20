@@ -30,6 +30,7 @@ CHECKS = [
     ("Atkin-Lehner multiplier closed forms", "prove_multiplier_formulas.py"),
     ("Sign twist: T_{4A} = -T_{2B}(tau+1/2)", "verify_sign_twist.py"),
     ("Self-twist: T_{4B}(tau+1/2) = -T_{4B}(tau)", "verify_4B_self_twist.py"),
+    ("k-colored partition identity for multipliers", "verify_colored_partitions.py"),
     ("Mathieu moonshine A_n into M_24 irreps", "verify_mathieu_moonshine.py"),
 ]
 
