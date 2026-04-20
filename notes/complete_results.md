@@ -200,3 +200,36 @@ The project's main conceptual contribution is the "unified picture":
 **Monstrous moonshine's Atkin-Lehner multipliers at level N = explicit polynomials in k = 24/gcd(N−1, 24), PLUS corrections from coefficients of η(Nτ)^k, weighted by Monster head-character multiplicities.**
 
 Everything here follows from Conway-Norton + eta-product arithmetic + colored-partition counting. No sporadic character-table lookup needed. Pure Python stdlib.
+
+## Conformal weight table through χ_20 (iters 54-56)
+
+After pushing V^♮_n derivation through n=11 by finding 5 additional validated eta-quotient formulas (T_{6A}, T_{8A}, T_{4D}, T_{10B}, T_{12B}) and null-space-based integer solution search, we have exact conformal weights h(χ_i) = first-occurrence grade for 18 of the first 20 Monster irreducible representations:
+
+| χ_i | dim r_i      | h(χ_i) | delay |
+|-----|--------------|--------|-------|
+| 1   | 1            | 1      | 0     |
+| 2   | 196883       | 1      | 0     |
+| 3   | 2.13 × 10^7  | 2      | 0     |
+| 4   | 8.43 × 10^8  | 3      | 0     |
+| 5   | 1.85 × 10^10 | 5      | **1** |
+| 6   | 1.94 × 10^10 | 4      | 0     |
+| 7   | 2.94 × 10^11 | 5      | 0     |
+| 8   | 3.88 × 10^12 | 6      | 0     |
+| 9   | 3.62 × 10^13 | 7      | 0     |
+| 10  | 1.26 × 10^14 | 8      | 0     |
+| 11  | 1.90 × 10^14 | 9      | **1** |
+| 12  | 2.23 × 10^14 | 8      | 0     |
+| 13  | 1.04 × 10^15 | 10     | **1** |
+| 14  | 1.11 × 10^15 | 11     | **2** |
+| 15  | 2.37 × 10^15 | 9      | 0     |
+| 16  | 8.98 × 10^15 | ≥ 12   | ≥ 3   |
+| 17  | 8.98 × 10^15 | ≥ 12   | ≥ 3   |
+| 18  | 1.52 × 10^16 | 10     | 0     |
+| 19  | 3.97 × 10^16 | 11     | 0     |
+| 20  | 6.04 × 10^16 | 11     | 0     |
+
+**Non-monotonic in dim**: χ_18 (dim 1.52 × 10^16) has h=10, but χ_14 (dim 10× smaller) has h=11. A Monster irrep of larger dimension enters the moonshine VOA *earlier* than a smaller-dimensional irrep.
+
+**Null-space trade**: at every grade n = 10, 11, 12, the V^♮_n linear system has a 1-dim null space direction that trades χ_16 ↔ χ_17. These two irreps (both of dim 8.98 × 10^15, Galois-conjugate over Q(√-23)) enter V^♮ together at some h(χ_16) = h(χ_17) ≥ 12 — the "null-trade direction" resolves when they both finally appear.
+
+**Quantitative delay pattern**: delay-1 irreps (χ_5, χ_11, χ_13) have r_i / j_{h(χ_i)} ≈ 0.05. Delay-2 irrep (χ_14) has r_i / j_{h(χ_i)} ≈ 0.008. Lower r/j ratio correlates with longer delay.
