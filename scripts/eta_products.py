@@ -184,6 +184,26 @@ def compute_T_6A(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_12A(max_exponent: int) -> dict[int, int]:
+    """T_{12A}(tau), Gamma_0(12)+ Hauptmodul. Validated iter 56.
+
+    X = (eta(3*tau)*eta(4*tau)/(eta(tau)*eta(12*tau)))^4.
+    T_{12A} = X + X^{-1} − const. First: 15, 32, 87, 192, 343, 672, ...
+    """
+    N_order = max_exponent + 2
+    num_X = _mul(phi_power(4, 3, N_order), phi_power(4, 4, N_order), N_order)
+    den_X = _mul(phi_power(4, 1, N_order), phi_power(4, 12, N_order), N_order)
+    X = _mul(num_X, _invert_unit(den_X, N_order), N_order)
+    Xi = _mul(den_X, _invert_unit(num_X, N_order), N_order)
+    raw: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        X_m = X[m + 1] if 0 <= m + 1 <= N_order else 0
+        Xi_m = Xi[m - 1] if m >= 1 and m - 1 <= N_order else 0
+        raw[m] = X_m + Xi_m
+    const = -raw[0]
+    return {m: v + (const if m == 0 else 0) for m, v in raw.items()}
+
+
 def compute_T_10A(max_exponent: int) -> dict[int, int]:
     """T_{10A}(tau), Gamma_0(10)+ Hauptmodul. Validated iter 55.
 
