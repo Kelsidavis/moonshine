@@ -1,6 +1,6 @@
 # moonshine
 
-A computational walk through monstrous moonshine, built up in a 17-iteration `/loop` session. Pure-Python, no Sage/GAP/Magma required.
+A computational walk through monstrous moonshine, built up over 27 iterations. Pure-Python, no Sage/GAP/Magma required.
 
 ## What's in the repo
 
@@ -39,7 +39,9 @@ A computational walk through monstrous moonshine, built up in a 17-iteration `/l
 
 with closed-form polynomials in k (dependent only on the irrep index i, not on N). Observed multipliers for i ∈ {2, 3, 4, 6} across N ∈ {2, 3, 4, 5, 7, 13} all match predicted forms cᵢ(k) = 1, k−1, (k+2)(k−1)/2, k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2 (with small-N corrections for k ≥ 12).
 
-**Power-map identity**: `T_{4A}(τ) = −T_{2B}(τ + 1/2)`. Verified through q²⁰ by `scripts/verify_sign_twist.py`. McKay-Thompson form of the power-map relation (4A)² = 2B.
+**Power-map identity**: `T_{4A}(τ) = −T_{2B}(τ + 1/2)`. Verified through q²⁰ by `scripts/verify_sign_twist.py`. McKay-Thompson form of the power-map relation (4A)² = 2B. Companion identity: `T_{4B}(τ + 1/2) = −T_{4B}(τ)` (self-twist, `scripts/verify_4B_self_twist.py`).
+
+**Combinatorial interpretation of multipliers** (iter 26-27): the "base multiplier" coefficients (B/A)_n that determine every c_i(k, N) are exactly the number of k-colored partitions of n, for n < N. Deviation at n = N is exactly −k, reflecting B_N = −k. Verified across all 6 (N, k) pairs. Connects monstrous moonshine to classical partition theory and suggests a 24-boson Fock-space description. See `notes/colored_partitions.md`.
 
 ## Boundary of the machinery
 
