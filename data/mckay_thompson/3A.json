@@ -42,5 +42,5 @@
     "30": 7522464148223040
   },
   "_correction_note": "Coefficient at q^5 was initially transcribed (iter 5) as 1761934, but was corrected to 1741655 after cross-checking against the eta-product computation in scripts/eta_products.py. The eta-product is self-consistent with T_{2A} and T_{5A} transcriptions, so we trust it. The original transcription was likely a typo.",
-  "_computed_through": 30
+  "_computed_through": 10
 }
