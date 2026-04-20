@@ -160,6 +160,58 @@ def compute_T_4B(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_12B(max_exponent: int) -> dict[int, int]:
+    """T_{12B}(tau). Validated iter 56.
+    Formula: (eta(tau)*eta(4*tau)*eta(6*tau) / (eta(2*tau)*eta(3*tau)*eta(12*tau)))^4 + const.
+    First: 6, -4, -3, 12, -8, -12, 30, -20."""
+    N_order = max_exponent + 2
+    num = _mul(_mul(phi_power(4, 1, N_order), phi_power(4, 4, N_order), N_order), phi_power(4, 6, N_order), N_order)
+    den = _mul(_mul(phi_power(4, 2, N_order), phi_power(4, 3, N_order), N_order), phi_power(4, 12, N_order), N_order)
+    ratio = _mul(num, _invert_unit(den, N_order), N_order)
+    const = -ratio[1]
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = ratio[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0: val += const
+        out[m] = val
+    return out
+
+
+def compute_T_8A(max_exponent: int) -> dict[int, int]:
+    """T_{8A}(tau). Validated iter 55 against GAP. Fricke-symmetric.
+    Formula: (eta(2*tau)*eta(4*tau)/(eta(tau)*eta(8*tau)))^8 + const.
+    First: 36, 128, 386, 1024, 2488, 5632, 12031, 24576.
+    """
+    N_order = max_exponent + 2
+    num = _mul(phi_power(8, 2, N_order), phi_power(8, 4, N_order), N_order)
+    den = _mul(phi_power(8, 1, N_order), phi_power(8, 8, N_order), N_order)
+    ratio = _mul(num, _invert_unit(den, N_order), N_order)
+    const = -ratio[1]
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = ratio[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0:
+            val += const
+        out[m] = val
+    return out
+
+
+def compute_T_4D(max_exponent: int) -> dict[int, int]:
+    """T_{4D}(tau). Validated iter 55. Formula: (eta(2*tau)/eta(4*tau))^12 + const."""
+    N_order = max_exponent + 2
+    num = phi_power(12, 2, N_order)
+    den = phi_power(12, 4, N_order)
+    ratio = _mul(num, _invert_unit(den, N_order), N_order)
+    const = -ratio[1]
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = ratio[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0:
+            val += const
+        out[m] = val
+    return out
+
+
 def compute_T_6A(max_exponent: int) -> dict[int, int]:
     """T_{6A}(tau), Gamma_0(6)+ Hauptmodul. Validated iter 53.
 
