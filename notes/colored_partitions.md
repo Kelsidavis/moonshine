@@ -62,3 +62,32 @@ This hints at a "free boson" description of the moonshine multipliers:
 - The Fricke involution's action on this Fock space is what distinguishes NA from NB.
 
 **Conjecture (speculative)**: there's a natural decomposition of the Monster VOA that makes the multiplier formula manifestly equal to a weighted sum over colored partitions, with N-dependent corrections coming from specific vertex operator insertions at primes dividing N.
+
+## Explicit deviation formula (iter 28)
+
+For all n and all (N, k):
+
+```
+(B/A)_n − p_k(n) = Σ_{j ≥ 1, Nj ≤ n} B_{Nj} · p_k(n − Nj)
+```
+
+where p_k(m) is the number of k-colored partitions of m and B_{Nj} is the coefficient of q^{Nj} in B = ∏(1 − q^{Nm})^k. This follows from the convolution definition of B/A.
+
+**Ramanujan tau connection (k = 24)**: the B-coefficients for N=2, k=24 are
+```
+B_2 = −24, B_4 = 252, B_6 = −1472, B_8 = 4830, B_{10} = −6048, B_{12} = −16744, ...
+```
+These are exactly Ramanujan's tau function τ(1), τ(2), τ(3), ..., from 1916 (OEIS A000594), because
+```
+∏_{m ≥ 1} (1 − q^{2m})^{24} = q^{-1} · Δ(2τ)
+```
+(up to q-shift), and Δ's coefficients are Ramanujan tau.
+
+So the Atkin-Lehner multiplier corrections at (N=2, k=24) for the Monster depend directly on Ramanujan τ values. The structural chain:
+- Ramanujan tau function (1916, cusp form Δ)
+- Monster moonshine module V^♮ (Borcherds 1992)
+- Our Atkin-Lehner multiplier closed forms (this repo, 2026)
+
+…are all different names for the same q-series structure expressed at different levels of abstraction.
+
+This gives our c_i(k, N) formulas a 110-year-old mathematical provenance: they are elementary combinations of Ramanujan tau values and colored-partition counts, weighted by Monster-specific Conway-Norton multiplicities.

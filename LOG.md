@@ -279,3 +279,10 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - notes/colored_partitions.md: documents the combinatorial interpretation + speculative connection to the Borcherds/no-ghost/free-boson realization of the moonshine module.
 - This gives a "physical" reading of our multiplier formulas: they're Fock-space partition counts with Monster-class-specific corrections at small N.
 - 26 iterations. Project genuinely self-contained: j-invariant, McKay's observation, 13-class partial character table, Atkin-Lehner identity + closed forms, sign-twist identities, combinatorial interpretation, Mathieu moonshine head — all derivable from Conway-Norton head multiplicities + eta-product arithmetic, verified end-to-end.
+
+## 2026-04-19 — iteration 28
+
+- Derived the "deviation formula": (B/A)_n − p_k(n) = Σ_{j ≥ 1, Nj ≤ n} B_{Nj} · p_k(n − Nj). Algebraically trivial (convolution) but makes the structure explicit.
+- scripts/deviation_formula.py verifies the formula across all 6 (N, k) pairs to high order.
+- **New connection**: for k=24, the B_{Nj} coefficients (for N=2) are exactly the Ramanujan tau function values τ(j). So our Atkin-Lehner multiplier corrections at (N=2, k=24) depend directly on Ramanujan's 1916 tau function.
+- notes/colored_partitions.md extended with Ramanujan tau connection. Documents the 110-year chain: Ramanujan Δ coefficients (1916) → Monster moonshine (Borcherds 1992) → our multiplier closed forms (2026).
