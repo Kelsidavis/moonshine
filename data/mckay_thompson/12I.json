@@ -4,7 +4,7 @@
   "_sources": [
     "eta-quotient: eta(1*tau)^1 * eta(2*tau)^-3 * eta(3*tau)^-3 * eta(4*tau)^2 * eta(6*tau)^9 * eta(12*tau)^-6 + moonshine normalization const"
   ],
-  "_computed_through": 15,
+  "_computed_through": 30,
   "coefficients": {
     "-1": 1,
     "0": 0,
@@ -22,6 +22,21 @@
     "12": 0,
     "13": 4,
     "14": 0,
-    "15": 3
+    "15": 3,
+    "16": 0,
+    "17": -4,
+    "18": 0,
+    "19": -8,
+    "20": 0,
+    "21": -4,
+    "22": 0,
+    "23": 5,
+    "24": 0,
+    "25": 14,
+    "26": 0,
+    "27": 7,
+    "28": 0,
+    "29": -8,
+    "30": 0
   }
 }
