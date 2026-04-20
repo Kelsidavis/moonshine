@@ -33,11 +33,14 @@ def main():
             text=True,
             timeout=120,
         )
-        last_line = result.stdout.strip().split("\n")[-1]
-        ok = result.returncode == 0 and ("0 mismatches" in last_line
-                                          or "0 fails" in last_line
-                                          or "passed" in last_line
-                                          or "consistent" in last_line)
+        # Check last 3 non-empty lines for status keywords
+        lines = [l for l in result.stdout.strip().split("\n") if l.strip()]
+        tail = " ".join(lines[-3:])
+        ok = result.returncode == 0 and ("0 mismatches" in tail
+                                          or "0 fails" in tail
+                                          or "passed" in tail
+                                          or "consistent" in tail)
+        last_line = lines[-1] if lines else ""
         results.append((script, desc, ok, last_line))
         status = "✓" if ok else "✗"
         print(f"  {status}  {script:40} {desc}")
