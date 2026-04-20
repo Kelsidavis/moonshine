@@ -184,6 +184,26 @@ def compute_T_6A(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_10A(max_exponent: int) -> dict[int, int]:
+    """T_{10A}(tau), Gamma_0(10)+ Hauptmodul. Validated iter 55.
+
+    Fricke-symmetric: T_{10A} = X + X^{-1} - X_at_q0, where
+    X = (eta(2*tau)*eta(5*tau)/(eta(tau)*eta(10*tau)))^6. First: 22, 56, 177, 352, ...
+    """
+    N_order = max_exponent + 2
+    num_X = _mul(phi_power(6, 2, N_order), phi_power(6, 5, N_order), N_order)
+    den_X = _mul(phi_power(6, 1, N_order), phi_power(6, 10, N_order), N_order)
+    X_series = _mul(num_X, _invert_unit(den_X, N_order), N_order)
+    Xinv_series = _mul(den_X, _invert_unit(num_X, N_order), N_order)
+    raw: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        X_m = X_series[m + 1] if 0 <= m + 1 <= N_order else 0
+        Xinv_m = Xinv_series[m - 1] if m >= 1 and m - 1 <= N_order else 0
+        raw[m] = X_m + Xinv_m
+    const = -raw[0]
+    return {m: v + (const if m == 0 else 0) for m, v in raw.items()}
+
+
 def compute_T_10B(max_exponent: int) -> dict[int, int]:
     """T_{10B}(tau). Validated iter 51. Formula: (eta(tau)*eta(5tau)/(eta(2tau)*eta(10tau)))^4 + const."""
     N_order = max_exponent + 2

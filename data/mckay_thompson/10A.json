@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{10A}(tau), Gamma_0(10)+ Hauptmodul. Validated iter 55 against GAP.",
+  "class": "10A",
+  "_sources": [
+    "eta: (eta(2tau)eta(5tau)/(eta(tau)eta(10tau)))^6 + inverse + const"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 22,
+    "2": 56,
+    "3": 177,
+    "4": 352,
+    "5": 870,
+    "6": 1584,
+    "7": 3412,
+    "8": 5952,
+    "9": 11442,
+    "10": 19240,
+    "11": 34377,
+    "12": 56256,
+    "13": 95560,
+    "14": 151824,
+    "15": 247965
+  }
+}

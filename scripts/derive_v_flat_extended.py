@@ -19,16 +19,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-OUR_CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "6A", "6B", "7A", "7B", "8B", "9A", "10B", "13A", "13B"]
+OUR_CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "6A", "6B", "7A", "7B", "8B", "9A", "10A", "10B", "13A", "13B"]
 GAP_MAPPING = {
     "1A": "1a", "2A": "2a", "2B": "2b", "3A": "3a", "3B": "3b",
     "4A": "4a", "4B": "4c",
     "5A": "5a", "5B": "5b",
-    "6A": "6a",  # added iter 53
+    "6A": "6a",
     "6B": "6b",
     "7A": "7a", "7B": "7b",
     "8B": "8b",
     "9A": "9a",
+    "10A": "10a",  # added iter 55
     "10B": "10b",
     "13A": "13a", "13B": "13b",
 }
