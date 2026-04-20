@@ -109,11 +109,50 @@ Each step is algebraically explicit and computationally verifiable within this r
 
 ## What's still open
 
-- V^♮_6, V^♮_7 multiplicities (to individually disentangle χ_5 and χ_7)
+- ~~V^♮_6, V^♮_7 multiplicities (to individually disentangle χ_5 and χ_7)~~ **Resolved iter 31**: GAP's `CharacterTable("M")` gives authoritative χ_5, χ_7 values directly. Bootstrap validated (60/60 matches); individual multipliers now tabulated.
 - Primes {11, 17, 19, 23, 29, 31, 41, 47, 59, 71}: Hauptmoduln via Ford-McKay-Norton reconstruction or Borcherds products
 - Composite-order classes 6A, 8A, 9A, 10A, 12A with verified formulas
 - Umbral moonshine beyond Mathieu: the other 22 Niemeier-lattice cases
 - Twisted mock modular forms H_g^{(2)} for non-trivial M_24 conjugacy classes
+
+## Iteration 31 findings
+
+With GAP now available, extracted the full Monster character table. Key findings:
+
+1. **All 60 of our bootstrap-derived character values match GAP exactly** — the 22 iterations of moonshine self-consistency arithmetic were correct end to end.
+
+2. **Labeling fix**: what we called "4B" throughout the repo is actually Conway-Norton / GAP's "4C" (Γ₀(4)|2 class). Our 4A is correct; formulas in `scripts/eta_products.py` are unchanged.
+
+3. **χ_5 and χ_7 individually** for all 13 classes:
+
+| class | χ_5       | χ_7          |
+|-------|-----------|--------------|
+| 1A    | 18538750076 | 293553734298 |
+| 2A    | 8507516     | 53981850     |
+| 2B    | 123004      | 98970        |
+| 3A    | 249458      | 1055310      |
+| 3B    | 1598        | -3927        |
+| 4A    | 28796       | 94874        |
+| 4C    | 380         | -102         |
+| 5A    | 6326        | 17423        |
+| 5B    | 76          | -77          |
+| 7A    | 798         | 1700         |
+| 7B    | 14          | -15          |
+| 13A   | 28          | 32           |
+| 13B   | 2           | -7           |
+
+4. **Individual c_5(k, N) and c_7(k, N) multipliers**:
+
+| k  | N  | c_5  | c_7   | c_5 + c_7 (=our earlier value) |
+|----|----|------|-------|-------------------------------|
+| 24 | 2  | 2047 | 13155 | 15202 ✓                       |
+| 12 | 3  | 340  | 1453  | 1793 ✓                        |
+| 8  | 4  | 111  | 371   | 482 ✓                         |
+| 6  | 5  | 50   | 140   | 190 ✓                         |
+| 4  | 7  | 16   | 35    | 51 ✓                          |
+| 2  | 13 | 2    | 3     | 5 ✓                           |
+
+For c_5 the sequence 2, 16, 50, 111, 340, 2047 doesn't have an obvious closed form in k (though c_5(k) = k(k−1)(k+4)/6 works for N ≥ 5, i.e., k ≤ 6, with corrections at smaller N). Splitting c_5 from c_7 cannot be done from our eta-quotient machinery alone — it requires either the full character table (now obtained) or the V^♮_6 multiplicities to give an independent constraint.
 
 ## Where this leaves us
 

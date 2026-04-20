@@ -299,3 +299,17 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - Structural insight: our "multiplier machinery works for {2,3,4,5,7,13}" boundary is exactly the "X_0(N) has genus 0" boundary. For primes p ∈ {11, 17, 19} where X_0(p) is an elliptic curve, our simple formulas break — genus ≥ 1 modular curve requires different treatment.
 - notes/colored_partitions.md extended with the level-N modular form table and the X_0(N) genus-zero connection.
 - This closes a loop: monstrous moonshine's integer-k regime ↔ genus-zero X_0(N) ↔ classical 19th-century modular forms ↔ our Atkin-Lehner multiplier corrections.
+
+## 2026-04-19 — iteration 31 (GAP UNBLOCK)
+
+- User installed GAP 4.15.1 via homebrew (tap gap-system/gap).
+- `scripts/extract_monster_v2.g`: emits Monster character table as one-value-per-line.
+- `scripts/parse_monster_v2.py`: parses into data/monster_character_full.json (194 classes × 194 irreps, 196 of the 37636 entries are sums of roots of unity, the rest rational integers).
+- `scripts/verify_against_gap.py`: checks all 60 bootstrap-derived chi values against GAP authoritative values. **60/60 match exactly.**
+- Found labeling discrepancy: our "4B" in earlier iterations is really GAP/Conway-Norton's "4C" (Γ_0(4)|2 class, centralizer order 4.87e13). The authentic 4B has χ_2 = 51 (matches He-structure hint from earlier). Relabeled throughout.
+- **χ_5 and χ_7 disentangled individually** for all 13 classes. Our combined-multiplier (c_5+c_7) framework was consistent with both splits.
+- Individual multiplier c_5(k): 2047, 340, 111, 50, 16, 2 for k = 24, 12, 8, 6, 4, 2. Matches k(k−1)(k+4)/6 for N ≥ 5 (k ≤ 6) with corrections at smaller N.
+- Individual c_7(k): 13155, 1453, 371, 140, 35, 3 for same k's. No obvious closed form yet.
+- scripts/extend_partial_char_table.py writes `data/monster_character_extended.csv` with the full 7 × 13 authoritative table.
+- Task 7 (full character table) marked complete.
+- Major jump forward. What was "blocked on external data" from 30 iterations ago is now an authoritative reference available locally.
