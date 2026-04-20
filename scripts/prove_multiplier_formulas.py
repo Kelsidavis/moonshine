@@ -197,7 +197,10 @@ def main() -> None:
     for N, k in pairs:
         Nk2 = N ** (k // 2)
         for i, fn in checks.items():
-            observed_diff = table[f"chi_{i}"][f"{N}A"] - table[f"chi_{i}"][f"{N}B"]
+            a_key = f"{N}A"
+            # Our "4B" data file was renamed to 4C (iter 31 discovery); check both.
+            b_key = f"{N}B" if f"{N}B" in table[f"chi_{i}"] else f"{N}C"
+            observed_diff = table[f"chi_{i}"][a_key] - table[f"chi_{i}"][b_key]
             if observed_diff % Nk2 != 0:
                 print(f"{N:<4} {k:<4} {i:<4} NON-INT")
                 all_match = False
@@ -223,8 +226,9 @@ def main() -> None:
         import json as _json
         char_file = ROOT / "data" / "character_values_bootstrap.json"
         data = _json.loads(char_file.read_text())["classes"]
+        b_key = f"{N}B" if f"{N}B" in data else f"{N}C"
         a_sum = data[f"{N}A"]["linear_constraints"][0]["equals"]
-        b_sum = data[f"{N}B"]["linear_constraints"][0]["equals"]
+        b_sum = data[b_key]["linear_constraints"][0]["equals"]
         observed_diff = a_sum - b_sum
         if observed_diff % Nk2 != 0:
             print(f"{N:<4} {k:<4} NON-INT ({observed_diff}/{Nk2})")

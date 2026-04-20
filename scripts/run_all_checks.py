@@ -32,6 +32,9 @@ CHECKS = [
     ("Self-twist: T_{4B}(tau+1/2) = -T_{4B}(tau)", "verify_4B_self_twist.py"),
     ("k-colored partition identity for multipliers", "verify_colored_partitions.py"),
     ("Mathieu moonshine A_n into M_24 irreps", "verify_mathieu_moonshine.py"),
+    ("Bootstrap values match GAP char table", "verify_against_gap.py"),
+    ("Derive V^flat_n multiplicities for n=6,7,8", "derive_v_flat_n.py"),
+    ("Compute T_g for all 194 classes at grades 1..8", "all_mckay_thompson_1_to_8.py"),
 ]
 
 
