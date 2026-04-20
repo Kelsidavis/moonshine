@@ -91,3 +91,24 @@ So the Atkin-Lehner multiplier corrections at (N=2, k=24) for the Monster depend
 …are all different names for the same q-series structure expressed at different levels of abstraction.
 
 This gives our c_i(k, N) formulas a 110-year-old mathematical provenance: they are elementary combinations of Ramanujan tau values and colored-partition counts, weighted by Monster-specific Conway-Norton multiplicities.
+
+## Each (N, k) is a specific classical modular form (iter 29)
+
+Generalizing the Ramanujan tau story: the B coefficients for each of our 6 integer-k pairs are the q-expansion coefficients of η(Nτ)^k, a specific classical modular / cusp form.
+
+| N  | k  | B_{Nj} for j=1..10                                                      | η^k interpretation |
+|----|----|--------------------------------------------------------------------------|---------------------|
+| 2  | 24 | −24, 252, −1472, 4830, −6048, −16744, 84480, −113643, −115920, 534612  | Ramanujan τ(j+1): η^{24} = Δ (weight 12) |
+| 3  | 12 | −12, 54, −88, −99, 540, −418, −648, 594, 836, 1056                      | η^{12} coefficients (weight 6 cusp form) |
+| 4  | 8  | −8, 20, 0, −70, 64, 56, 0, −125, −160, 308                              | η^8 coefficients (weight 4) |
+| 5  | 6  | −6, 9, 10, −30, 0, 11, 42, 0, −70, 18                                   | η^6 (weight 3, half-integer) |
+| 7  | 4  | −4, 2, 8, −5, −4, −10, 8, 9, 0, 14                                      | η^4 coefficients (weight 2, cusp form related to X_0(7)) |
+| 13 | 2  | −2, −1, 2, 1, 2, −2, 0, −2, −2, 1                                       | η^2 coefficients (weight 1, CM-type related to X_0(13)) |
+
+Each row corresponds to a specific classical modular object, and the B-coefficient multiplicative corrections to our Atkin-Lehner multipliers draw from that object's Fourier coefficients. For our purposes this is a structural observation: the Monster's Atkin-Lehner multiplier table at level N decomposes into:
+- A "universal" part from k-colored partition counts
+- An "N-dependent" correction drawn from the level-N cusp form η(Nτ)^k
+
+The primes N ∈ {2, 3, 5, 7, 13} are exactly those for which X_0(N) has genus 0 — the same primes where monstrous moonshine's eta-quotient machinery works cleanly. For primes p ∈ {11, 17, 19} where X_0(p) is an elliptic curve (genus 1), our formulas break; for X_0(23), X_0(29), ... where genus > 1, they break differently. The genus-zero property of X_0(N) is the necessary and sufficient condition for our simple integer-k Hauptmodul formulas.
+
+This ties monstrous moonshine's Atkin-Lehner structure to the **moduli space of elliptic curves with level-N structure** — a 19th-century classical object — via the eta-quotient machinery.

@@ -286,3 +286,16 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - scripts/deviation_formula.py verifies the formula across all 6 (N, k) pairs to high order.
 - **New connection**: for k=24, the B_{Nj} coefficients (for N=2) are exactly the Ramanujan tau function values τ(j). So our Atkin-Lehner multiplier corrections at (N=2, k=24) depend directly on Ramanujan's 1916 tau function.
 - notes/colored_partitions.md extended with Ramanujan tau connection. Documents the 110-year chain: Ramanujan Δ coefficients (1916) → Monster moonshine (Borcherds 1992) → our multiplier closed forms (2026).
+
+## 2026-04-19 — iteration 29
+
+- Generalized the Ramanujan tau observation: for each of our 6 integer-k pairs, the B_{Nj} coefficients are q-expansion coefficients of the classical modular form η(Nτ)^k (up to q-shift).
+  - (N=2, k=24): η^{24} = Δ, Ramanujan tau
+  - (N=3, k=12): η^{12}, weight-6 cusp form
+  - (N=4, k=8): η^8, weight-4
+  - (N=5, k=6): η^6, weight 3 half-integer
+  - (N=7, k=4): η^4, weight 2 (related to X_0(7) elliptic curve)
+  - (N=13, k=2): η^2, weight 1 (related to X_0(13))
+- Structural insight: our "multiplier machinery works for {2,3,4,5,7,13}" boundary is exactly the "X_0(N) has genus 0" boundary. For primes p ∈ {11, 17, 19} where X_0(p) is an elliptic curve, our simple formulas break — genus ≥ 1 modular curve requires different treatment.
+- notes/colored_partitions.md extended with the level-N modular form table and the X_0(N) genus-zero connection.
+- This closes a loop: monstrous moonshine's integer-k regime ↔ genus-zero X_0(N) ↔ classical 19th-century modular forms ↔ our Atkin-Lehner multiplier corrections.
