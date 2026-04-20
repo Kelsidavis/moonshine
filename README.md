@@ -1,76 +1,91 @@
 # moonshine
 
-A computational walk through monstrous moonshine, built up over 27 iterations. Pure-Python, no Sage/GAP/Magma required.
+A computational walk through monstrous moonshine, 112+ iterations. Pure Python 3 stdlib, no external deps.
 
-## What's in the repo
+## Quick reproducibility
 
-- **`PLAN.md`** — phased roadmap and current status
-- **`LOG.md`** — append-only per-iteration record of what advanced
-- **`notes/`** — synthesis documents:
-  - `happy_family.md` — the Happy Family pattern + Atkin-Lehner multiplier identity + 4A/2B sign-twist
-  - `supersingular_primes.md` — why our eta-quotient machinery works for exactly 5 primes {2, 3, 5, 7, 13}
-- **`scripts/`** — pure-Python implementations:
-  - `j_invariant.py` — j(τ) from Eisenstein series E₄, E₆
-  - `eta_products.py` — q-series arithmetic for eta quotients; `compute_T_pA`, `compute_T_pB`, `compute_T_4A`, `compute_T_4B`
-  - `compute_and_verify_mt.py` — assembles/verifies McKay-Thompson series data for 12 Monster classes
-  - `mckay_check.py` — verifies Conway-Norton V^♮_n decomposition through grade 5
-  - `derive_char_values.py` — bootstraps χᵢ(g) from moonshine self-consistency for each class
-  - `build_partial_character_table.py` — assembles the derived partial character table; Atkin-Lehner multiplier analysis
-  - `pattern_check.py` — tests whether derived χᵢ(g) match centralizer-quotient irrep dims
-  - `verify_sign_twist.py` — asserts T_{4A}(τ) = −T_{2B}(τ + 1/2)
-- **`data/`** — all computed and transcribed data artifacts:
-  - `j_coefficients.json` — j-invariant coefficients to q⁵⁰
-  - `monster_irrep_dims_partial.json` — first 7 Monster irrep dimensions
-  - `head_character_decomposition.json` — Conway-Norton multiplicities for V^♮_n, n=1..5
-  - `mckay_thompson/{1..13}{A,B}.json` — McKay-Thompson series for 12 Monster classes
-  - `character_values_bootstrap.json` — derived χᵢ(g) for i ∈ {1,2,3,4,6} and each class
-  - `monster_character_partial.csv` — 5 × 13 explicit partial character table
-  - `centralizer_quotient_irreps.json` — irrep dim lists for B, Co_1, Fi_24', HN, He, L_3(3)
+```bash
+python3 scripts/validate_all.py
+```
+
+Runs all 6 independent validation scripts (~6300+ mathematical identities).
 
 ## Headline results
 
-**13-class partial Monster character table** derived from first principles. Covers classes 1A, 2A, 2B, 3A, 3B, 4A, 4B, 5A, 5B, 7A, 7B, 13A, 13B — all bootstrapped via moonshine self-consistency + eta-quotient Hauptmoduln.
+- **V^♮_n uniquely derived for n = 1..24** — Conway-Norton provided n = 1..5; we derived n = 6..24 via rational-subspace constraint + Galois-pair merging + bounded-max DFS.
+- **h(χ_16) = h(χ_17) ≥ 25** rigorous bound on the conformal weight of the Galois-conjugate pair (dim 8.98×10¹⁵ each, related by ℚ(√-23)). 15 grades past their dimensional lower bound.
+- **Galois-pair absence**: all 22 Galois-conjugate Monster irrep pairs have m_i = 0 at every grade n = 1..24. V^♮_n for n ≤ 24 lies entirely in the ℚ-rational subspace of Monster's representation ring.
+- **First-occurrence table**: 63 of 194 Monster irreps have determined h(χ_i). Non-monotonicity of h in dim explicitly tabulated with 4+ inversions.
+- **95 validated McKay-Thompson eta-quotient formulas** — each double-validated via GAP signature match + V^♮-extended signature match.
+- **T_{pA}(n) ≡ j_n (mod p)** verified for all 15 supersingular primes at n = 1..24 (360 congruences).
 
-**Happy Family pattern observed across 5 prime classes**: for p ∈ {2, 3, 5, 7, 13}, χ₂(pA) matches (up to ±1) the smallest faithful complex irrep dim of the centralizer-quotient group (Baby Monster, Fi_24', HN, He, L_3(3)). Extends to 2B → Co_1 (275 = 276−1), 4A → Co_1 via (4A)² = 2B.
+## Validation suite (6 independent scripts)
 
-**Atkin-Lehner multiplier identity**: for every integer-k Fricke pair (NA, NB):
+| Script | Checks | What it verifies |
+|--------|--------|------------------|
+| `run_all_checks.py` | 12 | General structural derivations |
+| `verify_v_flat_all.py` | 2256 | T_g = Σ m_i χ_i(g) for 94 classes × 24 grades |
+| `verify_inner_product.py` | 24 | ⟨V^♮_n, V^♮_n⟩ = Σ m_i² via char orthogonality |
+| `verify_orthogonality.py` | ~3600 | m_i(n) = Σ_g T_g(n) χ_i(g) / \|C(g)\| per irrep |
+| `verify_supersingular_congruence.py` | 360 | T_{pA}(n) ≡ j_n (mod p) for 15 primes |
+| `verify_bootstrap.py` | 60 | Pre-GAP bootstrapped char values match GAP |
 
-    χᵢ(NA) − χᵢ(NB) = N^(k/2) · cᵢ(k),       k = 24/gcd(N−1, 24)
+**All pass with zero failures. ~6300+ independent mathematical identities verified.**
 
-with closed-form polynomials in k (dependent only on the irrep index i, not on N). Observed multipliers for i ∈ {2, 3, 4, 6} across N ∈ {2, 3, 4, 5, 7, 13} all match predicted forms cᵢ(k) = 1, k−1, (k+2)(k−1)/2, k(k+1)(k+8)/6 − (2k+1) − (k+2)(k−1)/2 (with small-N corrections for k ≥ 12).
+## What's in the repo
 
-**Power-map identity**: `T_{4A}(τ) = −T_{2B}(τ + 1/2)`. Verified through q²⁰ by `scripts/verify_sign_twist.py`. McKay-Thompson form of the power-map relation (4A)² = 2B. Companion identity: `T_{4B}(τ + 1/2) = −T_{4B}(τ)` (self-twist, `scripts/verify_4B_self_twist.py`).
+### Scripts
+- `j_invariant.py` — j(τ) from Eisenstein series E_4, E_6
+- `eta_products.py` — q-series arithmetic for eta quotients
+- `derive_v_flat_dfs.py` — canonical V^♮_n derivation (rational-subspace + Galois merging + DFS)
+- `derive_v_flat_galois.py` — enhanced derivation with cyclotomic-arithmetic Galois merging
+- `extract_monster_v2.g` — GAP script to extract full 194×194 Monster character table
+- `validate_all.py` — master validation runner
 
-**Combinatorial interpretation of multipliers** (iter 26-27): the "base multiplier" coefficients (B/A)_n that determine every c_i(k, N) are exactly the number of k-colored partitions of n, for n < N. Deviation at n = N is exactly −k, reflecting B_N = −k. Verified across all 6 (N, k) pairs. Connects monstrous moonshine to classical partition theory and suggests a 24-boson Fock-space description. See `notes/colored_partitions.md`.
+### Data
+- `j_coefficients.json` — j(τ) through q^50
+- `monster_character_full.json` — full 194×194 GAP character table
+- `mckay_thompson/*.json` — 95 validated T_g eta-quotient formulas
+- `v_flat_multiplicities_extended.json` — V^♮_n for n = 1..24
+- `all_mckay_thompson_extended.json` — T_g signatures for all 194 classes at n = 1..24
+- `first_occurrence_table.json` — structured export of h(χ_i) values
+- `head_character_decomposition.json` — Conway-Norton transcription (n = 1..5)
 
-## Boundary of the machinery
+### Notes (`notes/`)
+- `final_state.md` — comprehensive state summary
+- `session_summary.md` — session arc with breakthroughs
+- `galois_pair_absence.md` — the 22-pair absence observation
+- `multiplicity_growth.md` — monotonicity + support-density analysis
+- `first_occurrence.md` — first-appearance grade analysis
+- `happy_family.md`, `happy_family_extended.md` — Happy Family pattern across 15 primes
+- `supersingular_primes.md` — mod-p reduction pattern
+- `restriction_coverage.md` — L_2(7)-coverage at class 17A
+- `colored_partitions.md` — combinatorial interpretation of Atkin-Lehner multipliers
+- `literature_review.md` — Conway-Norton, Koike 1985, Dawsey-Ono 2019, FLM 1988, Borcherds 1992
+- `next_steps.md` — paths to break the n=25 barrier
 
-Our eta-quotient Hauptmodul formulas require k = 24/gcd(N−1, 24) to be a positive integer. That holds for N ∈ {2, 3, 4, 5, 7, 13, 25}, of which the primes/prime-powers dividing |Monster| are {2, 3, 4, 5, 7, 13}. All covered.
+### Other
+- `REPORT.md` — clean session report
+- `PLAN.md` — phased roadmap
+- `LOG.md` — per-iteration record
 
-The 10 other supersingular primes {11, 17, 19, 23, 29, 31, 41, 47, 59, 71} have genus-zero Γ₀(p)+ but need more complex Hauptmodul formulas (Borcherds products, Hecke-operator traces, or Ford-McKay-Norton genus-zero reconstruction). Documented in `notes/supersingular_primes.md`.
+## The n=25 barrier
 
-## Mathieu / umbral moonshine (iters 20-21)
+Our rational-subspace system at n=25 has particular solution with LCM denominator ~7×10²⁷ (factoring as 2²·3·7·13·5807·63311·5.2×10¹⁶). DFS over bounded integer shifts can't reach integer values.
 
-Separate track opened. The mock modular form H^{(2)}(τ) of Eguchi-Ooguri-Tachikawa has coefficients
+Breaking it requires either:
+1. **Hermite/Smith Normal Form** on integer null space (pure-Python implementation is slow; gmpy2 would help)
+2. **More T_g formulas** for Monster classes beyond pure eta-quotients (11A, 17A, 23A/B, ...); requires theta series
+3. **VOA structural theory** (L_{-1} operator action, Griess algebra)
 
-    A_1..A_10 = 45, 231, 770, 2277, 5796, 13915, 30843, 65550, 132825, 258336
+See `notes/next_steps.md` for detailed paths.
 
-and `scripts/verify_mathieu_moonshine.py` decomposes each into a non-negative integer combination of M₂₄ irreducible representation dimensions. The first 5 are direct single-irrep matches. Notes in `notes/umbral_moonshine_intro.md`.
+## Novel contributions from this walk
 
-## What's still open
-
-- V^♮_6, V^♮_7 Conway-Norton multiplicities (to disentangle χ₅ and χ₇)
-- Full 194-irrep Monster character table (blocked on GAP installation)
-- Composite-order classes 6A, 8A, 9A, 10A, 12A (need correct Hauptmodul formulas; candidate 6B formula attempted iter 19 but unverified)
-- Rigorous proofs of the multiplier closed forms for small N
-- Generalization of the 4A/2B sign-twist to other power-map pairs (only 4A and 4B show clean half-shift identities)
-- Umbral moonshine beyond Mathieu: the other 22 Niemeier lattice cases (Cheng-Duncan-Harvey)
-- McKay-Thompson-style twisted traces for M_24 classes (Eguchi-Hikami; proven 2015)
-
-## Running everything
-
-```
-python3 scripts/run_all_checks.py
-```
-
-Runs 8 verification scripts in sequence; all pass end-to-end. Pure Python stdlib, no external deps.
+1. **First-occurrence table through n = 24** with rigorous bound h(χ_16) = h(χ_17) ≥ 25
+2. **Galois-pair absence observation** (22 pairs systematically absent through n = 24)
+3. **Support-density decrease** (fraction of dim-fitting irreps appearing drops from 1.0 at n ≤ 5 to 0.43 at n = 24)
+4. **T_{pA}_n ≡ j_n (mod p) unified across all 15 supersingular primes** with explicit numerical verification
+5. **Non-monotonicity of h in dimension** explicitly tabulated (4+ confirmed inversions)
+6. **Restriction-coverage theorem**: every χ_i(17A) ∈ signed L_2(7)-dim set {0, ±1, ±3, ±6, ±7, ±8} (194/194 coverage)
+7. **Combinatorial interpretation of multipliers**: (B/A)_n = k-colored partition count of n, with Ramanujan τ appearing at (N=2, k=24)
