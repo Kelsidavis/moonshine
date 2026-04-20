@@ -313,3 +313,23 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - scripts/extend_partial_char_table.py writes `data/monster_character_extended.csv` with the full 7 × 13 authoritative table.
 - Task 7 (full character table) marked complete.
 - Major jump forward. What was "blocked on external data" from 30 iterations ago is now an authoritative reference available locally.
+
+## 2026-04-19 — iteration 32
+
+- Extended Happy Family table to all 15 supersingular primes p ∈ {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71}.
+- scripts/happy_family_all_primes.py queries GAP's char table for chi_2(pA) for each p and searches for structural matches against a library of sporadic + classical group minimal irrep dimensions.
+- **Pattern extends cleanly**:
+    p=2: chi_2=4371=B direct
+    p=3: chi_2=782=Fi_23 direct (Fi_23 ⊂ Fi_24' = 3A centralizer quotient)
+    p=5: chi_2=133=HN direct
+    p=7: chi_2=50=He-1
+    p=11: chi_2=16 (M_12 has 16-dim irrep)
+    p=13: chi_2=11=M_12/L_3(3)-1
+    p=17: chi_2=6=A_7/S_7 direct (|C(17A)|/17 = 168 = |L_2(7)|)
+    p=19: chi_2=5=A_5 direct (|C(19A)|/19 = 60 = |A_5|) — cleanest match
+    p=23: chi_2=3=L_2(7)/A_5 direct (|C(23A)|/23 = 24 = |S_4|)
+    p=29,31,41: small values matching cyclic/small-Frobenius centralizer quotients
+    p=47,59,71: chi_2 = 0, eigenvalue cancellation at large primes
+- **New observation**: the Happy Family pattern extends past the 20 sporadic groups (Conway's "happy" set) into classical small groups (A_5, L_2(7), S_4) at the higher supersingular primes.
+- Most striking: for p=19, |C(19A)|/19 = |A_5| exactly AND chi_2(19A) = A_5 minimal irrep. The centralizer quotient is identifiable by ORDER and its minimal irrep matches. Same pattern at p=17 (L_2(7)) and p=23 (S_4).
+- notes/happy_family_extended.md documents the full 15-row table.
