@@ -160,6 +160,44 @@ def compute_T_4B(max_exponent: int) -> dict[int, int]:
     return out
 
 
+def compute_T_10B(max_exponent: int) -> dict[int, int]:
+    """T_{10B}(tau). Validated iter 51. Formula: (eta(tau)*eta(5tau)/(eta(2tau)*eta(10tau)))^4 + const."""
+    N_order = max_exponent + 2
+    num = _mul(phi_power(4, 1, N_order), phi_power(4, 5, N_order), N_order)
+    den = _mul(phi_power(4, 2, N_order), phi_power(4, 10, N_order), N_order)
+    ratio = _mul(num, _invert_unit(den, N_order), N_order)
+    const = -ratio[1]
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = ratio[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0:
+            val += const
+        out[m] = val
+    return out
+
+
+def compute_T_8B(max_exponent: int) -> dict[int, int]:
+    """Compute T_{8B}(tau). Validated iter 51 by exact match against GAP.
+
+    Formula: (eta(4*tau)^2 / (eta(2*tau) * eta(8*tau)))^{12}, zeroed at q^0.
+    First coefficients: 12, 0, 66, 0, 232, 0, 639, 0, 1596, ... (all even n are 0).
+    """
+    N_order = max_exponent + 2
+    num = phi_power(24, 4, N_order)
+    den1 = phi_power(12, 2, N_order)
+    den2 = phi_power(12, 8, N_order)
+    den = _mul(den1, den2, N_order)
+    ratio = _mul(num, _invert_unit(den, N_order), N_order)
+    const = -ratio[1]
+    out: dict[int, int] = {}
+    for m in range(-1, max_exponent + 1):
+        val = ratio[m + 1] if 0 <= m + 1 <= N_order else 0
+        if m == 0:
+            val += const
+        out[m] = val
+    return out
+
+
 def compute_T_6B(max_exponent: int) -> dict[int, int]:
     """Compute T_{6B}(tau), validated iter 48 against GAP-derived values.
 

@@ -1,0 +1,28 @@
+{
+  "_comment": "T_{8B}(tau) \u2014 validated iter 51 by exact match against GAP-derived values for n = 1..8.",
+  "class": "8B",
+  "_sources": [
+    "eta-quotient formula: (eta(4*tau)^2 / (eta(2*tau)*eta(8*tau)))^12 + moonshine normalization",
+    "validated against authoritative GAP Monster character table"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 12,
+    "2": 0,
+    "3": 66,
+    "4": 0,
+    "5": 232,
+    "6": 0,
+    "7": 639,
+    "8": 0,
+    "9": 1596,
+    "10": 0,
+    "11": 3774,
+    "12": 0,
+    "13": 8328,
+    "14": 0,
+    "15": 17283
+  }
+}

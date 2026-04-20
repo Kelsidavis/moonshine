@@ -19,14 +19,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
-OUR_CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "6B", "7A", "7B", "9A", "13A", "13B"]
+OUR_CLASSES = ["1A", "2A", "2B", "3A", "3B", "4A", "4B", "5A", "5B", "6B", "7A", "7B", "8B", "9A", "10B", "13A", "13B"]
 GAP_MAPPING = {
     "1A": "1a", "2A": "2a", "2B": "2b", "3A": "3a", "3B": "3b",
     "4A": "4a", "4B": "4c",
     "5A": "5a", "5B": "5b",
-    "6B": "6b",  # added iter 48, formula validated by GAP
+    "6B": "6b",
     "7A": "7a", "7B": "7b",
-    "9A": "9a",  # added iter 48
+    "8B": "8b",
+    "9A": "9a",
+    "10B": "10b",  # added iter 51
     "13A": "13a", "13B": "13b",
 }
 # Extra classes we can get T values for via mod-p reduction.

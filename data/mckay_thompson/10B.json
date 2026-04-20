@@ -1,0 +1,27 @@
+{
+  "_comment": "T_{10B}(tau) \u2014 validated iter 51 against GAP.",
+  "class": "10B",
+  "_sources": [
+    "eta-quotient: (eta(tau)*eta(5tau)/(eta(2tau)*eta(10tau)))^4 + const"
+  ],
+  "_computed_through": 15,
+  "coefficients": {
+    "-1": 1,
+    "0": 0,
+    "1": 6,
+    "2": -8,
+    "3": 17,
+    "4": -32,
+    "5": 54,
+    "6": -80,
+    "7": 116,
+    "8": -192,
+    "9": 290,
+    "10": -408,
+    "11": 585,
+    "12": -832,
+    "13": 1192,
+    "14": -1648,
+    "15": 2237
+  }
+}
