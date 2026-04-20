@@ -2,7 +2,9 @@
 
 ## Scope
 
-A pure-Python computational project exploring monstrous moonshine from first principles. Starting from Conway-Norton 1979's published V^♮_n multiplicities for n=1..5, we extended the graded decomposition through n=24 and established rigorous structural observations about the moonshine module.
+A computational project exploring monstrous moonshine from first principles. Starting from Conway-Norton 1979's published V^♮_n multiplicities for n=1..5, we extended the graded decomposition through n=28 and established rigorous structural observations about the moonshine module.
+
+(Pure-Python stdlib handled n=1..24; Sage + PPL integer LP needed for n=25..28.)
 
 ## Authoritative data
 
