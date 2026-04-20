@@ -61,9 +61,37 @@ V^♮_n derivation for n ≥ 16 blocked by irrational character values at Monste
 
 Validation principle for new T_g eta-quotient formulas: (1) match GAP n=1..8 signature, (2) match V^♮-extended signature at n=1..15. The second step catches collisions invisible to step 1.
 
-## The barrier at n = 21
+## Breakthroughs: iteration 80-88
 
-At grade n = 21, the rational-subspace system has 86 equations × 86 unknowns but only rank 78, nullity 8. Candidates classes at levels we haven't found formulas for do exist (e.g., 11A, 20A/B, 23A/B, 25A, 27A/B, 36A/B/C, 48A, 50A, 55A, 60A-F, 84A-C, ...) and could potentially close the gap.
+Two findings broke the prior barrier at n=21.
+
+### Galois-pair merging (iter 80)
+
+The 8 null directions at n=21 were exactly the 8 Galois-conjugate pairs of rational-χ irreps (26/27, 47/48, 59/60, 71/72, 81/82, 89/90, 105/106, 107/108). Integer-multiplicity V^♮ forces m_{i1}=m_{i2} for each pair, so merging each pair into a single unknown (with coefficient = sum of χ on each row) closes the rank deficit. Yielded unique V^♮_21.
+
+### EXTRA_PA bug fix (iter 83)
+
+The derivation pipeline had been adding `j_mod_p_signed(j_n, p)` as RHS for "supersingular prime" rows (11a, 17a, 19a, 23a, 29a, 31a, 41a, 47a, 59a, 71a). This is *wrong* at large n: the actual T_{pA}(n) = signed + k·p for some k ≥ 1 once T_g exceeds the signed-residue range. Our rref implementation doesn't validate dependent-row RHS consistency, so it silently accepted the inconsistency and returned a solution matching OUR_CLASSES (which happened to equal true V^♮_n because EXTRA_PA rows were rank-redundant).
+
+Removing EXTRA_PA entirely unblocked n=22. OUR_CLASSES + Galois merging + dim constraint is sufficient; no congruence data needed.
+
+### DFS with bounded max_m (iter 86-87)
+
+For n ≥ 22, the null space grows (nullity 5 at n=22, 21 at n=23, 31 at n=24). But free columns correspond to high-dim irreps whose max multiplicity is bounded by `j_n // group_dim`, typically 0-5 for moderate n. DFS with pivot-non-negativity pruning resolves the enumeration in milliseconds:
+- n=22: nullity 4 → 1 solution (0.001s)
+- n=23: nullity 21 → 1 solution (0.01s)
+- n=24: nullity 31 → 1 solution (0.02s)
+
+V^♮_22, V^♮_23, V^♮_24 all uniquely determined, chi_16 = chi_17 = 0 at every grade.
+
+## The current barrier at n = 25
+
+The particular solution x_part is fractional with denominators up to 7e27 (factoring as 2² · 7 · 13 · 5807 · 63311 · 5.2e16). DFS over integer t_k shifts can't reach integer pivot values — the rank is saturated at 85 (same as n=22, 23, 24), but the null space grew to 55-dim.
+
+Breaking this requires either:
+- Smith normal form / integer lattice reduction to find the integer null-space basis
+- Additional independent T_g formulas for Monster classes we don't yet have
+- Insight from modular-forms theory showing specific multiplicity constraints
 
 ## Connection to Dawsey–Ono 2019
 
@@ -71,7 +99,7 @@ Our derivation formula
     m_i(n) = Σ_g T_g(τ)_n · χ_i(g) / |C(g)|
 is exactly the r=1 specialization of Dawsey–Ono's general width-r Theorem 1.2. Our approach is a computational specialization of their 2019 theoretical framework.
 
-Width-r for r ≥ 2 doesn't break our n ≥ 21 barrier because width-r equations are linear combinations of the same 1-character data — they don't add independent rank.
+Width-r for r ≥ 2 doesn't break our n ≥ 25 barrier because width-r equations are linear combinations of the same 1-character data — they don't add independent rank.
 
 ## Connection to Koike 1985
 
@@ -81,11 +109,11 @@ Koike established that L_2(7), L_2(5), L_2(3) have their own moonshine structure
 
 1. **T_{pA}_n ≡ j_n (mod p) unified across all 15 supersingular primes** (iter 46).
 2. **Restriction-coverage observation** with 194/194 coverage at 17A (iter 37).
-3. **First-occurrence table through n = 20 with concrete bound h(χ_16) = h(χ_17) ≥ 21** (iter 76+).
+3. **First-occurrence table through n = 24 with rigorous bound h(χ_16) = h(χ_17) ≥ 25** (iter 80-88).
 4. **Combinatorial (B/A)_n = k-colored partitions + Ramanujan tau** interpretation of Atkin-Lehner multiplier corrections (iter 28).
 5. **Non-monotonicity of h in dimension** quantified with three+ independent inversions.
 
 ## Continuing questions
 
-- Pin down h(χ_16) = h(χ_17) exactly. Requires ≥ 8 more independent class equations at n=21, or a theoretical argument showing the pair must appear at a specific grade.
+- Pin down h(χ_16) = h(χ_17) exactly. Currently ≥ 25. Progressing further requires cracking the n=25 fractional-x_part barrier via Smith normal form or additional T_g classes.
 - The stubbornness of this pair suggests a structural reason: χ_16 and χ_17 relate to Monster's 23-subgroup representation, and 23 is the smallest supersingular prime that is NOT an isogeny ring discriminant for an elliptic curve with CM. Possibly connected to the genus-0 structure of X_0(23).
