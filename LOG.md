@@ -381,3 +381,15 @@ Append-only. Each iteration writes one entry summarizing what advanced and what'
 - chi_16 = chi_17 = 0 at every n=1..22.
 - **h(chi_16) = h(chi_17) >= 23** — strengthened again.
 
+
+## 2026-04-19 — iteration 84-87 (DFS + integer programming)
+
+- **Key algorithmic insight**: At n ≥ 22, the merged linear system has large null space (nullity 5 at n=22, 21 at n=23, 31 at n=24, 55 at n=25). However, the free columns correspond to HIGH-DIMENSION irreps whose max possible multiplicity is bounded: max_m = floor(j_n / group_dim). At moderate n, max_m is 0-5 for most free columns.
+- **DFS with pivot-nonnegativity pruning** resolves the enumeration cleanly:
+  - n=22: nullity 4, 1 solution (0.001s)
+  - n=23: nullity 21, 1 solution (0.01s)
+  - n=24: nullity 31, 1 solution (0.02s)
+- **Each V^flat_n has chi_{16} = chi_{17} = 0**, giving **h(chi_16) = h(chi_17) >= 25** unconditional.
+- **n=25 barrier**: particular solution x_part has fractional entries with denominators ~3.5e27. DFS over integer t_k shifts can't reach integer pivot values without a finer analysis (Smith normal form, integer null-space lattice basis).
+- Added scripts/derive_v_flat_dfs.py as canonical derivation pipeline (unifies clean + DFS search for large nullities).
+
