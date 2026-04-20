@@ -115,3 +115,18 @@ Session at iter 103 with progress already achieved:
 - 95 validated T_g formulas
 - 63 of 194 Monster irrep first-occurrence values determined
 - h(chi_16) = h(chi_17) >= 25 rigorous
+
+## Iter 105: Confirmed prime-level classes are non-eta-quotient
+
+Tried eta-quotients at levels {[1,p], [1,2p], [1,p,2p]} with max exponent
+up to 30 for supersingular primes p in {11, 17, 19, 23}. Zero hits.
+
+These hauptmoduln (T_{11A}, T_{17A}, T_{19A}, T_{23A}) are known in
+moonshine literature as not being representable as pure eta-quotients.
+They involve weight-0 modular functions on Γ_0(p)+ with more general
+structure (theta series, Eisenstein series, Dedekind sums).
+
+Confirming: the current set of 95 validated T_g formulas represents the
+accessible ceiling for eta-quotient-based discovery. Further classes
+require theta-function expansions or direct Fourier-coefficient imports
+from published tables.
